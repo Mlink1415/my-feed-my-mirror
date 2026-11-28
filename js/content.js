@@ -99,7 +99,7 @@
       caption: { en: 'My first tiny program: a dice roller', 'zh-TW': '我的第一個小程式：擲骰子' },
       likes: 3900, veryPopular: false, behind: [] },
 
-    // ---- Friends & Kindness (real-life kindness, links to our "Real Me Breaks") ----
+    // ---- Friends & Kindness (real-life kindness, links to the Unplug & Connect Club) ----
     { id: 'fr01', topic: 'friends', creator: 'KindKite', avatarEmoji: '🪁', visual: '🤝🎲',
       caption: { en: 'I invited the new classmate to join our game at break', 'zh-TW': '下課時我邀請新同學一起玩我們的遊戲' },
       likes: 3200, veryPopular: false, behind: [] },

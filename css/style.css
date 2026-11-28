@@ -292,3 +292,7 @@ h1, h2, h3, .brand, .big, .btn, .chip, .tile .tt {
 .trybox h3 { margin: .1rem 0; } .trybox p { margin: .25rem 0; }
 .where { font-weight: 700; }
 .helpcard { margin-top: 1.2rem; padding-bottom: .4rem; }
+
+/* ---- The loop: buttons that lead from one feature to the next ---- */
+.trybox .btn, .joined .btn { margin: .5rem 0 .2rem; }
+.page .row .big { margin-top: .6rem; }

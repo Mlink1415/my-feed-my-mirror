@@ -143,7 +143,7 @@
       res.forEach(function (r) { if (r.activity.id === h.joined) joined = r.activity; });
       if (joined) {
         html += '<div class="joined" id="joined" role="status" tabindex="-1"><h3>' + t('hb.joined.title', { name: L(joined.name) }) + '</h3>' +
-          '<p>' + t('hb.joined.body') + '</p></div>';
+          '<p>' + t('hb.joined.body') + '</p><button class="btn" data-act="b-reflect">' + t('hb.reflect') + '</button></div>';
       }
       html += '<div class="matches">' + res.map(function (r) {
         var a = r.activity, chosen = a.id === h.joined;
@@ -207,7 +207,8 @@
         '<div class="qlist">' + BD.FEELINGS.map(function (x) { return chip('b-felt', x.id, x.e + ' ' + L(x.label), b.felt === x.id); }).join('') + '</div>';
       right = !f ? wait :
         '<div class="bubble answer"><span class="mascot" aria-hidden="true">🤖</span><div><p>' + L(f.reply) + '</p></div></div>' +
-        '<div class="trybox"><h3>' + t('bd.reflect.next') + '</h3>' + activityLine(f.activity) + '</div>';
+        '<div class="trybox"><h3>' + t('bd.reflect.next') + '</h3>' + activityLine(f.activity) +
+        '<button class="btn" data-act="go2">' + t('bd.find') + '</button></div>';
     }
     return '<section class="page wide buddy"><h1>' + t('home.f3.title') + '</h1>' + tabs +
       '<div class="two"><div>' + left + '</div><div id="bOut" aria-live="polite">' + right + '</div></div>' +
@@ -364,8 +365,9 @@
 
   function renderEnd() {
     return '<section class="page"><div class="hero" aria-hidden="true">🪞</div><h1>' + t('end.line') + '</h1>' +
-      '<p class="teaser">' + t('end.teaser') + '</p>' +
-      '<button class="big" data-act="again">' + t('btn.playagain') + '</button></section>';
+      '<p class="teaser">🎲🎵 ' + t('end.teaser') + '</p>' +
+      '<div class="row"><button class="big" data-act="go2">' + t('end.find') + '</button>' +
+      '<button class="big alt" data-act="again">' + t('btn.playagain') + '</button></div></section>';
   }
 
   function render() {
@@ -467,6 +469,7 @@
     else if (a === 'guide') goto('guide');
     else if (a === 'go2' || a === 'h-again') { S.hobby = freshHobby(); goto('hobby'); }
     else if (a === 'go3') { S.buddy = freshBuddy(); goto('buddy'); }
+    else if (a === 'b-reflect') { S.buddy = freshBuddy(); S.buddy.mode = 'reflect'; goto('buddy'); }   // the loop: club -> reflect
     else if (a === 'b-mode') { S.buddy.mode = el.dataset.mode; redrawKeepFocus('[data-act="b-mode"][data-mode="' + el.dataset.mode + '"]'); }
     else if (a === 'b-topic') { S.buddy.topic = el.dataset.id; S.buddy.q = null; redrawKeepFocus('[data-act="b-topic"][data-id="' + el.dataset.id + '"]'); }
     else if (a === 'b-q') { S.buddy.q = el.dataset.id; redrawKeepFocus('[data-act="b-q"][data-id="' + el.dataset.id + '"]'); }

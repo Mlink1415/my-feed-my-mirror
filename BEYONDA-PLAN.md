@@ -73,8 +73,8 @@ Sinh tự động từ `js/hobby.js`. Luật ghép: CLB Unplug & Connect luôn �
 | 4 | Bộ não Hobby (`js/hobby.js`) + test trước | ✅ |
 | 5 | 3 màn Hobby Recommendation | ✅ |
 | 6 | AI Buddy STEM (viết sẵn) + phần nhìn lại + thẻ “Cần giúp đỡ?” | ✅ |
-| 7 | Nối vòng lặp: My Feed → Hobby (CLB đầu tiên) → Buddy nhìn lại; thay thẻ “Real Me Break” | ⏳ |
-| 8 | Kiểm tra tổng: test, 3 cỡ màn hình, chế độ trình chiếu, file offline, quét riêng tư | |
+| 7 | Nối vòng lặp: My Feed → Hobby (CLB đầu tiên) → Buddy nhìn lại; thay thẻ “Real Me Break” | ✅ |
+| 8 | Kiểm tra tổng: test, 3 cỡ màn hình, chế độ trình chiếu, file offline, quét riêng tư | ⏳ |
 | 9 | Phát hành: gộp vào `main`, đẩy lên (chuyển tài khoản `gh auth switch -u Mlink1415`), kiểm link + QR | |
 
 ## Cách chạy kiểm tra

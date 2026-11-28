@@ -153,6 +153,34 @@ ok(document.querySelectorAll('.gcard .how li').length === 9, 'guide: 3 steps for
 });
 c('[data-act=restart]'); ok(document.querySelectorAll('.hcard').length === 3, 'Restart returns to Home');
 
+// ---------- The whole online-to-offline loop (the 3-minute ASEP demo) ----------
+if (q('[data-act=home]')) q('[data-act=home]').click();   // start from Home
+c('[data-act=open1]'); c('[data-act=go1]'); c('[data-act=play]');
+for (var k = 0; k < 10; k++) c('[data-action=like]');
+c('[data-act=mirror]'); c('[data-act=challenge]');
+var m = 0;
+while (q('[data-action=share]') && m++ < 20) {
+  var vv = q('.visual');
+  c('[data-action=' + ((vv && /tp-appearance/.test(vv.className)) ? 'notInterested' : 'share') + ']');
+}
+c('[data-act=finish]'); snap('loop: end of My Feed');
+ok(/Unplug & Connect/.test(q('.teaser').textContent) && !/Real Me|真實的我/.test(txt()), 'loop: the end invites to the Unplug & Connect Club');
+c('[data-act=go2]'); ok(document.querySelectorAll('[data-act=h-int]').length === 5, 'loop: My Feed -> Hobby step 1');
+c('[data-act=h-int][data-id=boardGames]'); c('[data-act=h-next]'); c('[data-act=h-time][data-id=lunch]'); c('[data-act=h-see]');
+ok(/Unplug & Connect/.test(document.querySelectorAll('.match')[0].textContent), 'loop: the club is the first recommendation');
+c('[data-act=h-join][data-id=club]'); ok(!!q('#joined [data-act=b-reflect]'), 'loop: joining offers a reflection with AI Buddy');
+c('[data-act=b-reflect]'); snap('loop: reflect');
+ok(document.querySelectorAll('[data-act=b-felt]').length === 6 && q('[data-act=b-mode][data-mode=reflect]').getAttribute('aria-pressed') === 'true',
+   'loop: Hobby -> AI Buddy opens straight in Reflect');
+c('[data-act=b-felt][data-id=game]'); c('#bOut [data-act=go2]');
+ok(document.querySelectorAll('[data-act=h-int]').length === 5 && document.querySelectorAll('[data-act=h-int][aria-pressed=true]').length === 0,
+   'loop: AI Buddy -> pick the next activity (fresh start)');
+c('[data-act=home]'); c('[data-act=open1]'); c('[data-act=go1]'); c('[data-act=play]'); for (var k2 = 0; k2 < 10; k2++) c('[data-action=like]');
+c('[data-act=mirror]'); c('[data-act=challenge]'); m = 0;
+while (q('[data-action=share]') && m++ < 20) c('[data-action=share]');
+c('[data-act=finish]'); c('[data-act=again]'); ok(!!q('[data-act=play]'), 'loop: Play again still returns to Start');
+c('[data-act=home]');
+
 var p = document.createElement('pre'); p.id = 'audit';
 p.textContent = JSON.stringify({ res: res, errs: errs });
 document.body.appendChild(p);

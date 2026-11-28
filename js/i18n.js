@@ -74,7 +74,8 @@
       'btn.finish': 'Finish',
 
       'end.line': 'The algorithm is a mirror of what we stop on. You can choose what you stop on.',
-      'end.teaser': 'Real Me Break: try today’s club activity at school!',
+      'end.teaser': 'Unplug & Connect Club: put the screen down, play games and music with real friends. Everyone is welcome!',
+      'end.find': '🎨 Find a real activity for me',
       'btn.playagain': 'Play again',
 
       'btn.learn': 'Learn first',
@@ -168,6 +169,7 @@
       'hb.joined.body': 'You join in person, with a teacher. Tell your homeroom teacher or the club’s teacher advisor that you want to try it. Nothing is saved in this app.',
       'hb.sample': 'Sample list for the ASEP demo. A teacher approves the real list for each school.',
       'hb.again': 'Start again',
+      'hb.reflect': '💬 After you go: reflect with AI Buddy',
       'bd.mode.ask': '🔬 Ask a STEM question',
       'bd.mode.reflect': '💬 Reflect after the club',
       'bd.hello': 'Hi! I’m your AI Buddy 🤖 Pick a topic, then a question.',
@@ -183,6 +185,7 @@
       'bd.help.body': 'Buddy gives ideas, not therapy. Talk to a trusted adult at school: your homeroom teacher or the school counseling office.',
       'bd.help.lines': 'In Taiwan: 1925 (24 hours, free). In danger now? Call 110 or 119.',
       'bd.note': 'For ASEP, Buddy uses pre-written answers. It is not a real AI. Nothing is saved.',
+      'bd.find': '🎨 Pick my next activity',
       'guide.title': 'About Beyonda & how to use',
       'guide.intro': 'Beyonda is a school app that turns digital interests into real-world connections. Learn how your feed works, find a real activity, then meet friends offline.',
       'guide.loop.title': 'How Beyonda works',
@@ -277,7 +280,8 @@
       'btn.finish': '完成',
 
       'end.line': '演算法是我們停下來看的東西的鏡子。你可以選擇自己要停在哪裡。',
-      'end.teaser': '「真實的我」休息站：來試試今天學校社團的活動！',
+      'end.teaser': '「Unplug & Connect」社團：放下螢幕，和真朋友一起玩桌遊、玩音樂。歡迎大家加入！',
+      'end.find': '🎨 幫我找一個真實的活動',
       'btn.playagain': '再玩一次',
 
       'btn.learn': '先學習',
@@ -371,6 +375,7 @@
       'hb.joined.body': '你會在老師陪同下親自參加。告訴導師或社團指導老師你想試試看。這個應用程式不會儲存任何東西。',
       'hb.sample': '這是 ASEP 展示用的範例清單。每所學校真正的清單由老師核可。',
       'hb.again': '重新選擇',
+      'hb.reflect': '💬 參加之後：和 AI 小夥伴一起回顧',
       'bd.mode.ask': '🔬 問一個 STEM 問題',
       'bd.mode.reflect': '💬 社團活動後的回顧',
       'bd.hello': '嗨！我是你的 AI 小夥伴 🤖 先選一個主題，再選一個問題。',
@@ -386,6 +391,7 @@
       'bd.help.body': '小夥伴提供的是點子，不是心理治療。請找學校裡可信任的大人談談：導師或學校輔導室。',
       'bd.help.lines': '在臺灣：1925（24 小時、免費）。現在有危險？請撥 110 或 119。',
       'bd.note': '在 ASEP 展示中，小夥伴用的是事先寫好的回答，它不是真正的 AI。不會儲存任何東西。',
+      'bd.find': '🎨 選我的下一個活動',
       'guide.title': '認識 Beyonda 與使用說明',
       'guide.intro': 'Beyonda 是一個校園應用程式，幫你把數位興趣變成真實世界的連結：先了解你的動態怎麼運作，再找到一個真實的活動，然後和朋友在螢幕外相聚。',
       'guide.loop.title': 'Beyonda 怎麼運作',
