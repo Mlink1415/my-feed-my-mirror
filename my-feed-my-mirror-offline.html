@@ -304,6 +304,12 @@ h1, h2, h3, .brand, .big, .btn, .chip, .tile .tt {
 .trybox .btn, .joined .btn { margin: .5rem 0 .2rem; }
 .page .row .big { margin-top: .6rem; }
 
+/* ---- Home: competition theme under the app name; About page references ---- */
+.brandblock { display: flex; flex-direction: column; line-height: 1.2; min-width: 0; }
+.brandblock .theme { font-size: .72rem; font-weight: 600; color: var(--muted); max-width: 36rem; }
+.refs .clist li { margin: .35rem 0; }
+.refs p { margin: .3rem 0; }
+
 </style>
 </head>
 <body>
@@ -436,7 +442,8 @@ h1, h2, h3, .brand, .big, .btn, .chip, .tile .tt {
       'brand.home': 'Beyonda',
       'ui.how': '📖 How to use',
       'home.title': 'Beyonda',
-      'home.sub': 'Turning digital interests into real-world connections ✨',
+      'home.sub': 'Beyond the Feed. Into Your World ✨',
+      'brand.theme': 'ASEP 2026 · Breaking the Algorithm, Rewriting Youth: Youth Building a Safer Campus Ecosystem',
       'home.open': 'Open',
       'home.f1.title': 'My Feed, My Mirror',
       'home.f1.tag': 'Learn · Play',
@@ -521,6 +528,13 @@ h1, h2, h3, .brand, .big, .btn, .chip, .tile .tt {
       'about1.l3': 'Practise using your controls, and choose what you stop on.',
       'about1.src': 'A Taiwan Ministry of Education lesson says algorithms and business models can influence what we like and choose.',
       'about1.srcline': 'Source: Taiwan Ministry of Education, K-12 Education Administration news (26 Oct 2026).',
+      'about1.refs.title': '📚 References used to design this game',
+      'about1.refs.intro': 'The rules of our teaching model and the Learn cards are based on these sources:',
+      'about1.refs.ig': 'signals, predictions, not too many posts from one person, and user controls',
+      'about1.refs.tt': 'strong and weak signals, the “filter bubble” risk, and mixing in variety',
+      'about1.refs.yt': 'watch history and the controls to remove or pause recommendations',
+      'about1.refs.moe': 'the questions “Why do I like this?” and “Is what I see really everything?”, and the habit Stop · Check · Ask for help',
+      'about1.refs.note': 'Platform descriptions are what the companies say about themselves. They may be simplified and may have changed. The points and rules in the game are our own simplified model.',
       'about1.how1': 'Learn first: read 6 short cards (about 2 minutes).',
       'about1.how2': 'Play: tap 👀 ❤️ 🔁 ⏭️ 🚫 and watch the feed change.',
       'about1.how3': 'Mirror Check and Rewrite Challenge: see what the feed thinks of you, then try to rebalance it.',
@@ -642,7 +656,8 @@ h1, h2, h3, .brand, .big, .btn, .chip, .tile .tt {
       'brand.home': 'Beyonda',
       'ui.how': '📖 使用方式',
       'home.title': 'Beyonda',
-      'home.sub': '把數位興趣，變成真實世界的連結 ✨',
+      'home.sub': '超越動態，走進你的世界 ✨',
+      'brand.theme': 'ASEP 2026 · Breaking the Algorithm, Rewriting Youth: Youth Building a Safer Campus Ecosystem',
       'home.open': '打開',
       'home.f1.title': '我的動態，我的鏡子',
       'home.f1.tag': '學習 · 遊玩',
@@ -727,6 +742,13 @@ h1, h2, h3, .brand, .big, .btn, .chip, .tile .tt {
       'about1.l3': '練習使用你的控制選項，自己選擇要停在哪裡。',
       'about1.src': '臺灣教育部的一堂課說，演算法和商業模式會影響我們喜歡和選擇什麼。',
       'about1.srcline': '來源：臺灣教育部國民及學前教育署新聞（2026 年 10 月 26 日）。',
+      'about1.refs.title': '📚 設計這個遊戲時參考的資料',
+      'about1.refs.intro': '我們教學模型的規則和學習卡片，是根據以下資料設計的：',
+      'about1.refs.ig': '訊號、預測、不連續出現太多同一個人的貼文，以及使用者的控制選項',
+      'about1.refs.tt': '強訊號與弱訊號、「過濾氣泡」的風險，以及混入多樣的內容',
+      'about1.refs.yt': '觀看紀錄，以及移除或暫停推薦的控制選項',
+      'about1.refs.moe': '「我為什麼會喜歡這個？」和「我看到的真的是全部嗎？」這兩個問題，以及「停一下 · 查一查 · 找人幫忙」的習慣',
+      'about1.refs.note': '各平台的說明是這些公司對自己的描述，可能已經簡化，也可能已經改變。遊戲裡的分數和規則是我們自己的簡化模型。',
       'about1.how1': '先學習：看 6 張小卡片（約 2 分鐘）。',
       'about1.how2': '開始玩：按 👀 ❤️ 🔁 ⏭️ 🚫，看動態怎麼變。',
       'about1.how3': '鏡子檢查與重寫挑戰：看動態怎麼「看」你，再試著把它調整回來。',
@@ -1516,7 +1538,8 @@ h1, h2, h3, .brand, .big, .btn, .chip, .tile .tt {
   function renderTopbar() {
     $top.innerHTML =
       '<div class="lhs">' + (S.screen === 'home' ? '' : '<button class="ghost" data-act="home">🏠 ' + t('nav.home') + '</button>') +
-      '<span class="brand">' + brandName() + '</span></div><div class="tools">' +
+      '<span class="brandblock"><span class="brand">' + brandName() + '</span>' +
+      (S.screen === 'home' ? '<span class="theme">' + t('brand.theme') + '</span>' : '') + '</span></div><div class="tools">' +
       '<div class="seg" role="group" aria-label="' + t('lang.label') + '">' +
       ['en', 'zh-TW'].map(function (l) {
         return '<button data-act="lang" data-lang="' + l + '" aria-pressed="' + (S.lang === l) + '">' +
@@ -1697,6 +1720,9 @@ h1, h2, h3, .brand, .big, .btn, .chip, .tile .tt {
       '<div class="panel left"><h2>' + t('about1.you') + '</h2><ul class="clist"><li>' + t('about1.l1') + '</li><li>' + t('about1.l2') +
       '</li><li>' + t('about1.l3') + '</li></ul></div>' +
       '<p class="disclaimer">' + t('about1.src') + ' ' + t('about1.srcline') + '</p>' +
+      '<div class="panel left refs"><h2>' + t('about1.refs.title') + '</h2><p>' + t('about1.refs.intro') + '</p><ul class="clist">' +
+      ['ig', 'tt', 'yt', 'moe'].map(function (id) { return '<li><b>' + SRC[id] + '</b>: ' + t('about1.refs.' + id) + '</li>'; }).join('') +
+      '</ul><p class="small">' + t('about1.refs.note') + '</p></div>' +
       '<div class="guide">' + dtl('about1:how', t('ui.how'), olist(['about1.how1', 'about1.how2', 'about1.how3'])) + '</div>' +
       '<div class="row"><button class="ghost" data-act="home">' + t('btn.back') + '</button>' +
       '<button class="btn" data-act="go1">' + t('btn.go') + '</button></div></section>';

@@ -68,7 +68,8 @@
   function renderTopbar() {
     $top.innerHTML =
       '<div class="lhs">' + (S.screen === 'home' ? '' : '<button class="ghost" data-act="home">🏠 ' + t('nav.home') + '</button>') +
-      '<span class="brand">' + brandName() + '</span></div><div class="tools">' +
+      '<span class="brandblock"><span class="brand">' + brandName() + '</span>' +
+      (S.screen === 'home' ? '<span class="theme">' + t('brand.theme') + '</span>' : '') + '</span></div><div class="tools">' +
       '<div class="seg" role="group" aria-label="' + t('lang.label') + '">' +
       ['en', 'zh-TW'].map(function (l) {
         return '<button data-act="lang" data-lang="' + l + '" aria-pressed="' + (S.lang === l) + '">' +
@@ -249,6 +250,9 @@
       '<div class="panel left"><h2>' + t('about1.you') + '</h2><ul class="clist"><li>' + t('about1.l1') + '</li><li>' + t('about1.l2') +
       '</li><li>' + t('about1.l3') + '</li></ul></div>' +
       '<p class="disclaimer">' + t('about1.src') + ' ' + t('about1.srcline') + '</p>' +
+      '<div class="panel left refs"><h2>' + t('about1.refs.title') + '</h2><p>' + t('about1.refs.intro') + '</p><ul class="clist">' +
+      ['ig', 'tt', 'yt', 'moe'].map(function (id) { return '<li><b>' + SRC[id] + '</b>: ' + t('about1.refs.' + id) + '</li>'; }).join('') +
+      '</ul><p class="small">' + t('about1.refs.note') + '</p></div>' +
       '<div class="guide">' + dtl('about1:how', t('ui.how'), olist(['about1.how1', 'about1.how2', 'about1.how3'])) + '</div>' +
       '<div class="row"><button class="ghost" data-act="home">' + t('btn.back') + '</button>' +
       '<button class="btn" data-act="go1">' + t('btn.go') + '</button></div></section>';

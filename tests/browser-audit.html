@@ -46,10 +46,14 @@ ok(!q('[data-act=open4]') && !/Tree Hole|心事樹洞/.test(txt()), 'Home: no Tr
 ok(!q('[data-act=home]'), 'no Home button on home');
 ok(q('.brand').textContent === 'Beyonda' && document.title === 'Beyonda', 'Home: top bar and tab title say Beyonda');
 ok(q('h1').textContent === 'Beyonda', 'Home: big title says Beyonda');
-ok(!/Great ASEP|Safer Campus|更安心的校園/.test(txt()), 'Home: old name and old title are gone');
+ok(/Beyond the Feed|超越動態/.test(q('.home .sub').textContent) && !/Turning digital interests|把數位興趣/.test(txt()), 'Home: new slogan');
+ok(q('.brandblock .theme') && /Breaking the Algorithm, Rewriting Youth/.test(q('.brandblock .theme').textContent), 'Home: competition theme under the app name');
+ok(!/Great ASEP|更安心的校園/.test(txt()) && !/Safer Campus/.test(q('h1').textContent), 'Home: old name and old title are gone');
 
 // ---------- Feature 1: My Feed, My Mirror ----------
 c('[data-act=open1]'); snap('about1'); ok(!!q('h1'), 'about1 has a title');
+ok(!q('.brandblock .theme'), 'Theme line shows on Home only');
+ok(document.querySelectorAll('.refs li').length === 4 && /Instagram/.test(q('.refs').textContent) && /TikTok/.test(q('.refs').textContent) && /YouTube/.test(q('.refs').textContent), 'About 1: 4 references used to design the game');
 ok(/^Beyonda · /.test(q('.brand').textContent) && /^Beyonda · /.test(document.title), 'Feature 1: top bar and tab title start with "Beyonda · "');
 c('[data-act=go1]'); snap('start'); ok(!!q('[data-act=play]'), 'start has Play');
 c('[data-act=learn]'); for (var i = 0; i < 5; i++) c('[data-act=next]'); snap('learn card 6'); c('[data-act=toplay]');

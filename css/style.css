@@ -296,3 +296,9 @@ h1, h2, h3, .brand, .big, .btn, .chip, .tile .tt {
 /* ---- The loop: buttons that lead from one feature to the next ---- */
 .trybox .btn, .joined .btn { margin: .5rem 0 .2rem; }
 .page .row .big { margin-top: .6rem; }
+
+/* ---- Home: competition theme under the app name; About page references ---- */
+.brandblock { display: flex; flex-direction: column; line-height: 1.2; min-width: 0; }
+.brandblock .theme { font-size: .72rem; font-weight: 600; color: var(--muted); max-width: 36rem; }
+.refs .clist li { margin: .35rem 0; }
+.refs p { margin: .3rem 0; }
