@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Beyonda App Review</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: one reading column; screenshot pairs in a 2-up grid; status shown as chips and a check table. */
+:root {
+  --bg: #fbf8ff; --surface: #ffffff; --ink: #221d3d; --muted: #625d7e; --line: #e3ddf4;
+  --accent: #5b3fd1; --accent-soft: #efeafe; --ok: #1f7a4d; --ok-soft: #e3f5ea; --warn: #9a5b00; --warn-soft: #fff1d9;
+  --display: "Yuanti TC", "Hiragino Maru Gothic ProN", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #15121f; --surface: #1f1a2e; --ink: #ece8fb; --muted: #a9a3c4; --line: #352e4c;
+  --accent: #a995ff; --accent-soft: #2a2343; --ok: #7fd9a8; --ok-soft: #173326; --warn: #f4c06a; --warn-soft: #3a2b12; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #15121f; --surface: #1f1a2e; --ink: #ece8fb; --muted: #a9a3c4; --line: #352e4c;
+  --accent: #a995ff; --accent-soft: #2a2343; --ok: #7fd9a8; --ok-soft: #173326; --warn: #f4c06a; --warn-soft: #3a2b12; color-scheme: dark; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.65 var(--body); }
+.wrap { max-width: 980px; margin: 0 auto; padding-block: 40px 72px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--display); line-height: 1.15; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2.2rem, 5vw, 3.2rem); }
+h2 { font-size: 1.7rem; margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); }
+h3 { font-size: 1.25rem; margin-top: 28px; }
+p { margin: 10px 0; max-width: 68ch; }
+a { color: var(--accent); }
+.eyebrow { font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.lede { font-size: 1.12rem; color: var(--muted); }
+.meta { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 14px; font-size: .92rem; color: var(--muted); }
+.meta code { font-variant-numeric: tabular-nums; }
+code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: .9em; background: var(--accent-soft); padding: 1px 6px; border-radius: 6px; }
+.chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.chip { display: inline-flex; align-items: baseline; gap: 8px; padding: 8px 14px; border-radius: 999px; font-weight: 600; font-size: .95rem; }
+.chip b { font-family: var(--display); font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+.chip.ok { background: var(--ok-soft); color: var(--ok); }
+.chip.warn { background: var(--warn-soft); color: var(--warn); }
+.flow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 18px 0 6px; padding: 0; list-style: none; }
+.flow li { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; font-weight: 600; font-size: .95rem; }
+.flow li.sep { background: none; border: 0; padding: 0; color: var(--muted); }
+.shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 16px; }
+figure { margin: 0; }
+figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; }
+figcaption { font-size: .86rem; color: var(--muted); margin-top: 6px; }
+.notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+.note { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; min-width: 0; }
+.note h4 { margin: 0 0 6px; font-size: .82rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.note ul { margin: 0; padding-left: 1.1rem; } .note li { margin: 4px 0; }
+.note.good h4 { color: var(--ok); } .note.watch h4 { color: var(--warn); }
+.tablebox { overflow-x: auto; margin-top: 14px; }
+table { width: 100%; border-collapse: collapse; font-size: .95rem; min-width: 520px; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+td.num { font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 600; }
+.pill { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: .82rem; font-weight: 600; white-space: nowrap; }
+.pill.ok { background: var(--ok-soft); color: var(--ok); } .pill.warn { background: var(--warn-soft); color: var(--warn); }
+ol.todo { padding-left: 1.3rem; } ol.todo li { margin: 8px 0; max-width: 68ch; }
+.foot { margin-top: 48px; font-size: .88rem; color: var(--muted); }
+@media (max-width: 720px) { .shots, .notes { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+<p class="eyebrow"><a href="../">← Mở app Beyonda</a></p>
+<p class="eyebrow">Review ứng dụng · ASEP 2026 · 28/11/2026</p>
+<h1>Beyonda</h1>
+<p class="lede">Turning digital interests into real-world connections. Bản review phiên bản đang chạy trên link demo, sau khi nâng cấp từ My Feed, My Mirror.</p>
+<div class="meta">
+  <span>Link: <a href="../">mlink1415.github.io/my-feed-my-mirror</a></span>
+  <span>Phiên bản: <code>1a84ed3</code></span>
+  <span>Ngôn ngữ: EN · 繁中</span>
+</div>
+<div class="chips">
+  <span class="chip ok"><b>48/48</b> test đơn vị</span>
+  <span class="chip ok"><b>127/127</b> bước bot, mỗi ngôn ngữ</span>
+  <span class="chip ok"><b>0</b> lỗi JavaScript</span>
+  <span class="chip ok">Chạy offline, chặn mạng vẫn đạt</span>
+  <span class="chip warn"><b>4</b> nội dung chờ người duyệt</span>
+</div>
+
+<h2>Tổng quan</h2>
+<p>Beyonda là lớp “online” của giải pháp O2O trong abstract. App giúp học sinh hiểu dòng tin hoạt động thế nào, rồi dẫn các bạn tới hoạt động thật ở trường. Câu lạc bộ Unplug &amp; Connect của đội Đài Loan là điểm đến.</p>
+<ul class="flow" aria-label="Vòng lặp O2O">
+  <li>My Feed, My Mirror</li><li class="sep">→</li>
+  <li>Hobby Recommendation</li><li class="sep">→</li>
+  <li>Tham gia CLB</li><li class="sep">→</li>
+  <li>AI Buddy nhìn lại</li><li class="sep">→</li>
+  <li>Chọn hoạt động tiếp</li>
+</ul>
+<p>Home có 3 thẻ tính năng và nút “About Beyonda &amp; how to use”. Mỗi tính năng có trang giới thiệu riêng (Lead, Goal, You will, ghi chú an toàn) trước khi vào phần chính.</p>
+<div class="shots">
+<figure><img src="img/01-home.jpg" alt="Home: 3 tính năng và nút hướng dẫn" loading="lazy"><figcaption>Home: 3 tính năng và nút hướng dẫn</figcaption></figure><figure><img src="img/02-guide.jpg" alt="About Beyonda & how to use: vòng lặp 4 bước và cách dùng từng tính năng" loading="lazy"><figcaption>About Beyonda & how to use: vòng lặp 4 bước và cách dùng từng tính năng</figcaption></figure>
+</div>
+
+<h2>Tính năng 1 · My Feed, My Mirror</h2>
+<p>Trò chơi mô phỏng dòng tin: học sinh bấm xem, thích, chia sẻ, bỏ qua và thấy dòng tin đổi theo. Phần này giữ nguyên từ bản trước. Bản Beyonda thêm trang giới thiệu, và màn cuối giờ mời tới CLB và dẫn sang Hobby Recommendation.</p>
+<div class="shots">
+<figure><img src="img/03-about1.jpg" alt="Trang giới thiệu mục đích" loading="lazy"><figcaption>Trang giới thiệu mục đích</figcaption></figure><figure><img src="img/04-feed.jpg" alt="Dòng tin và thanh tỉ lệ chủ đề" loading="lazy"><figcaption>Dòng tin và thanh tỉ lệ chủ đề</figcaption></figure><figure><img src="img/05-why.jpg" alt="“Why am I seeing this?”: lý do kèm số điểm" loading="lazy"><figcaption>“Why am I seeing this?”: lý do kèm số điểm</figcaption></figure><figure><img src="img/06-mirror.jpg" alt="Mirror Check" loading="lazy"><figcaption>Mirror Check</figcaption></figure><figure><img src="img/07-end.jpg" alt="Màn cuối: lời mời CLB và nút sang Hobby" loading="lazy"><figcaption>Màn cuối: lời mời CLB và nút sang Hobby</figcaption></figure>
+</div>
+<div class="notes">
+  <div class="note good"><h4>Làm tốt</h4><ul>
+    <li>Mọi quyết định của “thuật toán” đều giải thích được bằng điểm số.</li>
+    <li>Luôn nhắc đây là mô hình dạy học, không phải thuật toán thật.</li>
+    <li>Thẻ Learn ghi rõ nguồn.</li></ul></div>
+  <div class="note watch"><h4>Cần lưu ý</h4><ul>
+    <li>Nguồn trong thẻ Learn có mốc thời gian (2020, 2023). Các nền tảng có thể đã thay đổi.</li>
+    <li>Toàn bộ 40 bài đăng mẫu là nội dung tự viết, đã có bảng để thầy cô duyệt.</li></ul></div>
+</div>
+
+<h2>Tính năng 2 · Hobby Recommendation</h2>
+<p>Ba màn: chọn 1 đến 3 sở thích, chọn giờ rảnh, xem 3 gợi ý kèm nút Join. CLB Unplug &amp; Connect luôn đứng đầu. Mỗi gợi ý có dòng “Matches” giải thích vì sao được chọn.</p>
+<div class="shots">
+<figure><img src="img/08-hobby1.jpg" alt="Bước 1: thứ tự chọn hiện bằng ✓ 1, ✓ 2" loading="lazy"><figcaption>Bước 1: thứ tự chọn hiện bằng ✓ 1, ✓ 2</figcaption></figure><figure><img src="img/09-hobby3.jpg" alt="Bước 3: CLB đứng đầu, Join mở lời nhắc và nút sang AI Buddy" loading="lazy"><figcaption>Bước 3: CLB đứng đầu, Join mở lời nhắc và nút sang AI Buddy</figcaption></figure>
+</div>
+<div class="notes">
+  <div class="note good"><h4>Làm tốt</h4><ul>
+    <li>Luật ghép đơn giản, không ngẫu nhiên. Đã thử đủ 75 cách chọn.</li>
+    <li>Mỗi hoạt động đều có thầy cô hoặc huấn luyện viên đi cùng.</li>
+    <li>Không lưu gì, không hỏi thông tin cá nhân.</li></ul></div>
+  <div class="note watch"><h4>Cần lưu ý</h4><ul>
+    <li>17 hoạt động là danh sách mẫu. Trang ghi rõ điều này.</li>
+    <li>Khi chọn 3 sở thích, sở thích thứ ba có thể không có gợi ý riêng vì chỉ còn 2 ô sau CLB.</li></ul></div>
+</div>
+
+<h2>Tính năng 3 · AI Buddy</h2>
+<p>Trợ lý hỏi đáp STEM: 4 chủ đề (robot, khoa học, lập trình, thuật toán), 12 câu hỏi có câu trả lời viết sẵn, mỗi câu kèm một việc làm thử và nơi làm thử. Chế độ thứ hai là nhìn lại sau buổi CLB: “What did I enjoy offline today?”.</p>
+<div class="shots">
+<figure><img src="img/10-buddy.jpg" alt="Hỏi STEM: câu trả lời ngắn, việc làm thử, địa điểm" loading="lazy"><figcaption>Hỏi STEM: câu trả lời ngắn, việc làm thử, địa điểm</figcaption></figure><figure><img src="img/11-reflect.jpg" alt="Nhìn lại sau CLB, có lựa chọn “Not sure yet”" loading="lazy"><figcaption>Nhìn lại sau CLB, có lựa chọn “Not sure yet”</figcaption></figure>
+</div>
+<div class="notes">
+  <div class="note good"><h4>Làm tốt</h4><ul>
+    <li>Không có ô gõ tự do, học sinh chỉ bấm chọn.</li>
+    <li>Thẻ “Need help with something personal?” luôn hiện: người lớn tin cậy, phòng tư vấn, 1925, 110/119.</li>
+    <li>Ghi rõ Buddy dùng câu trả lời viết sẵn, không phải AI thật.</li></ul></div>
+  <div class="note watch"><h4>Cần lưu ý</h4><ul>
+    <li>Tên “AI Buddy” có thể khiến giám khảo hỏi về AI thật. Nên chuẩn bị câu trả lời.</li>
+    <li>12 câu trả lời STEM chưa được thầy cô khoa học đọc lại.</li></ul></div>
+</div>
+
+<h2>Song ngữ</h2>
+<p>Mọi chữ trên màn hình có đủ tiếng Anh và tiếng Trung phồn thể (190 dòng mỗi ngôn ngữ). Đổi ngôn ngữ giữa chừng không mất lựa chọn.</p>
+<div class="shots"><figure><img src="img/12-home-zh.jpg" alt="Home bằng tiếng Trung phồn thể" loading="lazy"><figcaption>Home bằng tiếng Trung phồn thể</figcaption></figure></div>
+
+<h2>Chất lượng và an toàn</h2>
+<div class="tablebox"><table>
+<thead><tr><th>Kiểm tra</th><th>Kết quả</th><th>Trạng thái</th></tr></thead>
+<tbody>
+<tr><td>Test đơn vị (My Feed 15, Hobby 17, Buddy 10, chữ 6)</td><td class="num">48/48</td><td><span class="pill ok">Đạt</span></td></tr>
+<tr><td>Bot bấm mọi màn và chạy trọn cảnh demo, mỗi ngôn ngữ</td><td class="num">127/127</td><td><span class="pill ok">Đạt</span></td></tr>
+<tr><td>Bot chạy trên trang thật sau khi phát hành</td><td class="num">127/127</td><td><span class="pill ok">Đạt</span></td></tr>
+<tr><td>File offline một mảnh, thư mục trống, chặn mạng</td><td class="num">127/127</td><td><span class="pill ok">Đạt</span></td></tr>
+<tr><td>Không gọi mạng, không lưu trữ, không cookie</td><td class="num">0 chỗ</td><td><span class="pill ok">Đạt</span></td></tr>
+<tr><td>Không tên trường, email, số điện thoại lạ</td><td class="num">0 chỗ</td><td><span class="pill ok">Đạt</span></td></tr>
+<tr><td>Cỡ màn hình 1366, 1024, 1920 trình chiếu, điện thoại 390</td><td class="num">4 cỡ</td><td><span class="pill ok">Đạt</span></td></tr>
+<tr><td>Safari, iPad, điện thoại thật</td><td class="num">chưa thử</td><td><span class="pill warn">Chưa kiểm</span></td></tr>
+</tbody></table></div>
+
+<h2>Giới hạn còn lại</h2>
+<div class="notes">
+  <div class="note watch"><h4>Nội dung</h4><ul>
+    <li>Chữ tiếng Trung là bản nháp, chưa có đội Đài Loan duyệt.</li>
+    <li>17 hoạt động mẫu và 12 câu trả lời STEM chưa có thầy cô duyệt.</li>
+    <li>Tài liệu PDF/Word cũ vẫn nói về Tree Hole, đã lỗi thời.</li></ul></div>
+  <div class="note watch"><h4>Kỹ thuật</h4><ul>
+    <li>Mới kiểm tra bằng Chrome trên máy tính.</li>
+    <li>Ở 1366×768, màn kết quả Hobby và AI Buddy phải cuộn một chút mới thấy nút cuối.</li>
+    <li>Link online cần mạng. Khi demo nên mang theo file offline.</li></ul></div>
+</div>
+
+<h2>Việc nên làm trước buổi demo</h2>
+<ol class="todo">
+  <li>Nhờ đội Đài Loan đọc toàn bộ chữ tiếng Trung.</li>
+  <li>Nhờ thầy cô duyệt 17 hoạt động mẫu, thay bằng hoạt động thật của trường nếu có.</li>
+  <li>Nhờ thầy cô khoa học hoặc tin học đọc 12 câu trả lời STEM.</li>
+  <li>Thử app trên đúng máy sẽ dùng khi trình bày, cả khi tắt Wi-Fi.</li>
+  <li>Làm lại tài liệu giới thiệu (Anh và Trung) cho Beyonda.</li>
+</ol>
+
+<p class="foot">Ảnh chụp lấy từ phiên bản <code>1a84ed3</code>, giống hệt bản đang chạy trên link demo. Kết quả kiểm tra ghi ngày 28/11/2026.</p>
+</div>
+</body>
+</html>

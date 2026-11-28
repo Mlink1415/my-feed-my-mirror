@@ -43,6 +43,8 @@ python3 tools/build_offline.py && python3 tests/run_browser_audit.py --offline  
 - Every post is **fictional**. No photos of people, no real names, creators or brands. Pictures are emoji.
 - Appearance posts stay gentle: no body size or weight, diets or insults.
 
+**Review of the current version (screenshots, checks, open points):** `review/index.html`, online at https://mlink1415.github.io/my-feed-my-mirror/review/
+
 ## The three features (Home screen)
 
 The app opens on a **Home** screen with three cards and an **About Beyonda & how to use** button:
