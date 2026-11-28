@@ -14,6 +14,7 @@
 <script src="../js/content.js"></script>
 <script src="../js/algorithm.js"></script>
 <script src="../js/hobby.js"></script>
+<script src="../js/buddy.js"></script>
 <script src="../js/app.js"></script>
 <script>
 var LANG = location.hash.slice(1) || 'en', res = [], errs = [];
@@ -75,9 +76,37 @@ c('[data-act=home]'); ok(!!q('.hcard'), 'Home button returns to home');
   c('[data-act=home]'); ok(document.querySelectorAll('.hcard').length === 3, 'intro ' + n + ': Home works');
 });
 
-// ---------- AI Buddy: still a placeholder until Step 6 ----------
-c('[data-act=open3]'); c('[data-act=go3]'); snap('soon 3'); ok(!!q('h1'), 'Buddy: placeholder page shows');
-c('[data-act=open3]'); ok(!!q('.goalcard'), 'Buddy placeholder: Back returns to the intro');
+// ---------- AI Buddy: STEM questions (pre-written), reflection, help card ----------
+c('[data-act=open3]'); c('[data-act=go3]'); snap('buddy ask');
+ok(!q('#app textarea') && !q('#app input'), 'buddy: no free-typing box (students pick only)');
+ok(document.querySelectorAll('[data-act=b-topic]').length === 4, 'buddy: 4 STEM topics');
+ok(!!q('#bOut .placeholder'), 'buddy: no answer before a question is picked');
+var help = q('.helpcard') ? q('.helpcard').textContent : '';
+ok(/1925/.test(help) && /110/.test(help) && /119/.test(help), 'buddy: help card shows 1925 and 110 / 119');
+var nq = 0;
+[].map.call(document.querySelectorAll('[data-act=b-topic]'), function (b) { return b.dataset.id; }).forEach(function (tp) {
+  c('[data-act=b-topic][data-id=' + tp + ']');
+  ok(!!q('#bOut .placeholder'), 'buddy: topic ' + tp + ' starts with no answer');
+  [].map.call(document.querySelectorAll('[data-act=b-q]'), function (b) { return b.dataset.id; }).forEach(function (id) {
+    c('[data-act=b-q][data-id=' + id + ']'); nq++;
+    ok(!!q('#bOut .bubble.answer') && !!q('#bOut .trybox .where'), 'buddy: ' + id + ' has an answer, an idea and a place');
+  });
+});
+ok(nq === 12, 'buddy: all 12 questions answered (' + nq + ')');
+ok(document.activeElement && document.activeElement.dataset.act === 'b-q', 'buddy: focus stays on the pressed question');
+c('[data-act=b-topic][data-id=algorithms]'); c('[data-act=b-q][data-id=a2]');
+ok(/teaching model|教學模型/.test(q('#bOut').textContent), 'buddy: the feed answer says it is our teaching model');
+var other2 = LANG === 'en' ? 'zh-TW' : 'en';
+c('[data-lang=' + other2 + ']'); ok(!!q('#bOut .bubble.answer'), 'buddy: language switch keeps the answer'); c('[data-lang=' + LANG + ']');
+c('[data-act=b-mode][data-mode=reflect]'); snap('buddy reflect');
+ok(document.querySelectorAll('[data-act=b-felt]').length === 6, 'buddy reflect: 6 choices');
+[].map.call(document.querySelectorAll('[data-act=b-felt]'), function (b) { return b.dataset.id; }).forEach(function (id) {
+  c('[data-act=b-felt][data-id=' + id + ']'); ok(!!q('#bOut .trybox .where'), 'buddy reflect: ' + id + ' suggests an activity');
+});
+c('[data-act=b-felt][data-id=notsure]'); ok(/Unplug & Connect/.test(q('#bOut').textContent), 'buddy reflect: "not sure" suggests the club');
+ok(!!q('.helpcard'), 'buddy reflect: the help card is still there');
+c('[data-act=b-mode][data-mode=ask]'); ok(document.querySelectorAll('[data-act=b-topic]').length === 4, 'buddy: back to asking');
+c('[data-act=open3]'); ok(!!q('.goalcard'), 'buddy: Back returns to the intro');
 c('[data-act=home]');
 
 // ---------- Hobby Recommendation: the 3 screens ----------

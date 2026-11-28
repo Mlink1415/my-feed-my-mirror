@@ -283,3 +283,12 @@ h1, h2, h3, .brand, .big, .btn, .chip, .tile .tt {
 .joined h3 { margin: .1rem 0; } .joined p { margin: .2rem 0; }
 @media (max-width: 1000px) { .pickgrid { grid-template-columns: repeat(3, 1fr); } .matches { grid-template-columns: 1fr; } }
 @media (max-width: 560px) { .pickgrid, .pickgrid.two-picks { grid-template-columns: 1fr 1fr; } }
+
+/* ---- AI Buddy: STEM questions, reflection, help card ---- */
+.modes { justify-content: center; }
+.modes .chip { min-height: 48px; font-size: 1.02rem; }
+.bubble.answer h3 { margin: 0 0 .2rem; font-size: 1.05rem; }
+.trybox { text-align: left; background: var(--mint); border: 3px solid var(--ink); border-radius: 20px; padding: .6rem 1rem; margin-top: .7rem; }
+.trybox h3 { margin: .1rem 0; } .trybox p { margin: .25rem 0; }
+.where { font-weight: 700; }
+.helpcard { margin-top: 1.2rem; padding-bottom: .4rem; }

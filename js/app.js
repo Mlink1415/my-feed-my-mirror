@@ -2,14 +2,14 @@
 (function () {
   'use strict';
 
-  var M = window.MFMM, POSTS = window.MFMM_CONTENT.POSTS, I = window.MFMM_I18N, HB = window.BEYONDA_HOBBY;
+  var M = window.MFMM, POSTS = window.MFMM_CONTENT.POSTS, I = window.MFMM_I18N, HB = window.BEYONDA_HOBBY, BD = window.BEYONDA_BUDDY;
   var ACTIONS = [['watch', '👀'], ['like', '❤️'], ['share', '🔁'], ['skip', '⏭️'], ['notInterested', '🚫']];
   var $app = document.getElementById('app'), $top = document.getElementById('topbar');
 
   // Everything the app remembers lives here, in memory only. Reload = fresh start.
-  // screen is one of: home, guide, about1, about2, about3, soon, hobby, start, learn, feed, mirror, challenge, result, end
+  // screen is one of: home, guide, about1, about2, about3, hobby, buddy, start, learn, feed, mirror, challenge, result, end
   var S = { lang: 'en', screen: 'home', game: null, current: null, prevMix: null, result: null, card: 0,
-            soonFrom: 3,                      // which feature the "coming soon" page belongs to
+            buddy: freshBuddy(),              // AI Buddy: ask or reflect, the topic, the question and the feeling picked
             hobby: freshHobby(),              // Hobby Recommendation: step 1-3, what was picked, what was joined
             open: {} };                       // which How-to-use boxes are open
 
@@ -37,6 +37,7 @@
     return s.replace(/\{(\w+)\}/g, function (m, k) { return p && k in p ? p[k] : m; });
   }
   function freshHobby() { return { step: 1, interests: [], times: [], joined: null }; }
+  function freshBuddy() { return { mode: 'ask', topic: 'robotics', q: null, felt: null }; }
 
   // L(text) picks the right language from a { en, 'zh-TW' } pair (for bilingual data files).
   function L(o) { return o[S.lang] || o.en; }
@@ -60,7 +61,7 @@
   function brandName() {
     if (S.screen === 'home') return t('brand.home');
     var name = { guide: 'guide.title', about2: 'home.f2.title', about3: 'home.f3.title', hobby: 'home.f2.title',
-                 soon: 'home.f' + S.soonFrom + '.title' }[S.screen] || 'app';
+                 buddy: 'home.f3.title' }[S.screen] || 'app';
     return t('brand.home') + ' · ' + t(name);   // e.g. "Beyonda · My Feed, My Mirror"
   }
 
@@ -103,13 +104,6 @@
       (n === 2 ? '<p class="disclaimer">' + t('hobby.note') + '</p>' : '') +
       '<div class="row"><button class="ghost" data-act="home">' + t('btn.back') + '</button>' +
       '<button class="btn" data-act="go' + n + '">' + t('btn.go') + '</button></div></section>';
-  }
-
-  // Placeholder while a feature is being built (Steps 5 and 6). Only on the beyonda branch, never released.
-  function renderSoon() {
-    return '<section class="page"><div class="hero" aria-hidden="true">🚧</div><h1>' + t('soon.title') + '</h1><p>' + t('soon.body') + '</p>' +
-      '<div class="row"><button class="ghost" data-act="open' + S.soonFrom + '">' + t('btn.back') + '</button>' +
-      '<button class="btn" data-act="home">🏠 ' + t('nav.home') + '</button></div></section>';
   }
 
   // ---- Hobby Recommendation: 3 small screens. The matching rules live in hobby.js (tested on their own). ----
@@ -179,6 +173,47 @@
     render();
     var el = $app.querySelector(selector);
     if (el) el.focus({ preventScroll: true });
+  }
+
+  // ---- AI Buddy: pick a STEM question (pre-written answers in buddy.js), or reflect after the club ----
+  function chip(act, id, label, on) {
+    return '<button class="chip' + (on ? ' on' : '') + '" data-act="' + act + '" data-id="' + id + '" aria-pressed="' + on + '">' + label + '</button>';
+  }
+
+  // "📍 Where: STEM corner. Lunch break, ..." for an activity id from hobby.js.
+  function activityLine(id) {
+    var a = HB.ACTIVITIES.filter(function (x) { return x.id === id; })[0];
+    return '<p class="where">' + t('bd.where', { name: a.e + ' ' + L(a.name), when: L(a.when) }) + '</p>';
+  }
+
+  function renderBuddy() {
+    var b = S.buddy, left, right, wait = '<p class="placeholder">' + t('bd.wait') + '</p>';
+    var tabs = '<div class="samples modes">' + [['ask', 'bd.mode.ask'], ['reflect', 'bd.mode.reflect']].map(function (m) {
+      return '<button class="chip' + (b.mode === m[0] ? ' on' : '') + '" data-act="b-mode" data-mode="' + m[0] + '" aria-pressed="' + (b.mode === m[0]) + '">' + t(m[1]) + '</button>';
+    }).join('') + '</div>';
+    if (b.mode === 'ask') {
+      var qa = BD.QA.filter(function (x) { return x.id === b.q; })[0];
+      left = '<div class="bubble"><span class="mascot" aria-hidden="true">🤖</span><p>' + t('bd.hello') + '</p></div>' +
+        '<p class="small">' + t('bd.topic') + '</p><div class="samples">' +
+        BD.TOPICS.map(function (tp) { return chip('b-topic', tp.id, tp.e + ' ' + L(tp.name), b.topic === tp.id); }).join('') + '</div>' +
+        '<p class="small">' + t('bd.pickq') + '</p><div class="qlist">' +
+        BD.QA.filter(function (x) { return x.topic === b.topic; }).map(function (x) { return chip('b-q', x.id, L(x.q), b.q === x.id); }).join('') + '</div>';
+      right = !qa ? wait :
+        '<div class="bubble answer"><span class="mascot" aria-hidden="true">🤖</span><div><h3>' + L(qa.q) + '</h3><p>' + L(qa.a) + '</p></div></div>' +
+        '<div class="trybox"><h3>' + t('bd.try') + '</h3><p>' + L(qa.try) + '</p>' + activityLine(qa.activity) + '</div>';
+    } else {
+      var f = BD.FEELINGS.filter(function (x) { return x.id === b.felt; })[0];
+      left = '<div class="bubble"><span class="mascot" aria-hidden="true">🤖</span><p><b>' + t('bd.reflect.q') + '</b><br>' + t('bd.reflect.hint') + '</p></div>' +
+        '<div class="qlist">' + BD.FEELINGS.map(function (x) { return chip('b-felt', x.id, x.e + ' ' + L(x.label), b.felt === x.id); }).join('') + '</div>';
+      right = !f ? wait :
+        '<div class="bubble answer"><span class="mascot" aria-hidden="true">🤖</span><div><p>' + L(f.reply) + '</p></div></div>' +
+        '<div class="trybox"><h3>' + t('bd.reflect.next') + '</h3>' + activityLine(f.activity) + '</div>';
+    }
+    return '<section class="page wide buddy"><h1>' + t('home.f3.title') + '</h1>' + tabs +
+      '<div class="two"><div>' + left + '</div><div id="bOut" aria-live="polite">' + right + '</div></div>' +
+      '<div class="talkbox helpcard"><h3>' + t('bd.help.title') + '</h3><p>' + t('bd.help.body') + '</p><p><b>' + t('bd.help.lines') + '</b></p></div>' +
+      '<p class="disclaimer">' + t('bd.note') + '</p>' +
+      '<div class="row"><button class="ghost" data-act="open3">' + t('hb.back') + '</button></div></section>';
   }
 
   // "About Beyonda & how to use": the loop, then each feature with its steps.
@@ -342,7 +377,7 @@
       $app.innerHTML = f.html;
       S.prevMix = f.mix;
     } else {
-      $app.innerHTML = { home: renderHome, guide: renderGuide, about1: renderAbout1, soon: renderSoon,
+      $app.innerHTML = { home: renderHome, guide: renderGuide, about1: renderAbout1, buddy: renderBuddy,
                          about2: function () { return renderFeatureIntro(2); }, about3: function () { return renderFeatureIntro(3); },
                          hobby: renderHobby,
                          start: renderStart, learn: renderLearn,
@@ -431,7 +466,11 @@
     else if (a === 'open3') goto('about3');
     else if (a === 'guide') goto('guide');
     else if (a === 'go2' || a === 'h-again') { S.hobby = freshHobby(); goto('hobby'); }
-    else if (a === 'go3') { S.soonFrom = 3; goto('soon'); }   // AI Buddy is being built: Step 6
+    else if (a === 'go3') { S.buddy = freshBuddy(); goto('buddy'); }
+    else if (a === 'b-mode') { S.buddy.mode = el.dataset.mode; redrawKeepFocus('[data-act="b-mode"][data-mode="' + el.dataset.mode + '"]'); }
+    else if (a === 'b-topic') { S.buddy.topic = el.dataset.id; S.buddy.q = null; redrawKeepFocus('[data-act="b-topic"][data-id="' + el.dataset.id + '"]'); }
+    else if (a === 'b-q') { S.buddy.q = el.dataset.id; redrawKeepFocus('[data-act="b-q"][data-id="' + el.dataset.id + '"]'); }
+    else if (a === 'b-felt') { S.buddy.felt = el.dataset.id; redrawKeepFocus('[data-act="b-felt"][data-id="' + el.dataset.id + '"]'); }
     else if (a === 'h-int') { toggle(S.hobby.interests, el.dataset.id, HB.MAX_INTERESTS); redrawKeepFocus('[data-act="h-int"][data-id="' + el.dataset.id + '"]'); }
     else if (a === 'h-time') { toggle(S.hobby.times, el.dataset.id, 0); redrawKeepFocus('[data-act="h-time"][data-id="' + el.dataset.id + '"]'); }
     else if (a === 'h-next') { if (S.hobby.interests.length) { S.hobby.step = 2; goto('hobby'); } }
