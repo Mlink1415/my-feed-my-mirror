@@ -1,8 +1,10 @@
 # Beyonda
 
-*Turning digital interests into real-world connections.* An ASEP 2026 student project (Taiwan × Viet Nam).
+*Beyond the Feed. Into Your World.* An ASEP 2026 student project (Taiwan × Viet Nam).
+Theme: *Breaking the Algorithm, Rewriting Youth: Youth Building a Safer Campus Ecosystem*.
+
 Beyonda is the online layer of a hybrid online-to-offline idea: the app helps students understand their feed and find real activities,
-and the Unplug & Connect Club is the real place to go. The app is being upgraded step by step: see `BEYONDA-PLAN.md`.
+and the Unplug & Connect Club is the real place to go. Live app: https://mlink1415.github.io/my-feed-my-mirror/ · decisions and history: `BEYONDA-PLAN.md`.
 
 ## Module 1: My Feed, My Mirror (E-learning game). Who Am I Beyond the Likes?
 
