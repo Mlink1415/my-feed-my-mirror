@@ -2,23 +2,15 @@
 (function () {
   'use strict';
 
-  var M = window.MFMM, POSTS = window.MFMM_CONTENT.POSTS, I = window.MFMM_I18N, TH = window.MFMM_TH;
+  var M = window.MFMM, POSTS = window.MFMM_CONTENT.POSTS, I = window.MFMM_I18N;
   var ACTIONS = [['watch', '👀'], ['like', '❤️'], ['share', '🔁'], ['skip', '⏭️'], ['notInterested', '🚫']];
   var $app = document.getElementById('app'), $top = document.getElementById('topbar');
 
   // Everything the app remembers lives here, in memory only. Reload = fresh start.
-  // screen is one of: home, guide, about1, about2, about3, soon, start, learn, feed, mirror, challenge, result, end,
-  // and th (old Tree Hole, removed in Step 3 of BEYONDA-PLAN.md)
+  // screen is one of: home, guide, about1, about2, about3, soon, start, learn, feed, mirror, challenge, result, end
   var S = { lang: 'en', screen: 'home', game: null, current: null, prevMix: null, result: null, card: 0,
             soonFrom: 2,                      // which feature the "coming soon" page belongs to (2 or 3)
-            thView: 'hub',                    // Tree Hole page: hub, qr, filter, wall, buddy, help, safety
-            f: { text: '', checked: false },  // the safety-check demo (what was typed, was it checked)
-            buddy: null,                      // the AI Buddy question that is open
-            mine: {}, reported: {},           // kind reactions and reports on the Wall (this visit only)
-            open: {} };                       // which Purpose / How-to-use boxes are open
-
-  // The Tree Hole tiles, in order.
-  var TILES = [['qr', '📮'], ['filter', '🛡️'], ['wall', '🌳'], ['buddy', '🐰'], ['help', '🤝'], ['safety', '🔒']];
+            open: {} };                       // which How-to-use boxes are open
 
   // The Learn cards. Facts come ONLY from the sources below (names stay in English).
   var SRC = {
@@ -43,7 +35,7 @@
     var s = (I[S.lang] && I[S.lang][key]) || I.en[key] || key;
     return s.replace(/\{(\w+)\}/g, function (m, k) { return p && k in p ? p[k] : m; });
   }
-  // L(text) picks the right language from a { en, 'zh-TW' } pair (used by treehole.js content).
+  // L(text) picks the right language from a { en, 'zh-TW' } pair (for bilingual data files).
   function L(o) { return o[S.lang] || o.en; }
   function formatLikes(n) {
     if (S.lang === 'zh-TW') return n >= 10000 ? (Math.round(n / 1000) / 10) + ' 萬' : String(n);
@@ -64,7 +56,7 @@
   // ---- drawing ----
   function brandName() {
     if (S.screen === 'home') return t('brand.home');
-    var name = { th: 'th.title', guide: 'guide.title', about2: 'home.f2.title', about3: 'home.f3.title',
+    var name = { guide: 'guide.title', about2: 'home.f2.title', about3: 'home.f3.title',
                  soon: 'home.f' + S.soonFrom + '.title' }[S.screen] || 'app';
     return t('brand.home') + ' · ' + t(name);   // e.g. "Beyonda · My Feed, My Mirror"
   }
@@ -152,137 +144,6 @@
       '<div class="guide">' + dtl('about1:how', t('ui.how'), olist(['about1.how1', 'about1.how2', 'about1.how3'])) + '</div>' +
       '<div class="row"><button class="ghost" data-act="home">' + t('btn.back') + '</button>' +
       '<button class="btn" data-act="go1">' + t('btn.go') + '</button></div></section>';
-  }
-
-  // ---- Tree Hole (concept demo) ----
-  function renderHub() {
-    return '<section class="page wide hub"><div class="hero" aria-hidden="true">🌳💌</div><h1>' + t('th.title') + '</h1>' +
-      '<p class="sub">' + t('th.sub') + '</p><p class="demo-badge">🧪 ' + t('th.demo') + '</p><p class="small">' + t('th.hint') + '</p>' +
-      '<div class="th-grid">' + TILES.map(function (x) {
-        return '<button class="tile tl-' + x[0] + '" data-act="th-open" data-view="' + x[0] + '"><span class="te" aria-hidden="true">' + x[1] +
-               '</span><span class="tt">' + t('th.' + x[0] + '.title') + '</span><span class="tb">' + t('th.' + x[0] + '.blurb') + '</span></button>';
-      }).join('') + '</div></section>';
-  }
-
-  // A picture that LOOKS like a QR code, on purpose NOT a real one (it opens nothing).
-  function fakeQr() {
-    var n = 25, seed = 7, cells = '';
-    function inFinder(x, y) { return (x < 7 && y < 7) || (x >= n - 7 && y < 7) || (x < 7 && y >= n - 7); }
-    function finderOn(x, y) {   // the big square, white ring, small square in each corner
-      var cx = x >= n - 7 ? x - (n - 7) : x, cy = y >= n - 7 ? y - (n - 7) : y;
-      var d = Math.max(Math.abs(cx - 3), Math.abs(cy - 3));
-      return d === 3 || d <= 1;
-    }
-    for (var y = 0; y < n; y++) {
-      for (var x = 0; x < n; x++) {
-        seed = (seed * 75 + 74) % 65537;   // a tiny fixed pattern, always the same picture
-        if (inFinder(x, y) ? finderOn(x, y) : ((seed >> 3) & 1) === 1) cells += '<rect x="' + x + '" y="' + y + '" width="1" height="1"/>';
-      }
-    }
-    return '<svg class="qr" viewBox="-1 -1 27 27" role="img" aria-label="' + t('qr.fake') + '"><rect x="-1" y="-1" width="27" height="27" fill="#fff"/>' +
-           '<g fill="#1f1b3a">' + cells + '</g></svg>';
-  }
-
-  function bodyQr() {
-    var steps = [1, 2, 3, 4, 5].map(function (i) { return '<li style="--i:' + (i - 1) + '">' + t('qr.s' + i) + '</li>'; }).join('');
-    return '<div class="two"><div class="poster"><div class="pk">' + t('qr.poster.kicker') + '</div><div class="pt">🌳 ' + t('qr.poster.title') + '</div>' + fakeQr() +
-      '<div class="pf">' + t('qr.fake') + '</div><p>' + t('qr.poster.line') + '</p></div>' +
-      '<div><h2>' + t('qr.steps.title') + '</h2><ol class="loop once vert">' + steps + '</ol></div></div>' +
-      '<div class="panel left"><h2>' + t('qr.rules.title') + '</h2><ul class="clist">' +
-      [1, 2, 3, 4].map(function (i) { return '<li>' + t('qr.r' + i) + '</li>'; }).join('') + '</ul></div>';
-  }
-
-  function bodyFilter() {
-    return '<div class="two"><div class="panel left filt"><label for="fText"><b>' + t('f.label') + '</b></label>' +
-      '<textarea id="fText" maxlength="300" rows="3" placeholder="' + t('f.ph') + '"></textarea><div class="small" id="fCount"></div>' +
-      '<div class="samples"><span>' + t('f.samples') + '</span>' + TH.SAMPLES.map(function (x) {
-        return '<button class="chip" data-act="f-sample" data-id="' + x.id + '">' + t('f.sl.' + x.id) + '</button>';
-      }).join('') + '</div><button class="btn" data-act="f-check">' + t('f.check') + '</button></div>' +
-      '<div id="fOut" aria-live="polite"></div></div><p class="disclaimer">' + t('f.note') + '</p>';
-  }
-  function filterPlaceholder() { return '<p class="placeholder">' + t('f.wait') + '</p>'; }
-
-  function filterResult() {
-    var r = TH.classify(S.f.text);
-    if (r.route === 'empty') return '<div class="result r-empty">' + t('f.r.empty') + '</div>';
-    var why = (r.cats.length ? r.cats : ['none']).map(function (c) { return '<li>' + t('f.c.' + c) + '</li>'; }).join('');
-    return '<div class="result r-' + r.route + '"><h3>' + t('f.r.' + r.route + '.t') + '</h3><p>' + t('f.r.' + r.route + '.b') + '</p>' +
-      '<p class="small">' + t('f.why') + '</p><ul class="clist">' + why + '</ul>' +
-      (r.route === 'care' ? '<p class="care-help">' + t('f.care.help') + '</p>' : '') + '</div>';
-  }
-
-  // Put back what was typed after a redraw. The text goes in as .value, never as HTML.
-  function fillFilter() {
-    var ta = document.getElementById('fText');
-    if (!ta) return;
-    ta.value = S.f.text;
-    document.getElementById('fCount').textContent = ta.value.length + ' / 300';
-    document.getElementById('fOut').innerHTML = S.f.checked ? filterResult() : filterPlaceholder();
-  }
-
-  function wallHtml() {
-    var kinds = [['hug', '🤗', 'wall.r.hug'], ['heart', '💛', 'wall.r.heart'], ['strong', '💪', 'wall.r.strong']];
-    return TH.WALL.map(function (w) {
-      var mine = S.mine[w.id] || {};
-      var reacts = kinds.map(function (r) {
-        return '<button class="react' + (mine[r[0]] ? ' on' : '') + '" data-act="react" data-post="' + w.id + '" data-kind="' + r[0] +
-          '" aria-pressed="' + !!mine[r[0]] + '" aria-label="' + t(r[2]) + '"><span aria-hidden="true">' + r[1] + '</span> ' +
-          (w.base[r[0]] + (mine[r[0]] ? 1 : 0)) + '</button>';
-      }).join('');
-      return '<article class="post"><span class="ptag">' + t('wall.tag.' + w.tag) + '</span><p class="ptext">' + L(w.text) + '</p>' +
-        '<div class="reacts">' + reacts + '</div>' +
-        (w.reply ? '<div class="reply"><b>👩‍🏫 ' + t('wall.reply') + '</b><p>' + L(w.reply) + '</p></div>' : '') +
-        (S.reported[w.id] ? '<p class="small reported">' + t('wall.reported') + '</p>'
-                          : '<button class="link" data-act="report" data-post="' + w.id + '">' + t('wall.report') + '</button>') + '</article>';
-    }).join('');
-  }
-  function bodyWall() {
-    return '<p class="demo-badge">' + t('wall.note') + '</p><div id="wallList">' + wallHtml() + '</div>';
-  }
-
-  function buddyHtml() {
-    var b = TH.BUDDY.filter(function (x) { return x.id === S.buddy; })[0];
-    if (!b) return '<p class="placeholder">' + t('buddy.wait') + '</p>';
-    return '<div class="bubble answer"><span class="mascot" aria-hidden="true">🐰</span><div><p>' + L(b.intro) + '</p><h3>' + t('buddy.try') + '</h3>' +
-      '<ul class="clist">' + L(b.tips).map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div></div>' +
-      '<div class="talkbox"><h3>' + t('buddy.talk') + '</h3><p>' + L(b.talk) + '</p>' +
-      '<button class="btn" data-act="th-open" data-view="help">' + t('buddy.helpbtn') + '</button></div>';
-  }
-  function bodyBuddy() {
-    return '<div class="two buddy"><div><div class="bubble"><span class="mascot" aria-hidden="true">🐰</span><p>' + t('buddy.hello') + '</p></div>' +
-      '<p class="small">' + t('buddy.pick') + '</p><div class="qlist">' + TH.BUDDY.map(function (b) {
-        return '<button class="chip' + (S.buddy === b.id ? ' on' : '') + '" data-act="buddy-q" data-id="' + b.id + '" aria-pressed="' + (S.buddy === b.id) + '">' +
-               b.e + ' ' + L(b.q) + '</button>';
-      }).join('') + '</div></div><div id="buddyOut" aria-live="polite">' + buddyHtml() + '</div></div><p class="disclaimer">' + t('buddy.disc') + '</p>';
-  }
-
-  function bodyHelp() {
-    function card(h) {
-      return '<div class="hc"><span class="he" aria-hidden="true">' + h.e + '</span><div>' + (h.num ? '<div class="num">' + h.num + '</div>' : '') +
-             '<b>' + L(h.name) + '</b>' + (h.desc ? '<p>' + L(h.desc) + '</p>' : '') + '</div></div>';
-    }
-    return '<h2>' + t('help.school') + '</h2><div class="hgrid">' + TH.HELP.school.map(card).join('') + '</div>' +
-      '<h2>' + t('help.hot') + '</h2><div class="hgrid">' + TH.HELP.hotlines.map(card).join('') + '</div>' +
-      '<div class="emg"><h2>🚨 ' + t('help.emg') + '</h2><div class="hgrid">' + TH.HELP.emergency.map(card).join('') + '</div></div>' +
-      '<p class="disclaimer">' + t('help.note') + '</p>';
-  }
-
-  function bodySafety() {
-    var em = ['🎭', '🛡️', '💛', '🤗', '🚩', '🧭', '👩‍🏫'];
-    return '<h2>' + t('safety.title') + '</h2><div class="sgrid">' + em.map(function (e, i) {
-      return '<div class="sc"><span class="se" aria-hidden="true">' + e + '</span><b>' + t('safety.' + (i + 1) + '.t') + '</b><p>' + t('safety.' + (i + 1) + '.d') + '</p></div>';
-    }).join('') + '</div><p class="teaser">' + t('safety.honest') + '</p>';
-  }
-
-  function renderTH() {
-    var v = S.thView;
-    if (v === 'hub') return renderHub();
-    var k = 'th.' + v + '.', em = TILES.filter(function (x) { return x[0] === v; })[0][1];
-    var body = { qr: bodyQr, filter: bodyFilter, wall: bodyWall, buddy: bodyBuddy, help: bodyHelp, safety: bodySafety }[v]();
-    return '<section class="page wide th-page tile-' + v + '"><button class="ghost" data-act="th-hub">' + t('th.back') + '</button>' +
-      '<h1><span aria-hidden="true">' + em + '</span> ' + t(k + 'title') + '</h1>' +
-      '<div class="guide">' + dtl(v + ':purpose', t('ui.purpose'), '<p>' + t(k + 'purpose') + '</p>') +
-      dtl(v + ':how', t('ui.how'), olist([k + 'how1', k + 'how2', k + 'how3'])) + '</div>' + body + '</section>';
   }
 
   function renderStart() {
@@ -411,9 +272,8 @@
     } else {
       $app.innerHTML = { home: renderHome, guide: renderGuide, about1: renderAbout1, soon: renderSoon,
                          about2: function () { return renderFeatureIntro(2); }, about3: function () { return renderFeatureIntro(3); },
-                         th: renderTH, start: renderStart, learn: renderLearn,
+                         start: renderStart, learn: renderLearn,
                          mirror: renderMirror, result: renderResult, end: renderEnd }[S.screen]();
-      if (S.screen === 'th' && S.thView === 'filter') fillFilter();
     }
     requestAnimationFrame(function () {   // let the bars slide to their new size
       $app.querySelectorAll('.fill').forEach(function (el) { el.style.width = el.dataset.w + '%'; });
@@ -498,31 +358,6 @@
     else if (a === 'open3') goto('about3');
     else if (a === 'guide') goto('guide');
     else if (a === 'go2' || a === 'go3') { S.soonFrom = a === 'go2' ? 2 : 3; goto('soon'); }   // being built: Steps 5 and 6
-    else if (a === 'th-hub') { S.thView = 'hub'; goto('th'); }
-    else if (a === 'th-open') { S.thView = el.dataset.view; goto('th'); }
-    else if (a === 'f-sample') {
-      S.f.text = TH.SAMPLES.filter(function (x) { return x.id === el.dataset.id; })[0].text[S.lang];
-      S.f.checked = false;
-      fillFilter();
-    }
-    else if (a === 'f-check') { S.f.checked = true; fillFilter(); }
-    else if (a === 'buddy-q') {
-      S.buddy = el.dataset.id;
-      document.getElementById('buddyOut').innerHTML = buddyHtml();
-      document.querySelectorAll('[data-act="buddy-q"]').forEach(function (b) {
-        var on = b.dataset.id === S.buddy;
-        b.classList.toggle('on', on);
-        b.setAttribute('aria-pressed', on);
-      });
-    }
-    else if (a === 'react' || a === 'report') {
-      var id = el.dataset.post;
-      if (a === 'react') { S.mine[id] = S.mine[id] || {}; S.mine[id][el.dataset.kind] = !S.mine[id][el.dataset.kind]; }
-      else S.reported[id] = true;
-      document.getElementById('wallList').innerHTML = wallHtml();
-      var again = document.querySelector(a === 'react' ? '[data-act="react"][data-post="' + id + '"][data-kind="' + el.dataset.kind + '"]' : '.reported');
-      if (again && a === 'react') again.focus({ preventScroll: true });
-    }
     else if (a === 'learn') { S.card = 0; goto('learn'); }
     else if (a === 'next') learnMove(1);
     else if (a === 'back') learnMove(-1);
@@ -539,15 +374,7 @@
     else if (a === 'behind') { flip(true); document.querySelector('[data-act="flipback"]').focus(); }
     else if (a === 'flipback') { flip(false); document.querySelector('[data-act="behind"]').focus(); }
   });
-  // Keep what is typed in the safety-check box (no redraw, so the cursor stays where it is).
-  document.addEventListener('input', function (e) {
-    if (e.target.id !== 'fText') return;
-    S.f.text = e.target.value;
-    S.f.checked = false;
-    document.getElementById('fCount').textContent = e.target.value.length + ' / 300';
-    document.getElementById('fOut').innerHTML = filterPlaceholder();
-  });
-  // Remember which Purpose / How-to-use boxes are open (the toggle event does not bubble, so listen while capturing).
+  // Remember which How-to-use boxes are open (the toggle event does not bubble, so listen while capturing).
   document.addEventListener('toggle', function (e) {
     var d = e.target;
     if (d && d.tagName === 'DETAILS' && d.dataset.key) S.open[d.dataset.key] = d.open;

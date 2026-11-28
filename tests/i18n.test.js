@@ -2,7 +2,6 @@
 const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
-const TH = require('../js/treehole.js');
 
 // i18n.js attaches to `window`; give it a fake one.
 const root = {};
@@ -42,19 +41,10 @@ test('every key used by app.js exists', () => {
   const used = new Set();
   // only complete keys: t('a.b') or t('a.b', {...}); skip t('a.' + x) which are built from a prefix
   (src.match(/\bt\('([\w.]+)'\s*[,)]/g) || []).forEach(m => used.add(m.match(/'([\w.]+)'/)[1]));
-  const tiles = ['qr', 'filter', 'wall', 'buddy', 'help', 'safety'];
-  tiles.forEach(v => ['title', 'blurb', 'purpose', 'how1', 'how2', 'how3'].forEach(s => used.add('th.' + v + '.' + s)));
   [1, 2, 3].forEach(n => ['title', 'tag', 'desc'].forEach(s => used.add('home.f' + n + '.' + s)));
   ['hobby.', 'buddy2.'].forEach(k => ['lead', 'goal', 'l1', 'l2', 'l3', 'safe.title', 'safe'].forEach(s => used.add(k + s)));
   [1, 2, 3, 4].forEach(i => used.add('guide.loop' + i));
-  [1, 2, 3, 4, 5].forEach(i => { used.add('qr.s' + i); used.add('loop.' + i); });
-  [1, 2, 3, 4].forEach(i => used.add('qr.r' + i));
-  [1, 2, 3, 4, 5, 6, 7].forEach(i => { used.add('safety.' + i + '.t'); used.add('safety.' + i + '.d'); });
-  TH.SAMPLES.forEach(s => used.add('f.sl.' + s.id));
-  ['pass', 'reword', 'block', 'care'].forEach(r => { used.add('f.r.' + r + '.t'); used.add('f.r.' + r + '.b'); });
-  ['none', 'care', 'violence', 'explicit', 'insult', 'privacy'].forEach(c => used.add('f.c.' + c));
-  TH.WALL.forEach(w => used.add('wall.tag.' + w.tag));
-  ['hug', 'heart', 'strong'].forEach(k => used.add('wall.r.' + k));
+  [1, 2, 3, 4, 5].forEach(i => used.add('loop.' + i));
   ['watch', 'like', 'share', 'skip', 'notInterested'].forEach(a => { used.add('act.' + a); used.add('r.' + a); });
   const missing = [...used].filter(k => !(k in EN));
   assert.deepStrictEqual(missing, []);
