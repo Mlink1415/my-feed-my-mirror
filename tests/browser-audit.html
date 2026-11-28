@@ -40,6 +40,8 @@ c('[data-lang=' + LANG + ']');
 snap('home');
 ok(document.querySelectorAll('.hcard').length === 3 && !!q('.hcard.c3'), 'Home: exactly 3 feature cards');
 ok(!!q('[data-act=guide]'), 'Home: has the About & how-to-use button');
+var pl = q('.pickline');
+ok(!!pl && getComputedStyle(pl).borderTopWidth === '0px' && pl.offsetHeight < 60, 'Home: "Pick a feature" is a plain line, not a big card (class clash guard)');
 ok(!q('[data-act=open4]') && !/Tree Hole|心事樹洞/.test(txt()), 'Home: no Tree Hole card');
 ok(!q('[data-act=home]'), 'no Home button on home');
 ok(q('.brand').textContent === 'Beyonda' && document.title === 'Beyonda', 'Home: top bar and tab title say Beyonda');

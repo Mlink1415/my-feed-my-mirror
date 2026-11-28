@@ -87,7 +87,7 @@
         '<button class="btn" data-act="open' + n + '">' + t('home.open') + ' →</button></article>';
     }
     return '<section class="home"><div class="sparkles" aria-hidden="true">✨ 🌸 ⭐ 🍀 ☁️</div><h1>' + t('home.title') + '</h1>' +
-      '<p class="sub">' + t('home.sub') + '</p><p class="pick">' + t('home.pick') + '</p>' +
+      '<p class="sub">' + t('home.sub') + '</p><p class="pickline">' + t('home.pick') + '</p>' +
       '<div class="home-grid three">' + card(1, '📱🪞') + card(2, '🎨⚽') + card(3, '🤖🔬') + '</div>' +
       '<button class="big alt guide-btn" data-act="guide">' + t('home.guide') + '</button></section>';
   }

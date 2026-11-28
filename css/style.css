@@ -224,7 +224,7 @@ h1, h2, h3, .brand, .big, .btn, .chip, .tile .tt {
 @media (max-width: 860px) { .home-grid { grid-template-columns: 1fr; } .two { grid-template-columns: 1fr; } }
 
 /* ---- Beyonda Home: three features + the guide button ---- */
-.home .pick { font-weight: 700; color: var(--muted); margin: .1rem 0 0; }
+.home .pickline { font-weight: 700; color: var(--muted); margin: .1rem 0 0; }
 .home-grid.three { grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
 .home-grid.three .hcard { display: flex; flex-direction: column; padding: 1.4rem 1.1rem 1.2rem; }
 .home-grid.three .hcard .stick { font-size: 3.2rem; }

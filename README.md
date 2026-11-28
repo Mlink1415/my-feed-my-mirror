@@ -28,8 +28,11 @@ To run the tests (needs Node.js, nothing else to install):
 
 ```
 node tests/algorithm.test.js
-python3 tests/run_browser_audit.py   # robot clicks every screen (needs Google Chrome)
+node tests/hobby.test.js
+node tests/buddy.test.js
 node tests/i18n.test.js
+python3 tests/run_browser_audit.py             # robot clicks every screen (needs Google Chrome)
+python3 tools/build_offline.py && python3 tests/run_browser_audit.py --offline   # the one-file copy, no network
 ```
 
 ## Privacy and safety (by design)
@@ -45,8 +48,8 @@ node tests/i18n.test.js
 The app opens on a **Home** screen with three cards and an **About Beyonda & how to use** button:
 
 1. **E-learning Game: My Feed, My Mirror** (Learn · Play): learn how algorithms work and how we use social media so we do not get nudged without noticing. Described below.
-2. **Hobby Recommendation** (Explore · Join): pick what you love and your free time, get 3 matching school corners or clubs. The first is always the Unplug & Connect Club. *(being built: see `BEYONDA-PLAN.md`)*
-3. **AI Buddy** (Ask · Learn): a STEM question helper (robots, science, coding, algorithms) with pre-written answers. It is not a real AI. *(being built: see `BEYONDA-PLAN.md`)*
+2. **Hobby Recommendation** (Explore · Join): pick what you love and your free time, get 3 matching school corners or clubs. The first is always the Unplug & Connect Club. 
+3. **AI Buddy** (Ask · Learn): a STEM question helper (robots, science, coding, algorithms) with pre-written answers. It is not a real AI. 
 
 ## The screens of My Feed, My Mirror
 
@@ -81,8 +84,11 @@ css/style.css         looks
 js/i18n.js            every word the app shows, EN + zh-TW
 js/content.js         the 40 fictional posts, EN + zh-TW
 js/algorithm.js       the teaching model (no DOM; also runs in Node)
+js/hobby.js           Hobby Recommendation: interests, free times, SAMPLE activities, matching rules (no DOM)
+js/buddy.js           AI Buddy: STEM questions with pre-written answers, reflection choices (no DOM)
+tools/build_offline.py  builds my-feed-my-mirror-offline.html (+ .zip): everything in one file
 js/app.js             screens, buttons, drawing
-tests/algorithm.test.js, i18n.test.js, browser-audit.html (+ run_browser_audit.py)
+tests/*.test.js (algorithm, hobby, buddy, i18n), browser-audit.html (+ run_browser_audit.py [--offline])
 RULES.md              "Our algorithm rules" (under 250 words)
 CONTENT-REVIEW.md     checklist for a teacher to review every post
 ```
