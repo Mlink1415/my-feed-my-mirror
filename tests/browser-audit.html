@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Browser audit: a robot clicks through every screen and button, then writes PASS/FAIL lines.
+     Do not open by hand; run:  python3 tests/run_browser_audit.py  -->
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header id="topbar" class="topbar"></header>
+<main id="app"></main>
+<script src="../js/i18n.js"></script>
+<script src="../js/content.js"></script>
+<script src="../js/algorithm.js"></script>
+<script src="../js/treehole.js"></script>
+<script src="../js/app.js"></script>
+<script>
+var LANG = location.hash.slice(1) || 'en', res = [], errs = [];
+window.addEventListener('error', function (e) { errs.push('JS error: ' + e.message); });
+var _ce = console.error; console.error = function () { errs.push('console.error: ' + [].slice.call(arguments).join(' ')); };
+function ok(c, msg) { res.push((c ? 'PASS ' : 'FAIL ') + msg); }
+function q(s) { return document.querySelector(s); }
+function c(s) { var e = q(s); if (!e) { ok(false, 'missing ' + s); return false; } e.click(); return true; }
+function back() { var e = q('[data-act=th-hub]'); if (e) e.click(); }
+function txt() { return q('#topbar').innerText + ' ' + q('#app').innerText; }
+// Raw i18n keys (like "th.qr.title") or undefined/NaN on screen are always a bug.
+function snap(name) {
+  var t = txt();
+  var leaks = (t.match(/\b[a-z]{1,8}\.[a-z0-9]{1,10}(\.[a-z0-9]{1,10}){0,2}\b/g) || []).filter(function (w) {
+    return !/^(www|e\.g|i\.e|index|my-feed)/.test(w) && !/\.(html|js|css)$/.test(w) && !/^\d/.test(w);
+  });
+  ok(leaks.length === 0, 'no raw i18n keys on "' + name + '" ' + (leaks.length ? JSON.stringify(leaks) : ''));
+  ok(!/undefined|NaN|\[object/.test(t), 'no undefined/NaN on "' + name + '"');
+}
+
+c('[data-lang=' + LANG + ']');
+
+// ---------- Home ----------
+snap('home');
+ok(!!q('.hcard.c1') && !!q('.hcard.c2'), 'home has its feature cards');
+ok(!q('[data-act=home]'), 'no Home button on home');
+
+// ---------- Feature 1: My Feed, My Mirror ----------
+c('[data-act=open1]'); snap('about1'); ok(!!q('h1'), 'about1 has a title');
+c('[data-act=go1]'); snap('start'); ok(!!q('[data-act=play]'), 'start has Play');
+c('[data-act=learn]'); for (var i = 0; i < 5; i++) c('[data-act=next]'); snap('learn card 6'); c('[data-act=toplay]');
+for (var i = 0; i < 10; i++) c('[data-action=like]');
+ok(!!q('[data-act=mirror]'), 'Mirror Check button after 10 actions');
+c('[data-act=why]'); ok(!!q('.dialog li'), 'Why dialog lists reasons'); c('[data-act=closewhy]');
+c('[data-act=mirror]'); snap('mirror'); c('[data-act=challenge]');
+var n = 0;
+while (q('[data-action=share]') && n++ < 20) {
+  var v = q('.visual');
+  c('[data-action=' + ((v && /tp-appearance/.test(v.className)) ? 'notInterested' : 'share') + ']');
+}
+ok(!!q('.result-code'), 'challenge ends with a result code'); snap('result');
+c('[data-act=finish]'); snap('end'); c('[data-act=again]');
+ok(!!q('[data-act=play]'), 'Play again returns to Start');
+c('[data-act=home]'); ok(!!q('.hcard'), 'Home button returns to home');
+
+// ---------- Feature 2: Tree Hole (until it is replaced) ----------
+if (q('[data-act=open2]')) {
+  c('[data-act=open2]'); snap('tree hole hub');
+  ['qr', 'filter', 'wall', 'buddy', 'help', 'safety'].forEach(function (v) {
+    back(); c('[data-act=th-open][data-view=' + v + ']');
+    ok(q('h1') && q('h1').textContent.length > 2, v + ': has title');
+    var ds = document.querySelectorAll('details.dtl'); ok(ds.length === 2, v + ': has Purpose + How boxes');
+    ds.forEach(function (x) { x.open = true; x.dispatchEvent(new Event('toggle')); });
+    snap(v);
+  });
+  back(); c('[data-act=th-open][data-view=filter]');
+  var want = { exam: 'r-pass', thanks: 'r-pass', insult: 'r-reword', phone: 'r-reword', threat: 'r-block', low: 'r-care' };
+  Object.keys(want).forEach(function (id) {
+    c('[data-act=f-sample][data-id=' + id + ']'); c('[data-act=f-check]');
+    ok(!!q('#fOut .' + want[id]), 'filter: ' + id + ' -> ' + want[id]);
+  });
+  var ta = q('#fText'); ta.value = '<img src=x onerror=alert(1)> I love my cat'; ta.dispatchEvent(new Event('input', { bubbles: true })); c('[data-act=f-check]');
+  ok(!q('#app img'), 'filter: typed HTML is not injected');
+  back(); c('[data-act=th-open][data-view=buddy]');
+  document.querySelectorAll('[data-act=buddy-q]').forEach(function (ch) { ch.click(); ok(!!q('#buddyOut .talkbox'), 'buddy: answer for ' + ch.dataset.id); });
+  c('[data-act=restart]'); ok(!!q('.hcard'), 'Restart returns to home');
+}
+
+var p = document.createElement('pre'); p.id = 'audit';
+p.textContent = JSON.stringify({ res: res, errs: errs });
+document.body.appendChild(p);
+</script>
+</body>
+</html>
