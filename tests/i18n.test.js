@@ -28,7 +28,7 @@ test('both languages use the same {placeholders}', () => {
 });
 
 test('the Chinese text really is Chinese (except short labels, brand and numbers)', () => {
-  const allowSame = new Set(['brand.home', 'btn.mirror']);
+  const allowSame = new Set(['brand.home', 'home.title', 'btn.mirror']);   // brand names stay in Latin letters
   Object.keys(ZH).forEach(k => {
     if (allowSame.has(k)) return;
     assert.ok(/[一-鿿]/.test(ZH[k]) || ZH[k] === '{n} / {max}', 'zh text without Chinese: ' + k + ' = ' + ZH[k]);

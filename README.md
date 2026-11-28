@@ -1,4 +1,10 @@
-# My Feed, My Mirror: Who Am I Beyond the Likes?
+# Beyonda
+
+*Turning digital interests into real-world connections.* An ASEP 2026 student project (Taiwan × Viet Nam).
+Beyonda is the online layer of a hybrid online-to-offline idea: the app helps students understand their feed and find real activities,
+and the Unplug & Connect Club is the real place to go. The app is being upgraded step by step: see `BEYONDA-PLAN.md`.
+
+## Module 1: My Feed, My Mirror (E-learning game). Who Am I Beyond the Likes?
 
 A small, offline, bilingual (English / Traditional Chinese zh-TW) web app that **simulates** a social-media feed.
 Players see how their own actions change what the feed shows next, why each post appeared, what may be hidden behind a "perfect" post, and whether they can rewrite a feed that drifted toward appearance and comparison.

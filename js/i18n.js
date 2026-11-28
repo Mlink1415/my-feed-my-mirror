@@ -116,11 +116,11 @@
 
       /* ---- Home, About, Tree Hole ---- */
       'nav.home': 'Home',
-      'brand.home': 'Great ASEP · ASEP 2026',
+      'brand.home': 'Beyonda',
       'ui.purpose': '🎯 Purpose',
       'ui.how': '📖 How to use',
-      'home.title': 'Youth Building a Safer Campus',
-      'home.sub': 'Pick a feature to explore ✨',
+      'home.title': 'Beyonda',
+      'home.sub': 'Turning digital interests into real-world connections ✨',
       'home.open': 'Open',
       'home.f1.title': 'My Feed, My Mirror',
       'home.f1.tag': 'Learn · Play',
@@ -380,11 +380,11 @@
 
       /* ---- Home, About, Tree Hole ---- */
       'nav.home': '首頁',
-      'brand.home': 'Great ASEP · ASEP 2026',
+      'brand.home': 'Beyonda',
       'ui.purpose': '🎯 目的',
       'ui.how': '📖 使用方式',
-      'home.title': '一起打造更安心的校園',
-      'home.sub': '選一個功能來看看吧 ✨',
+      'home.title': 'Beyonda',
+      'home.sub': '把數位興趣，變成真實世界的連結 ✨',
       'home.open': '打開',
       'home.f1.title': '我的動態，我的鏡子',
       'home.f1.tag': '學習 · 遊玩',

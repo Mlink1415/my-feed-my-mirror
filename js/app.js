@@ -61,7 +61,8 @@
 
   // ---- drawing ----
   function brandName() {
-    return S.screen === 'home' ? t('brand.home') : S.screen === 'th' ? t('th.title') : t('app');
+    if (S.screen === 'home') return t('brand.home');
+    return t('brand.home') + ' · ' + (S.screen === 'th' ? t('th.title') : t('app'));   // e.g. "Beyonda · My Feed, My Mirror"
   }
 
   function renderTopbar() {

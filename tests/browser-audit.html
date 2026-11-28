@@ -40,9 +40,13 @@ c('[data-lang=' + LANG + ']');
 snap('home');
 ok(!!q('.hcard.c1') && !!q('.hcard.c2'), 'home has its feature cards');
 ok(!q('[data-act=home]'), 'no Home button on home');
+ok(q('.brand').textContent === 'Beyonda' && document.title === 'Beyonda', 'Home: top bar and tab title say Beyonda');
+ok(q('h1').textContent === 'Beyonda', 'Home: big title says Beyonda');
+ok(!/Great ASEP|Safer Campus|更安心的校園/.test(txt()), 'Home: old name and old title are gone');
 
 // ---------- Feature 1: My Feed, My Mirror ----------
 c('[data-act=open1]'); snap('about1'); ok(!!q('h1'), 'about1 has a title');
+ok(/^Beyonda · /.test(q('.brand').textContent) && /^Beyonda · /.test(document.title), 'Feature 1: top bar and tab title start with "Beyonda · "');
 c('[data-act=go1]'); snap('start'); ok(!!q('[data-act=play]'), 'start has Play');
 c('[data-act=learn]'); for (var i = 0; i < 5; i++) c('[data-act=next]'); snap('learn card 6'); c('[data-act=toplay]');
 for (var i = 0; i < 10; i++) c('[data-action=like]');
