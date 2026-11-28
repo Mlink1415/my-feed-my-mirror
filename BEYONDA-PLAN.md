@@ -44,8 +44,8 @@ Nhánh làm việc: `beyonda`. Mốc quay lại: tag `v1-my-feed-my-mirror` (= c
 |---|---|---|
 | 0 | Nhánh `beyonda`, tag `v1`, bộ kiểm tra tự động trong `tests/` | ✅ |
 | 1 | Đổi tên hiển thị → Beyonda (EN + 繁中, README) | ✅ |
-| 2 | Home 3 thẻ + nút Giới thiệu & Hướng dẫn (thẻ mới tạm mở trang “đang xây”, chỉ trên nhánh) | ⏳ |
-| 3 | Gỡ Tree Hole cũ + chữ + test của nó | |
+| 2 | Home 3 thẻ + nút Giới thiệu & Hướng dẫn (thẻ mới tạm mở trang “đang xây”, chỉ trên nhánh) | ✅ |
+| 3 | Gỡ Tree Hole cũ + chữ + test của nó | ⏳ |
 | 4 | Bộ não Hobby (`js/hobby.js`) + test trước | |
 | 5 | 3 màn Hobby Recommendation | |
 | 6 | AI Buddy STEM (viết sẵn) + phần nhìn lại + thẻ “Cần giúp đỡ?” | |

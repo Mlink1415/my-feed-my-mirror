@@ -7,8 +7,10 @@
   var $app = document.getElementById('app'), $top = document.getElementById('topbar');
 
   // Everything the app remembers lives here, in memory only. Reload = fresh start.
-  // screen is one of: home, about1, start, learn, feed, mirror, challenge, result, end, th (Tree Hole)
+  // screen is one of: home, guide, about1, about2, about3, soon, start, learn, feed, mirror, challenge, result, end,
+  // and th (old Tree Hole, removed in Step 3 of BEYONDA-PLAN.md)
   var S = { lang: 'en', screen: 'home', game: null, current: null, prevMix: null, result: null, card: 0,
+            soonFrom: 2,                      // which feature the "coming soon" page belongs to (2 or 3)
             thView: 'hub',                    // Tree Hole page: hub, qr, filter, wall, buddy, help, safety
             f: { text: '', checked: false },  // the safety-check demo (what was typed, was it checked)
             buddy: null,                      // the AI Buddy question that is open
@@ -62,7 +64,9 @@
   // ---- drawing ----
   function brandName() {
     if (S.screen === 'home') return t('brand.home');
-    return t('brand.home') + ' · ' + (S.screen === 'th' ? t('th.title') : t('app'));   // e.g. "Beyonda · My Feed, My Mirror"
+    var name = { th: 'th.title', guide: 'guide.title', about2: 'home.f2.title', about3: 'home.f3.title',
+                 soon: 'home.f' + S.soonFrom + '.title' }[S.screen] || 'app';
+    return t('brand.home') + ' · ' + t(name);   // e.g. "Beyonda · My Feed, My Mirror"
   }
 
   function renderTopbar() {
@@ -81,11 +85,52 @@
     function card(n, em) {
       var k = 'home.f' + n + '.';
       return '<article class="hcard c' + n + '" data-act="open' + n + '"><span class="tag">' + t(k + 'tag') + '</span>' +
-        '<div class="stick" aria-hidden="true">' + em + '</div><h2>' + t(k + 'title') + '</h2><p>' + t(k + 'desc') + '</p>' +
+        '<div class="stick" aria-hidden="true">' + em + '</div>' +
+        (n === 1 ? '<p class="kicker">' + t('home.f1.kicker') + '</p>' : '') +
+        '<h2>' + t(k + 'title') + '</h2><p>' + t(k + 'desc') + '</p>' +
         '<button class="btn" data-act="open' + n + '">' + t('home.open') + ' →</button></article>';
     }
     return '<section class="home"><div class="sparkles" aria-hidden="true">✨ 🌸 ⭐ 🍀 ☁️</div><h1>' + t('home.title') + '</h1>' +
-      '<p class="sub">' + t('home.sub') + '</p><div class="home-grid">' + card(1, '📱🪞') + card(2, '🌳💌') + '</div></section>';
+      '<p class="sub">' + t('home.sub') + '</p><p class="pick">' + t('home.pick') + '</p>' +
+      '<div class="home-grid three">' + card(1, '📱🪞') + card(2, '🎨⚽') + card(3, '🤖🔬') + '</div>' +
+      '<button class="big alt guide-btn" data-act="guide">' + t('home.guide') + '</button></section>';
+  }
+
+  // Intro pages of Hobby Recommendation (2) and AI Buddy (3). Words: "hobby.*" and "buddy2.*" in i18n.js.
+  var INTRO = { 2: { k: 'hobby.', em: '🎨⚽' }, 3: { k: 'buddy2.', em: '🤖🔬' } };
+  function renderFeatureIntro(n) {
+    var k = INTRO[n].k;
+    return '<section class="page wide about"><div class="hero" aria-hidden="true">' + INTRO[n].em + '</div><h1>' + t('home.f' + n + '.title') + '</h1>' +
+      '<p class="lead">' + t(k + 'lead') + '</p>' +
+      '<div class="goalcard"><h2>🎯 ' + t('about1.goal.title') + '</h2><p>' + t(k + 'goal') + '</p></div>' +
+      '<div class="panel left"><h2>' + t('about1.you') + '</h2>' + olist([k + 'l1', k + 'l2', k + 'l3']) + '</div>' +
+      '<div class="panel left safecard"><h2>' + t(k + 'safe.title') + '</h2><p>' + t(k + 'safe') + '</p></div>' +
+      (n === 2 ? '<p class="disclaimer">' + t('hobby.note') + '</p>' : '') +
+      '<div class="row"><button class="ghost" data-act="home">' + t('btn.back') + '</button>' +
+      '<button class="btn" data-act="go' + n + '">' + t('btn.go') + '</button></div></section>';
+  }
+
+  // Placeholder while a feature is being built (Steps 5 and 6). Only on the beyonda branch, never released.
+  function renderSoon() {
+    return '<section class="page"><div class="hero" aria-hidden="true">🚧</div><h1>' + t('soon.title') + '</h1><p>' + t('soon.body') + '</p>' +
+      '<div class="row"><button class="ghost" data-act="open' + S.soonFrom + '">' + t('btn.back') + '</button>' +
+      '<button class="btn" data-act="home">🏠 ' + t('nav.home') + '</button></div></section>';
+  }
+
+  // "About Beyonda & how to use": the loop, then each feature with its steps.
+  function renderGuide() {
+    var feats = [[1, '📱🪞', ['about1.how1', 'about1.how2', 'about1.how3']],
+                 [2, '🎨⚽', ['hobby.l1', 'hobby.l2', 'hobby.l3']],
+                 [3, '🤖🔬', ['buddy2.l1', 'buddy2.l2', 'buddy2.l3']]];
+    return '<section class="page wide guidepage"><div class="hero" aria-hidden="true">📖</div><h1>' + t('guide.title') + '</h1>' +
+      '<p class="lead">' + t('guide.intro') + '</p><h2>' + t('guide.loop.title') + '</h2><ol class="loop">' +
+      [1, 2, 3, 4].map(function (i) { return '<li style="--i:' + (i - 1) + '">' + t('guide.loop' + i) + '</li>'; }).join('') + '</ol>' +
+      '<div class="gcards">' + feats.map(function (f) {
+        return '<div class="gcard c' + f[0] + '"><div class="gem" aria-hidden="true">' + f[1] + '</div><h2>' + t('home.f' + f[0] + '.title') + '</h2>' +
+          '<p>' + t('home.f' + f[0] + '.desc') + '</p><h3>' + t('ui.how') + '</h3>' + olist(f[2]) +
+          '<button class="btn" data-act="open' + f[0] + '">' + t('home.open') + ' →</button></div>';
+      }).join('') + '</div><p class="teaser">' + t('guide.note') + '</p>' +
+      '<div class="row"><button class="ghost" data-act="home">🏠 ' + t('nav.home') + '</button></div></section>';
   }
 
   // A Purpose / How-to-use box that opens when clicked. `key` remembers if it was open.
@@ -364,7 +409,9 @@
       $app.innerHTML = f.html;
       S.prevMix = f.mix;
     } else {
-      $app.innerHTML = { home: renderHome, about1: renderAbout1, th: renderTH, start: renderStart, learn: renderLearn,
+      $app.innerHTML = { home: renderHome, guide: renderGuide, about1: renderAbout1, soon: renderSoon,
+                         about2: function () { return renderFeatureIntro(2); }, about3: function () { return renderFeatureIntro(3); },
+                         th: renderTH, start: renderStart, learn: renderLearn,
                          mirror: renderMirror, result: renderResult, end: renderEnd }[S.screen]();
       if (S.screen === 'th' && S.thView === 'filter') fillFilter();
     }
@@ -447,7 +494,11 @@
     else if (a === 'again') { S.game = null; S.result = null; goto('start'); }
     else if (a === 'open1') goto('about1');
     else if (a === 'go1') goto('start');
-    else if (a === 'open2' || a === 'th-hub') { S.thView = 'hub'; goto('th'); }
+    else if (a === 'open2') goto('about2');
+    else if (a === 'open3') goto('about3');
+    else if (a === 'guide') goto('guide');
+    else if (a === 'go2' || a === 'go3') { S.soonFrom = a === 'go2' ? 2 : 3; goto('soon'); }   // being built: Steps 5 and 6
+    else if (a === 'th-hub') { S.thView = 'hub'; goto('th'); }
     else if (a === 'th-open') { S.thView = el.dataset.view; goto('th'); }
     else if (a === 'f-sample') {
       S.f.text = TH.SAMPLES.filter(function (x) { return x.id === el.dataset.id; })[0].text[S.lang];

@@ -44,7 +44,9 @@ test('every key used by app.js exists', () => {
   (src.match(/\bt\('([\w.]+)'\s*[,)]/g) || []).forEach(m => used.add(m.match(/'([\w.]+)'/)[1]));
   const tiles = ['qr', 'filter', 'wall', 'buddy', 'help', 'safety'];
   tiles.forEach(v => ['title', 'blurb', 'purpose', 'how1', 'how2', 'how3'].forEach(s => used.add('th.' + v + '.' + s)));
-  [1, 2].forEach(n => ['title', 'tag', 'desc'].forEach(s => used.add('home.f' + n + '.' + s)));
+  [1, 2, 3].forEach(n => ['title', 'tag', 'desc'].forEach(s => used.add('home.f' + n + '.' + s)));
+  ['hobby.', 'buddy2.'].forEach(k => ['lead', 'goal', 'l1', 'l2', 'l3', 'safe.title', 'safe'].forEach(s => used.add(k + s)));
+  [1, 2, 3, 4].forEach(i => used.add('guide.loop' + i));
   [1, 2, 3, 4, 5].forEach(i => { used.add('qr.s' + i); used.add('loop.' + i); });
   [1, 2, 3, 4].forEach(i => used.add('qr.r' + i));
   [1, 2, 3, 4, 5, 6, 7].forEach(i => { used.add('safety.' + i + '.t'); used.add('safety.' + i + '.d'); });

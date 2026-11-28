@@ -285,3 +285,36 @@ h1, h2, h3, .brand, .big, .btn, .chip, .tile .tt {
 .th-grid { gap: .8rem; margin-top: .6rem; }
 .tile { min-height: 8.6rem; padding: .7rem .6rem; gap: .15rem; } .tile .te { font-size: 2.2rem; } .tile .tb { font-size: .85rem; }
 @media (max-width: 860px) { .two, #wallList { grid-template-columns: 1fr; } }
+
+/* ---- Beyonda Home: three features + the guide button ---- */
+.home .pick { font-weight: 700; color: var(--muted); margin: .1rem 0 0; }
+.home-grid.three { grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+.home-grid.three .hcard { display: flex; flex-direction: column; padding: 1.4rem 1.1rem 1.2rem; }
+.home-grid.three .hcard .stick { font-size: 3.2rem; }
+.home-grid.three .hcard h2 { font-size: 1.45rem; }
+.home-grid.three .hcard p { font-size: 1rem; flex: 1; }
+.home-grid.three .hcard .btn { align-self: flex-start; }
+.home-grid.three .hcard .tag { align-self: flex-start; }   /* the label keeps its own width */
+.hcard .kicker { flex: none !important; margin: 0 !important; font-weight: 800; font-size: .8rem !important; color: var(--accent); text-transform: uppercase; letter-spacing: .04em; }
+.hcard.c3 { background: linear-gradient(160deg, var(--sky), var(--lav)); }
+.hcard.c3::before { background: repeating-linear-gradient(45deg, rgba(255,255,255,.85) 0 8px, rgba(190,215,255,.95) 8px 16px); }
+.guide-btn { margin-top: 1.6rem; }
+@media (max-width: 1000px) { .home-grid.three { grid-template-columns: 1fr; } }
+
+/* ---- Feature intro pages (Hobby Recommendation, AI Buddy) ---- */
+.safecard { background: #f2fbf6; border-color: #bfe8d0; }
+.safecard p { margin: .2rem 0; }
+
+/* ---- About Beyonda & how to use ---- */
+.gcards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; text-align: left; margin: 1rem 0; }
+.gcard { display: flex; flex-direction: column; border: 3px solid var(--ink); border-radius: 22px; padding: 1rem; box-shadow: 0 5px 0 rgba(31,27,58,.85); }
+.gcard.c1 { background: linear-gradient(160deg, var(--pink), var(--lav)); }
+.gcard.c2 { background: linear-gradient(160deg, var(--mint), var(--butter)); }
+.gcard.c3 { background: linear-gradient(160deg, var(--sky), var(--lav)); }
+.gcard .gem { font-size: 2.2rem; }
+.gcard h2 { margin: .2rem 0; font-size: 1.2rem; border: 0; padding: 0; }
+.gcard h3 { margin: .6rem 0 .2rem; font-size: 1rem; }
+.gcard p { margin: .2rem 0; font-size: .95rem; }
+.gcard .how { flex: 1; }
+.gcard .btn { align-self: flex-start; margin: .6rem 0 0; }
+@media (max-width: 1000px) { .gcards { grid-template-columns: 1fr; } }

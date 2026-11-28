@@ -38,7 +38,9 @@ c('[data-lang=' + LANG + ']');
 
 // ---------- Home ----------
 snap('home');
-ok(!!q('.hcard.c1') && !!q('.hcard.c2'), 'home has its feature cards');
+ok(document.querySelectorAll('.hcard').length === 3 && !!q('.hcard.c3'), 'Home: exactly 3 feature cards');
+ok(!!q('[data-act=guide]'), 'Home: has the About & how-to-use button');
+ok(!q('[data-act=open4]') && !/Tree Hole|心事樹洞/.test(txt()), 'Home: no Tree Hole card');
 ok(!q('[data-act=home]'), 'no Home button on home');
 ok(q('.brand').textContent === 'Beyonda' && document.title === 'Beyonda', 'Home: top bar and tab title say Beyonda');
 ok(q('h1').textContent === 'Beyonda', 'Home: big title says Beyonda');
@@ -63,28 +65,29 @@ c('[data-act=finish]'); snap('end'); c('[data-act=again]');
 ok(!!q('[data-act=play]'), 'Play again returns to Start');
 c('[data-act=home]'); ok(!!q('.hcard'), 'Home button returns to home');
 
-// ---------- Feature 2: Tree Hole (until it is replaced) ----------
-if (q('[data-act=open2]')) {
-  c('[data-act=open2]'); snap('tree hole hub');
-  ['qr', 'filter', 'wall', 'buddy', 'help', 'safety'].forEach(function (v) {
-    back(); c('[data-act=th-open][data-view=' + v + ']');
-    ok(q('h1') && q('h1').textContent.length > 2, v + ': has title');
-    var ds = document.querySelectorAll('details.dtl'); ok(ds.length === 2, v + ': has Purpose + How boxes');
-    ds.forEach(function (x) { x.open = true; x.dispatchEvent(new Event('toggle')); });
-    snap(v);
-  });
-  back(); c('[data-act=th-open][data-view=filter]');
-  var want = { exam: 'r-pass', thanks: 'r-pass', insult: 'r-reword', phone: 'r-reword', threat: 'r-block', low: 'r-care' };
-  Object.keys(want).forEach(function (id) {
-    c('[data-act=f-sample][data-id=' + id + ']'); c('[data-act=f-check]');
-    ok(!!q('#fOut .' + want[id]), 'filter: ' + id + ' -> ' + want[id]);
-  });
-  var ta = q('#fText'); ta.value = '<img src=x onerror=alert(1)> I love my cat'; ta.dispatchEvent(new Event('input', { bubbles: true })); c('[data-act=f-check]');
-  ok(!q('#app img'), 'filter: typed HTML is not injected');
-  back(); c('[data-act=th-open][data-view=buddy]');
-  document.querySelectorAll('[data-act=buddy-q]').forEach(function (ch) { ch.click(); ok(!!q('#buddyOut .talkbox'), 'buddy: answer for ' + ch.dataset.id); });
-  c('[data-act=restart]'); ok(!!q('.hcard'), 'Restart returns to home');
-}
+// ---------- Feature 2 and 3: intro pages (the features themselves come in Steps 5 and 6) ----------
+[[2, 'Unplug'], [3, null]].forEach(function (f) {
+  var n = f[0];
+  c('[data-act=open' + n + ']'); snap('intro ' + n);
+  ok(!!q('.lead') && !!q('.goalcard') && document.querySelectorAll('.how li').length === 3, 'intro ' + n + ': lead, goal and 3 steps');
+  ok(!!q('.safecard'), 'intro ' + n + ': has the safety box');
+  if (f[1]) ok(txt().indexOf(f[1]) !== -1, 'intro ' + n + ': names the Unplug & Connect Club');
+  ok(/^Beyonda · /.test(q('.brand').textContent), 'intro ' + n + ': top bar says Beyonda · ...');
+  c('[data-act=go' + n + ']'); snap('soon ' + n); ok(!!q('h1'), 'soon ' + n + ': placeholder page shows');
+  c('[data-act=open' + n + ']'); ok(!!q('.goalcard'), 'soon ' + n + ': Back returns to the intro');
+  c('[data-act=home]'); ok(document.querySelectorAll('.hcard').length === 3, 'intro ' + n + ': Home works');
+});
+
+// ---------- About Beyonda & how to use ----------
+c('[data-act=guide]'); snap('guide');
+ok(document.querySelectorAll('.gcard').length === 3, 'guide: one card per feature');
+ok(document.querySelectorAll('.loop li').length === 4, 'guide: 4-step loop');
+ok(document.querySelectorAll('.gcard .how li').length === 9, 'guide: 3 steps for each feature');
+[1, 2, 3].forEach(function (n) {
+  c('[data-act=home]'); c('[data-act=guide]');   // the guide button lives on Home
+  c('.gcard [data-act=open' + n + ']'); ok(!!q('h1') && !q('.gcards'), 'guide: Open goes to feature ' + n);
+});
+c('[data-act=restart]'); ok(document.querySelectorAll('.hcard').length === 3, 'Restart returns to Home');
 
 var p = document.createElement('pre'); p.id = 'audit';
 p.textContent = JSON.stringify({ res: res, errs: errs });
