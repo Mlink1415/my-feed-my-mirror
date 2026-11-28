@@ -255,3 +255,31 @@ h1, h2, h3, .brand, .big, .btn, .chip, .tile .tt {
 .gcard .how { flex: 1; }
 .gcard .btn { align-self: flex-start; margin: .6rem 0 0; }
 @media (max-width: 1000px) { .gcards { grid-template-columns: 1fr; } }
+
+/* ---- Hobby Recommendation: pick interests, pick free time, see 3 matches ---- */
+.btn:disabled { opacity: .45; cursor: not-allowed; transform: none; box-shadow: none; }
+.pickgrid { display: grid; grid-template-columns: repeat(5, 1fr); gap: .8rem; margin: 1rem 0 .6rem; }
+.pickgrid.two-picks { grid-template-columns: repeat(2, minmax(0, 15rem)); justify-content: center; }
+.pick { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .3rem; min-height: 7.5rem;
+  border: 3px solid var(--ink); border-radius: 22px; background: #fff; font-weight: 800; font-size: 1.05rem; padding: .6rem;
+  box-shadow: 0 5px 0 rgba(31,27,58,.85); cursor: pointer; transition: transform .15s ease; }
+.pick:hover:not(:disabled) { transform: translateY(-3px); }
+.pick .pe { font-size: 2.4rem; }
+.pick.on { background: var(--butter); outline: 4px solid var(--accent); outline-offset: 2px; }
+.pick:disabled { opacity: .45; cursor: not-allowed; }
+.pick .tick { position: absolute; top: .4rem; right: .6rem; font-size: .85rem; color: var(--accent); }
+.hcount { font-weight: 700; color: var(--muted); margin: .2rem 0; min-height: 1.4em; }
+.matches { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; text-align: left; margin: 1rem 0; }
+.match { display: flex; flex-direction: column; gap: .25rem; background: #fff; border: 3px solid var(--ink); border-radius: 22px; padding: 1rem;
+  box-shadow: 0 5px 0 rgba(31,27,58,.85); }
+.match.pinned { background: linear-gradient(160deg, var(--butter), var(--peach)); }
+.match .me { font-size: 2.3rem; }
+.match h2 { margin: 0; font-size: 1.2rem; border: 0; padding: 0; }
+.match p { margin: .1rem 0; font-size: .95rem; }
+.match .why { color: var(--accent); font-weight: 700; font-size: .9rem; flex: 1; }
+.match .btn { align-self: flex-start; margin: .5rem 0 0; }
+.pinbadge { align-self: flex-start; background: #fff; border: 2px solid var(--ink); border-radius: 999px; padding: .05rem .7rem; font-weight: 800; font-size: .8rem; }
+.joined { background: var(--mint); border: 3px solid var(--ink); border-radius: 20px; padding: .6rem 1rem; text-align: left; margin: .4rem 0 .6rem; }
+.joined h3 { margin: .1rem 0; } .joined p { margin: .2rem 0; }
+@media (max-width: 1000px) { .pickgrid { grid-template-columns: repeat(3, 1fr); } .matches { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .pickgrid, .pickgrid.two-picks { grid-template-columns: 1fr 1fr; } }

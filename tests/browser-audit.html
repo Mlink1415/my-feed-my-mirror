@@ -13,6 +13,7 @@
 <script src="../js/i18n.js"></script>
 <script src="../js/content.js"></script>
 <script src="../js/algorithm.js"></script>
+<script src="../js/hobby.js"></script>
 <script src="../js/app.js"></script>
 <script>
 var LANG = location.hash.slice(1) || 'en', res = [], errs = [];
@@ -71,10 +72,46 @@ c('[data-act=home]'); ok(!!q('.hcard'), 'Home button returns to home');
   ok(!!q('.safecard'), 'intro ' + n + ': has the safety box');
   if (f[1]) ok(txt().indexOf(f[1]) !== -1, 'intro ' + n + ': names the Unplug & Connect Club');
   ok(/^Beyonda · /.test(q('.brand').textContent), 'intro ' + n + ': top bar says Beyonda · ...');
-  c('[data-act=go' + n + ']'); snap('soon ' + n); ok(!!q('h1'), 'soon ' + n + ': placeholder page shows');
-  c('[data-act=open' + n + ']'); ok(!!q('.goalcard'), 'soon ' + n + ': Back returns to the intro');
   c('[data-act=home]'); ok(document.querySelectorAll('.hcard').length === 3, 'intro ' + n + ': Home works');
 });
+
+// ---------- AI Buddy: still a placeholder until Step 6 ----------
+c('[data-act=open3]'); c('[data-act=go3]'); snap('soon 3'); ok(!!q('h1'), 'Buddy: placeholder page shows');
+c('[data-act=open3]'); ok(!!q('.goalcard'), 'Buddy placeholder: Back returns to the intro');
+c('[data-act=home]');
+
+// ---------- Hobby Recommendation: the 3 screens ----------
+function picked(act) { return [].map.call(document.querySelectorAll('[data-act=' + act + '][aria-pressed=true]'), function (b) { return b.dataset.id; }); }
+c('[data-act=open2]'); c('[data-act=go2]'); snap('hobby step 1');
+ok(document.querySelectorAll('[data-act=h-int]').length === 5, 'hobby 1: 5 interests');
+ok(q('[data-act=h-next]').disabled, 'hobby 1: Next is off until something is picked');
+c('[data-act=h-int][data-id=reading]'); c('[data-act=h-int][data-id=science]');
+ok(JSON.stringify(picked('h-int')) === '["reading","science"]' && !q('[data-act=h-next]').disabled, 'hobby 1: picks show and Next turns on');
+ok(/✓ 1/.test(q('[data-act=h-int][data-id=reading]').textContent) && /✓ 2/.test(q('[data-act=h-int][data-id=science]').textContent), 'hobby 1: pick order is shown');
+ok(document.activeElement === q('[data-act=h-int][data-id=science]'), 'hobby 1: focus stays on the pressed button');
+c('[data-act=h-int][data-id=sports]');
+ok(q('[data-act=h-int][data-id=artMusic]').disabled && q('[data-act=h-int][data-id=boardGames]').disabled, 'hobby 1: after 3 picks the others are off');
+q('[data-act=h-int][data-id=artMusic]').click();   // a click on a disabled button must change nothing
+ok(picked('h-int').length === 3, 'hobby 1: a 4th pick is impossible');
+c('[data-act=h-int][data-id=sports]'); ok(picked('h-int').length === 2 && !q('[data-act=h-int][data-id=artMusic]').disabled, 'hobby 1: unpicking frees a place');
+c('[data-act=h-next]'); snap('hobby step 2');
+ok(document.querySelectorAll('[data-act=h-time]').length === 2 && q('[data-act=h-see]').disabled, 'hobby 2: 2 times, See is off at first');
+c('[data-act=h-back]'); ok(JSON.stringify(picked('h-int')) === '["reading","science"]', 'hobby: Back keeps the picks');
+c('[data-act=h-next]'); c('[data-act=h-time][data-id=after]'); c('[data-act=h-see]'); snap('hobby step 3');
+var cards = document.querySelectorAll('.match');
+ok(cards.length === 3, 'hobby 3: exactly 3 matches');
+ok(cards[0].classList.contains('pinned') && /Unplug & Connect/.test(cards[0].textContent), 'hobby 3: the club is first');
+ok(/Book club|讀書會/.test(cards[1].textContent) && /robotics|機器人/.test(cards[2].textContent), 'hobby 3: matches follow the rules (book club, robotics)');
+ok(!q('#joined'), 'hobby 3: no Join message before Join');
+c('[data-act=h-join][data-id=bookclub]');
+ok(!!q('#joined') && document.activeElement === q('#joined'), 'hobby 3: Join shows a message and moves focus to it');
+ok(q('[data-act=h-join][data-id=bookclub]').getAttribute('aria-pressed') === 'true', 'hobby 3: the joined card is marked');
+var other = LANG === 'en' ? 'zh-TW' : 'en';
+c('[data-lang=' + other + ']'); ok(document.querySelectorAll('.match').length === 3 && !!q('#joined'), 'hobby 3: language switch keeps the results');
+c('[data-lang=' + LANG + ']');
+c('[data-act=h-again]'); ok(picked('h-int').length === 0 && /1/.test(q('.step').textContent), 'hobby: Start again clears everything');
+c('[data-act=h-back]'); ok(!!q('.goalcard'), 'hobby 1: Back returns to the intro');
+c('[data-act=home]');
 
 // ---------- About Beyonda & how to use ----------
 c('[data-act=guide]'); snap('guide');

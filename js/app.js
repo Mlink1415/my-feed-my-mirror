@@ -2,14 +2,15 @@
 (function () {
   'use strict';
 
-  var M = window.MFMM, POSTS = window.MFMM_CONTENT.POSTS, I = window.MFMM_I18N;
+  var M = window.MFMM, POSTS = window.MFMM_CONTENT.POSTS, I = window.MFMM_I18N, HB = window.BEYONDA_HOBBY;
   var ACTIONS = [['watch', '👀'], ['like', '❤️'], ['share', '🔁'], ['skip', '⏭️'], ['notInterested', '🚫']];
   var $app = document.getElementById('app'), $top = document.getElementById('topbar');
 
   // Everything the app remembers lives here, in memory only. Reload = fresh start.
-  // screen is one of: home, guide, about1, about2, about3, soon, start, learn, feed, mirror, challenge, result, end
+  // screen is one of: home, guide, about1, about2, about3, soon, hobby, start, learn, feed, mirror, challenge, result, end
   var S = { lang: 'en', screen: 'home', game: null, current: null, prevMix: null, result: null, card: 0,
-            soonFrom: 2,                      // which feature the "coming soon" page belongs to (2 or 3)
+            soonFrom: 3,                      // which feature the "coming soon" page belongs to
+            hobby: freshHobby(),              // Hobby Recommendation: step 1-3, what was picked, what was joined
             open: {} };                       // which How-to-use boxes are open
 
   // The Learn cards. Facts come ONLY from the sources below (names stay in English).
@@ -35,6 +36,8 @@
     var s = (I[S.lang] && I[S.lang][key]) || I.en[key] || key;
     return s.replace(/\{(\w+)\}/g, function (m, k) { return p && k in p ? p[k] : m; });
   }
+  function freshHobby() { return { step: 1, interests: [], times: [], joined: null }; }
+
   // L(text) picks the right language from a { en, 'zh-TW' } pair (for bilingual data files).
   function L(o) { return o[S.lang] || o.en; }
   function formatLikes(n) {
@@ -56,7 +59,7 @@
   // ---- drawing ----
   function brandName() {
     if (S.screen === 'home') return t('brand.home');
-    var name = { guide: 'guide.title', about2: 'home.f2.title', about3: 'home.f3.title',
+    var name = { guide: 'guide.title', about2: 'home.f2.title', about3: 'home.f3.title', hobby: 'home.f2.title',
                  soon: 'home.f' + S.soonFrom + '.title' }[S.screen] || 'app';
     return t('brand.home') + ' · ' + t(name);   // e.g. "Beyonda · My Feed, My Mirror"
   }
@@ -107,6 +110,75 @@
     return '<section class="page"><div class="hero" aria-hidden="true">🚧</div><h1>' + t('soon.title') + '</h1><p>' + t('soon.body') + '</p>' +
       '<div class="row"><button class="ghost" data-act="open' + S.soonFrom + '">' + t('btn.back') + '</button>' +
       '<button class="btn" data-act="home">🏠 ' + t('nav.home') + '</button></div></section>';
+  }
+
+  // ---- Hobby Recommendation: 3 small screens. The matching rules live in hobby.js (tested on their own). ----
+  function nameOf(list) { return function (id) { return L(list.filter(function (x) { return x.id === id; })[0].name); }; }
+
+  function hobbyHeader(n) {
+    return '<p class="step">' + t('hb.step', { n: n }) + '</p><div class="dots" aria-hidden="true">' +
+      [1, 2, 3].map(function (i) { return '<span class="dot' + (i === n ? ' on' : '') + '"></span>'; }).join('') + '</div>';
+  }
+
+  // A big button to pick or unpick. `order` shows "✓ 1", "✓ 2" because the first pick comes first.
+  function pickButton(act, x, on, order, disabled) {
+    return '<button class="pick' + (on ? ' on' : '') + '" data-act="' + act + '" data-id="' + x.id + '" aria-pressed="' + on + '"' +
+      (disabled ? ' disabled' : '') + '><span class="pe" aria-hidden="true">' + x.e + '</span>' + L(x.name) +
+      (on && order ? '<span class="tick">✓ ' + order + '</span>' : '') + '</button>';
+  }
+
+  function renderHobby() {
+    var h = S.hobby, html = '<section class="page wide hobby">' + hobbyHeader(h.step);
+    if (h.step === 1) {
+      var full = h.interests.length >= HB.MAX_INTERESTS;
+      html += '<h1>' + t('hb.q1') + '</h1><p class="small">' + t('hb.q1.hint') + '</p><div class="pickgrid">' +
+        HB.INTERESTS.map(function (x) {
+          var pos = h.interests.indexOf(x.id);
+          return pickButton('h-int', x, pos !== -1, pos + 1, pos === -1 && full);
+        }).join('') + '</div><p class="hcount" aria-live="polite">' + (full ? t('hb.max') : t('hb.count', { n: h.interests.length })) + '</p>' +
+        '<div class="row"><button class="ghost" data-act="h-back">' + t('hb.back') + '</button>' +
+        '<button class="btn" data-act="h-next"' + (h.interests.length ? '' : ' disabled') + '>' + t('hb.next') + '</button></div>';
+    } else if (h.step === 2) {
+      html += '<h1>' + t('hb.q2') + '</h1><p class="small">' + t('hb.q2.hint') + '</p><div class="pickgrid two-picks">' +
+        HB.TIMES.map(function (x) { return pickButton('h-time', x, h.times.indexOf(x.id) !== -1, 0, false); }).join('') + '</div>' +
+        '<div class="row"><button class="ghost" data-act="h-back">' + t('hb.back') + '</button>' +
+        '<button class="btn" data-act="h-see"' + (h.times.length ? '' : ' disabled') + '>' + t('hb.see') + '</button></div>';
+    } else {
+      var res = HB.recommend(h.interests, h.times), joined = null;
+      html += '<h1>' + t('hb.q3') + '</h1>';
+      res.forEach(function (r) { if (r.activity.id === h.joined) joined = r.activity; });
+      if (joined) {
+        html += '<div class="joined" id="joined" role="status" tabindex="-1"><h3>' + t('hb.joined.title', { name: L(joined.name) }) + '</h3>' +
+          '<p>' + t('hb.joined.body') + '</p></div>';
+      }
+      html += '<div class="matches">' + res.map(function (r) {
+        var a = r.activity, chosen = a.id === h.joined;
+        var why = r.pinned ? t('hb.why.club') : t('hb.why.match', { what: r.interests.map(nameOf(HB.INTERESTS)).join(', '),
+                                                                   when: r.times.map(nameOf(HB.TIMES)).join(', ') });
+        return '<article class="match' + (r.pinned ? ' pinned' : '') + '">' + (r.pinned ? '<span class="pinbadge">' + t('hb.pinned') + '</span>' : '') +
+          '<span class="me" aria-hidden="true">' + a.e + '</span><h2>' + L(a.name) + '</h2><p>' + L(a.what) + '</p>' +
+          '<p>🗓️ ' + L(a.when) + '</p><p class="why">' + why + '</p>' +
+          '<button class="btn" data-act="h-join" data-id="' + a.id + '" aria-pressed="' + chosen + '">' + (chosen ? t('hb.chosen') : t('hb.join')) + '</button></article>';
+      }).join('') + '</div>' +
+      (HB.IS_SAMPLE_LIST ? '<p class="disclaimer">' + t('hb.sample') + '</p>' : '') +
+      '<div class="row"><button class="ghost" data-act="h-back">' + t('hb.back') + '</button>' +
+      '<button class="ghost" data-act="h-again">' + t('hb.again') + '</button></div>';
+    }
+    return html + '</section>';
+  }
+
+  // Pick or unpick one id in a list; `max` stops a 4th interest.
+  function toggle(list, id, max) {
+    var i = list.indexOf(id);
+    if (i !== -1) list.splice(i, 1);
+    else if (!max || list.length < max) list.push(id);
+  }
+
+  // Redraw without moving the focus away from the button that was pressed.
+  function redrawKeepFocus(selector) {
+    render();
+    var el = $app.querySelector(selector);
+    if (el) el.focus({ preventScroll: true });
   }
 
   // "About Beyonda & how to use": the loop, then each feature with its steps.
@@ -272,6 +344,7 @@
     } else {
       $app.innerHTML = { home: renderHome, guide: renderGuide, about1: renderAbout1, soon: renderSoon,
                          about2: function () { return renderFeatureIntro(2); }, about3: function () { return renderFeatureIntro(3); },
+                         hobby: renderHobby,
                          start: renderStart, learn: renderLearn,
                          mirror: renderMirror, result: renderResult, end: renderEnd }[S.screen]();
     }
@@ -357,7 +430,14 @@
     else if (a === 'open2') goto('about2');
     else if (a === 'open3') goto('about3');
     else if (a === 'guide') goto('guide');
-    else if (a === 'go2' || a === 'go3') { S.soonFrom = a === 'go2' ? 2 : 3; goto('soon'); }   // being built: Steps 5 and 6
+    else if (a === 'go2' || a === 'h-again') { S.hobby = freshHobby(); goto('hobby'); }
+    else if (a === 'go3') { S.soonFrom = 3; goto('soon'); }   // AI Buddy is being built: Step 6
+    else if (a === 'h-int') { toggle(S.hobby.interests, el.dataset.id, HB.MAX_INTERESTS); redrawKeepFocus('[data-act="h-int"][data-id="' + el.dataset.id + '"]'); }
+    else if (a === 'h-time') { toggle(S.hobby.times, el.dataset.id, 0); redrawKeepFocus('[data-act="h-time"][data-id="' + el.dataset.id + '"]'); }
+    else if (a === 'h-next') { if (S.hobby.interests.length) { S.hobby.step = 2; goto('hobby'); } }
+    else if (a === 'h-see') { if (S.hobby.times.length) { S.hobby.step = 3; S.hobby.joined = null; goto('hobby'); } }
+    else if (a === 'h-back') { if (S.hobby.step > 1) { S.hobby.step -= 1; goto('hobby'); } else goto('about2'); }
+    else if (a === 'h-join') { S.hobby.joined = el.dataset.id; redrawKeepFocus('#joined'); }
     else if (a === 'learn') { S.card = 0; goto('learn'); }
     else if (a === 'next') learnMove(1);
     else if (a === 'back') learnMove(-1);
