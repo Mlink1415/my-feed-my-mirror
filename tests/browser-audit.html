@@ -223,7 +223,9 @@ c('[data-act=b-felt][data-id=game]'); c('#bOut [data-act=go2]');
 ok(document.querySelectorAll('[data-act=c-school]').length === 2 && !q('.cgroup'),
    'loop: AI Buddy -> pick the next activity (fresh start)');
 c('[data-act=home]'); c('[data-act=open1]'); c('[data-act=go1]'); c('[data-act=play]'); for (var k2 = 0; k2 < 10; k2++) c('[data-action=like]');
-c('[data-act=mirror]'); c('[data-act=challenge]'); m = 0;
+c('[data-act=mirror]'); c('[data-act=challenge]');
+ok(document.querySelectorAll('.goal ol.how li').length === 3 && document.querySelectorAll('.goal ul.win li').length === 2 && !/undefined|NaN|\\{[a-z]\\}/.test(q('.goal').textContent), 'challenge: the mission shows 3 steps and 2 win rules in numbers of posts');
+m = 0;
 while (q('[data-action=share]') && m++ < 20) c('[data-action=share]');
 c('[data-act=finish]'); c('[data-act=again]'); ok(!!q('[data-act=play]'), 'loop: Play again still returns to Start');
 c('[data-act=home]');

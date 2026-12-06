@@ -375,12 +375,19 @@
     return { html: html, mix: mix };
   }
 
+  // The challenge rules in "number of posts" (the next 10 posts), so a Grade 6 student can count them.
+  function chNums() {
+    var c = M.CONFIG.challenge;
+    return { a: Math.floor(c.maxAppearancePct * c.window / 100), m: Math.ceil(c.minTopicPct * c.window / 100) };
+  }
+
   // Right-hand panel: meter, counter, and the button that leads to the next screen.
   function renderSide(mix) {
     var n = S.game.actionCount, ch = S.screen === 'challenge', c = M.CONFIG.challenge;
     return '<aside class="side">' +
-      (ch ? '<div class="panel goal"><h2>' + t('ch.title') + '</h2><p>' +
-            t('ch.goal', { n: c.actionLimit, a: c.maxAppearancePct, k: c.minTopics, m: c.minTopicPct }) + '</p></div>' : '') +
+      (ch ? '<div class="panel goal"><h2>🎯 ' + t('ch.title') + '</h2><p>' + t('ch.story') + '</p>' +
+            '<h3>' + t('ch.how.title') + '</h3><ol class="how"><li>' + t('ch.how1') + '</li><li>' + t('ch.how2', { n: c.actionLimit }) + '</li><li>' + t('ch.how3') + '</li></ol>' +
+            '<h3>' + t('ch.win.title') + '</h3><ul class="win"><li>' + t('ch.win1', { a: chNums().a }) + '</li><li>' + t('ch.win2', { k: c.minTopics, m: chNums().m }) + '</li></ul></div>' : '') +
       '<div class="panel"><h2>' + t('meter.title') + '</h2>' + renderMeter(mix) + '</div>' +
       '<p class="counter">' + (ch ? t('ch.counter', { n: n, max: c.actionLimit }) : t('counter', { n: n })) + '</p>' +
       (ch && n > 0 ? '<button class="btn" data-act="check">' + t('ch.check') + '</button>' : '') +
@@ -423,6 +430,8 @@
   function renderResult() {
     var r = S.result;
     return '<section class="page"><h1>' + (r.win ? t('res.win', { n: r.actions }) : t('res.try')) + '</h1>' +
+      '<ul class="rchecks"><li>' + (r.mix.appearance / 10 <= chNums().a ? '✅ ' : '❌ ') + t('res.c1', { x: Math.round(r.mix.appearance / 10), a: chNums().a }) + '</li>' +
+      '<li>' + (r.topicsOk >= M.CONFIG.challenge.minTopics ? '✅ ' : '❌ ') + t('res.c2', { m: chNums().m, y: r.topicsOk, k: M.CONFIG.challenge.minTopics }) + '</li></ul>' +
       '<p class="result-label">' + t('res.code') + '</p><p class="result-code">' + r.code + '</p>' +
       '<div class="panel"><h2>' + t('res.next') + '</h2>' + renderMeter(r.mix, r.mix) + '</div>' +
       '<div class="row"><button class="btn" data-act="challenge">' + t('btn.again') + '</button>' +
