@@ -10,7 +10,6 @@
   // screen is one of: home, guide, about1, about2, about3, hobby, clubs, buddy, start, learn, quiz, feed, mirror, challenge, result, end
   var S = { lang: 'en', screen: 'home', game: null, current: null, prevMix: null, result: null, card: 0,
             buddy: freshBuddy(),              // AI Buddy: ask or reflect, the topic, the question and the feeling picked
-            hobby: freshHobby(),              // Hobby Recommendation: step 1-3, what was picked, what was joined
             quiz: freshQuiz(),                // Quiz time: which step, the pick, if it was checked, how many were right
             open: {} };                       // which How-to-use boxes are open
 
@@ -38,8 +37,7 @@
     var s = (I[S.lang] && I[S.lang][key]) || I.en[key] || key;
     return s.replace(/\{(\w+)\}/g, function (m, k) { return p && k in p ? p[k] : m; });
   }
-  var clubSchool = 'dtd';
-  function freshHobby() { return { step: 1, interests: [], campus: null, joined: null }; }
+  var clubSchool = null;   // Reconnect: no school chosen yet
   function freshQuiz() { return { step: 0, picked: null, checked: false, right: 0 }; }
   function freshBuddy() { return { mode: 'ask', topic: 'robotics', q: null, felt: null }; }
 
@@ -108,63 +106,43 @@
       '<div class="panel left safecard"><h2>' + t(k + 'safe.title') + '</h2><p>' + t(k + 'safe') + '</p></div>' +
       (n === 2 ? '<p class="disclaimer">' + t('hobby.note') + '</p>' : '') +
       '<div class="row"><button class="ghost" data-act="home">' + t('btn.back') + '</button>' +
-      (n === 2 ? '<button class="ghost" data-act="clubs">' + t('btn.clubs') + '</button>' : '') +
       '<button class="btn" data-act="go' + n + '">' + t('btn.go') + '</button></div></section>';
-  }
-
-  // Registration help for the place the student chose (Taren, or one campus of Doan Thi Diem). Data in clubs.js.
-  function placeBox(id) {
-    var pl = HB.PLACES.filter(function (x) { return x.id === id; })[0];
-    if (!pl) return '';
-    var sc = CL.SCHOOLS.filter(function (x) { return x.id === pl.school; })[0];
-    var c = sc.campuses.filter(function (x) { return x.id === id; })[0] || sc.campuses[0];
-    return '<div class="panel left regbox" id="regbox"><h2>📝 ' + t('hb.reg.title', { campus: L(pl.name) }) + '</h2>' +
-      '<p class="small">📍 ' + L(c.where) + '</p><ol class="how">' + sc.quick.map(function (x) { return '<li>' + L(x) + '</li>'; }).join('') + '</ol>' +
-      (c.forms ? '<p class="small">' + t('clubs.forms.hint') + '</p><ul class="clist">' + c.forms[S.lang].map(function (f) { return '<li>' + f + '</li>'; }).join('') + '</ul>' : '') +
-      (c.contacts ? '<p class="small"><b>☎️ ' + t('clubs.call') + '</b></p><ul class="clist">' +
-        c.contacts.map(function (k) { return '<li>' + L(k.who) + ': <b>' + k.phone + '</b></li>'; }).join('') + '</ul>' : '') +
-      '<button class="ghost" data-act="c-open" data-id="' + sc.id + '">' + t('hb.reg.all') + '</button></div>';
   }
 
   // ---- Reconnect: School clubs directory (data in clubs.js) ----
   function renderClubs() {
     var sc = CL.SCHOOLS.filter(function (x) { return x.id === clubSchool; })[0];
     var html = '<section class="page wide clubs"><div class="hero" aria-hidden="true">🏫</div><h1>' + t('clubs.title') + '</h1><p class="lead">' + t('clubs.lead') + '</p>' +
-      '<p class="small">' + t('clubs.pick') + '</p><div class="samples modes">' + CL.SCHOOLS.map(function (x) {
-        return '<button class="chip' + (x.id === clubSchool ? ' on' : '') + '" data-act="c-school" data-id="' + x.id + '" aria-pressed="' + (x.id === clubSchool) + '">' + x.e + ' ' + L(x.name) + '</button>';
-      }).join('') + '</div>';
-    if (!sc.ready) {
-      html += '<div class="panel left"><h2>⏳ ' + t('clubs.soon.title') + '</h2><p>' + L(sc.soon) + '</p></div>';
-    } else {
-      html += '<div class="goalcard"><h2>' + L(sc.name) + '</h2><p><b>' + L(sc.course) + '</b></p><p>' + L(sc.intro) + '</p></div>' +
-        '<div class="panel left"><h2>' + t('clubs.groups') + '</h2><div class="cgroups">' + sc.groups.map(function (g) {
-          return '<div class="cgroup"><h3><span aria-hidden="true">' + g.e + '</span> ' + L(g.name) + '</h3><ul class="clist">' +
-            g.clubs[S.lang].map(function (c) { return '<li>' + c + '</li>'; }).join('') + '</ul></div>';
-        }).join('') + '</div>' + (sc.more ? '<p class="small">' + L(sc.more) + '</p>' : '') + '</div>' +
-        '<div class="panel left"><h2>🗓️ ' + t('clubs.when') + '</h2><ul class="clist">' + sc.slots.map(function (x) {
-          return '<li><span aria-hidden="true">' + x.e + '</span> <b>' + L(x.name) + '</b>: ' + L(x.when) + '</li>'; }).join('') + '</ul>' +
-        '<h3>📍 ' + t('clubs.where') + '</h3><ul class="clist">' + sc.campuses.map(function (c) {
-          return '<li><b>' + L(c.name) + '</b>: ' + L(c.where) + '</li>'; }).join('') + '</ul></div>' +
-        '<div class="panel left"><h2>✅ ' + t('clubs.how') + '</h2><ol class="how">' + sc.how.map(function (x) { return '<li>' + L(x) + '</li>'; }).join('') + '</ol></div>' +
-        (sc.campuses[0].forms ? '<div class="panel left"><h2>📝 ' + t('clubs.forms') + '</h2><div class="cgroups">' + sc.campuses.map(function (c) {
-          return '<div class="cgroup"><h3>' + L(c.name) + '</h3><p class="small">' + t('clubs.forms.hint') + '</p><ul class="clist">' +
-            c.forms[S.lang].map(function (f) { return '<li>' + f + '</li>'; }).join('') + '</ul>' +
-            '<p class="small"><b>☎️ ' + t('clubs.call') + '</b></p><ul class="clist">' +
-            c.contacts.map(function (k) { return '<li>' + L(k.who) + ': <b>' + k.phone + '</b></li>'; }).join('') + '</ul></div>';
-        }).join('') + '</div></div>' : '') +
-        '<div class="panel left safecard"><h2>💡 ' + t('clubs.know') + '</h2><ul class="clist">' + sc.know.map(function (x) { return '<li>' + L(x) + '</li>'; }).join('') + '</ul></div>' +
-        '<p class="src">' + L(sc.source) + '</p><p class="disclaimer">' + (sc.trial ? L(sc.trial) : t('clubs.trial')) + '</p>';
+      '<p class="small">' + t('clubs.pick') + '</p>';
+    if (!sc) {
+      html += '<div class="pickgrid two-picks">' + CL.SCHOOLS.map(function (x) { return pickButton('c-school', x, false, 0, false); }).join('') + '</div>' +
+        '<div class="row"><button class="ghost" data-act="open2">' + t('clubs.back') + '</button></div></section>';
+      return html;
     }
-    return html + '<div class="row"><button class="ghost" data-act="open2">' + t('clubs.back') + '</button>' +
-      '<button class="btn" data-act="go2">' + t('btn.go') + '</button></div></section>';
-  }
-
-  // ---- Hobby Recommendation: 3 small screens. The matching rules live in hobby.js (tested on their own). ----
-  function nameOf(list) { return function (id) { return L(list.filter(function (x) { return x.id === id; })[0].name); }; }
-
-  function hobbyHeader(n) {
-    return '<p class="step">' + t('hb.step', { n: n }) + '</p><div class="dots" aria-hidden="true">' +
-      [1, 2, 3].map(function (i) { return '<span class="dot' + (i === n ? ' on' : '') + '"></span>'; }).join('') + '</div>';
+    html += '<div class="samples modes">' + CL.SCHOOLS.map(function (x) {
+      return '<button class="chip' + (x.id === clubSchool ? ' on' : '') + '" data-act="c-school" data-id="' + x.id + '" aria-pressed="' + (x.id === clubSchool) + '">' + x.e + ' ' + L(x.name) + '</button>';
+    }).join('') + '</div>';
+    html += '<div class="goalcard"><h2>' + L(sc.name) + '</h2><p><b>' + L(sc.course) + '</b></p><p>' + L(sc.intro) + '</p></div>' +
+      '<div class="panel left"><h2>' + t('clubs.groups') + '</h2><div class="cgroups">' + sc.groups.map(function (g) {
+        return '<div class="cgroup"><h3><span aria-hidden="true">' + g.e + '</span> ' + L(g.name) + '</h3><ul class="clist">' +
+          g.clubs[S.lang].map(function (c) { return '<li>' + c + '</li>'; }).join('') + '</ul></div>';
+      }).join('') + '</div>' + (sc.more ? '<p class="small">' + L(sc.more) + '</p>' : '') + '</div>' +
+      '<div class="panel left"><h2>🗓️ ' + t('clubs.when') + '</h2><ul class="clist">' + sc.slots.map(function (x) {
+        return '<li><span aria-hidden="true">' + x.e + '</span> <b>' + L(x.name) + '</b>: ' + L(x.when) + '</li>'; }).join('') + '</ul>' +
+      '<h3>📍 ' + t('clubs.where') + '</h3><ul class="clist">' + sc.campuses.map(function (c) {
+        return '<li><b>' + L(c.name) + '</b>: ' + L(c.where) + '</li>'; }).join('') + '</ul></div>' +
+      '<div class="panel left"><h2>✅ ' + t('clubs.how') + '</h2><ol class="how">' + sc.how.map(function (x) { return '<li>' + L(x) + '</li>'; }).join('') + '</ol></div>' +
+      (sc.campuses[0].forms ? '<div class="panel left"><h2>📝 ' + t('clubs.forms') + '</h2><div class="cgroups">' + sc.campuses.map(function (c) {
+        return '<div class="cgroup"><h3>' + L(c.name) + '</h3><p class="small">' + t('clubs.forms.hint') + '</p><ul class="clist">' +
+          c.forms[S.lang].map(function (f) { return '<li>' + f + '</li>'; }).join('') + '</ul>' +
+          '<p class="small"><b>☎️ ' + t('clubs.call') + '</b></p><ul class="clist">' +
+          c.contacts.map(function (k) { return '<li>' + L(k.who) + ': <b>' + k.phone + '</b></li>'; }).join('') + '</ul></div>';
+      }).join('') + '</div></div>' : '') +
+      '<div class="panel left safecard"><h2>💡 ' + t('clubs.know') + '</h2><ul class="clist">' + sc.know.map(function (x) { return '<li>' + L(x) + '</li>'; }).join('') + '</ul></div>' +
+      '<p class="src">' + L(sc.source) + '</p><p class="disclaimer">' + (sc.trial ? L(sc.trial) : t('clubs.trial')) + '</p>' +
+      '<div class="row"><button class="ghost" data-act="open2">' + t('clubs.back') + '</button>' +
+      '<button class="btn" data-act="b-reflect">' + t('hb.reflect') + '</button></div></section>';
+    return html;
   }
 
   // A big button to pick or unpick. `order` shows "✓ 1", "✓ 2" because the first pick comes first.
@@ -172,45 +150,6 @@
     return '<button class="pick' + (on ? ' on' : '') + '" data-act="' + act + '" data-id="' + x.id + '" aria-pressed="' + on + '"' +
       (disabled ? ' disabled' : '') + '><span class="pe" aria-hidden="true">' + x.e + '</span>' + L(x.name) +
       (on && order ? '<span class="tick">✓ ' + order + '</span>' : '') + '</button>';
-  }
-
-  function renderHobby() {
-    var h = S.hobby, html = '<section class="page wide hobby">' + hobbyHeader(h.step);
-    if (h.step === 1) {
-      html += '<h1>' + t('hb.q1') + '</h1><p class="small">' + t('hb.q1.hint') + '</p><div class="pickgrid three-picks">' +
-        HB.PLACES.map(function (x) { return pickButton('h-campus', x, h.campus === x.id, 0, false); }).join('') + '</div>' +
-        '<div class="row"><button class="ghost" data-act="h-back">' + t('hb.back') + '</button>' +
-        '<button class="btn" data-act="h-next"' + (h.campus ? '' : ' disabled') + '>' + t('hb.next') + '</button></div>';
-    } else if (h.step === 2) {
-      var full = h.interests.length >= HB.MAX_INTERESTS, here = HB.interestsAt(h.campus);
-      html += '<h1>' + t('hb.q2') + '</h1><p class="small">' + t('hb.q2.hint') + '</p><div class="pickgrid">' +
-        HB.INTERESTS.filter(function (x) { return here.indexOf(x.id) !== -1; }).map(function (x) {
-          var pos = h.interests.indexOf(x.id);
-          return pickButton('h-int', x, pos !== -1, pos + 1, pos === -1 && full);
-        }).join('') + '</div><p class="hcount" aria-live="polite">' + (full ? t('hb.max') : t('hb.count', { n: h.interests.length })) + '</p>' +
-        '<div class="row"><button class="ghost" data-act="h-back">' + t('hb.back') + '</button>' +
-        '<button class="btn" data-act="h-see"' + (h.interests.length ? '' : ' disabled') + '>' + t('hb.see') + '</button></div>';
-    } else {
-      var res = HB.recommend(h.interests, h.campus), joined = null;
-      html += '<h1>' + t('hb.q3') + '</h1>';
-      res.forEach(function (r) { if (r.activity.id === h.joined) joined = r.activity; });
-      if (joined) {
-        html += '<div class="joined" id="joined" role="status" tabindex="-1"><h3>' + t('hb.joined.title', { name: L(joined.name) }) + '</h3>' +
-          '<p>' + t('hb.joined.body') + '</p><button class="btn" data-act="b-reflect">' + t('hb.reflect') + '</button></div>';
-      }
-      html += '<div class="matches">' + res.map(function (r) {
-        var a = r.activity, chosen = a.id === h.joined;
-        var why = r.pinned ? t('hb.why.club') : (r.interests.length ? t('hb.why.match', { what: r.interests.map(nameOf(HB.INTERESTS)).join(', ') }) : t('hb.why.other'));
-        return '<article class="match' + (r.pinned ? ' pinned' : '') + '">' + (r.pinned ? '<span class="pinbadge">' + t('hb.pinned') + '</span>' : '') +
-          '<span class="me" aria-hidden="true">' + a.e + '</span><h2>' + L(a.name) + '</h2><p>' + L(a.what) + '</p>' +
-          '<p>🗓️ ' + L(a.when) + '</p><p class="why">' + why + '</p>' +
-          '<button class="btn" data-act="h-join" data-id="' + a.id + '" aria-pressed="' + chosen + '">' + (chosen ? t('hb.chosen') : t('hb.join')) + '</button></article>';
-      }).join('') + '</div>' +
-      placeBox(h.campus) + '<p class="disclaimer">' + t('hb.sample') + '</p>' +
-      '<div class="row"><button class="ghost" data-act="h-back">' + t('hb.back') + '</button>' +
-      '<button class="ghost" data-act="h-again">' + t('hb.again') + '</button></div>';
-    }
-    return html + '</section>';
   }
 
   // Pick or unpick one id in a list; `max` stops a 4th interest.
@@ -489,7 +428,7 @@
     } else {
       $app.innerHTML = { home: renderHome, guide: renderGuide, about1: renderAbout1, buddy: renderBuddy,
                          about2: function () { return renderFeatureIntro(2); }, about3: function () { return renderFeatureIntro(3); },
-                         hobby: renderHobby, clubs: renderClubs,
+                         clubs: renderClubs,
                          start: renderStart, learn: renderLearn, quiz: renderQuiz,
                          mirror: renderMirror, result: renderResult, end: renderEnd }[S.screen]();
     }
@@ -573,24 +512,17 @@
     else if (a === 'open1') goto('about1');
     else if (a === 'go1') goto('start');
     else if (a === 'open2') goto('about2');
-    else if (a === 'clubs') goto('clubs');
     else if (a === 'c-open') { clubSchool = el.dataset.id; goto('clubs'); }
     else if (a === 'c-school') { clubSchool = el.dataset.id; redrawKeepFocus('[data-act="c-school"][data-id="' + clubSchool + '"]'); }
     else if (a === 'open3') goto('about3');
     else if (a === 'guide') goto('guide');
-    else if (a === 'go2' || a === 'h-again') { S.hobby = freshHobby(); goto('hobby'); }
+    else if (a === 'go2') { clubSchool = null; goto('clubs'); }
     else if (a === 'go3') { S.buddy = freshBuddy(); goto('buddy'); }
     else if (a === 'b-reflect') { S.buddy = freshBuddy(); S.buddy.mode = 'reflect'; goto('buddy'); }   // the loop: club -> reflect
     else if (a === 'b-mode') { S.buddy.mode = el.dataset.mode; redrawKeepFocus('[data-act="b-mode"][data-mode="' + el.dataset.mode + '"]'); }
     else if (a === 'b-topic') { S.buddy.topic = el.dataset.id; S.buddy.q = null; redrawKeepFocus('[data-act="b-topic"][data-id="' + el.dataset.id + '"]'); }
     else if (a === 'b-q') { S.buddy.q = el.dataset.id; redrawKeepFocus('[data-act="b-q"][data-id="' + el.dataset.id + '"]'); }
     else if (a === 'b-felt') { S.buddy.felt = el.dataset.id; redrawKeepFocus('[data-act="b-felt"][data-id="' + el.dataset.id + '"]'); }
-    else if (a === 'h-int') { toggle(S.hobby.interests, el.dataset.id, HB.MAX_INTERESTS); redrawKeepFocus('[data-act="h-int"][data-id="' + el.dataset.id + '"]'); }
-    else if (a === 'h-campus') { if (S.hobby.campus !== el.dataset.id) S.hobby.interests = []; S.hobby.campus = el.dataset.id; redrawKeepFocus('[data-act="h-campus"][data-id="' + el.dataset.id + '"]'); }
-    else if (a === 'h-next') { if (S.hobby.campus) { S.hobby.step = 2; goto('hobby'); } }
-    else if (a === 'h-see') { if (S.hobby.interests.length) { S.hobby.step = 3; S.hobby.joined = null; goto('hobby'); } }
-    else if (a === 'h-back') { if (S.hobby.step > 1) { S.hobby.step -= 1; goto('hobby'); } else goto('about2'); }
-    else if (a === 'h-join') { S.hobby.joined = el.dataset.id; redrawKeepFocus('#joined'); }
     else if (a === 'learn') { S.card = 0; goto('learn'); }
     else if (a === 'quiz' || a === 'q-again') { S.quiz = freshQuiz(); goto('quiz'); window.scrollTo(0, 0); }
     else if (a === 'q-begin' || a === 'q-next') { S.quiz.step += 1; S.quiz.picked = null; S.quiz.checked = false; goto('quiz'); window.scrollTo(0, 0); }
