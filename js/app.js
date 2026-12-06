@@ -132,6 +132,12 @@
         '<h3>📍 ' + t('clubs.where') + '</h3><ul class="clist">' + sc.campuses.map(function (c) {
           return '<li><b>' + L(c.name) + '</b>: ' + L(c.where) + '</li>'; }).join('') + '</ul></div>' +
         '<div class="panel left"><h2>✅ ' + t('clubs.how') + '</h2><ol class="how">' + sc.how.map(function (x) { return '<li>' + L(x) + '</li>'; }).join('') + '</ol></div>' +
+        '<div class="panel left"><h2>📝 ' + t('clubs.forms') + '</h2><div class="cgroups">' + sc.campuses.map(function (c) {
+          return '<div class="cgroup"><h3>' + L(c.name) + '</h3><p class="small">' + t('clubs.forms.hint') + '</p><ul class="clist">' +
+            c.forms[S.lang].map(function (f) { return '<li>' + f + '</li>'; }).join('') + '</ul>' +
+            '<p class="small"><b>☎️ ' + t('clubs.call') + '</b></p><ul class="clist">' +
+            c.contacts.map(function (k) { return '<li>' + L(k.who) + ': <b>' + k.phone + '</b></li>'; }).join('') + '</ul></div>';
+        }).join('') + '</div></div>' +
         '<div class="panel left safecard"><h2>💡 ' + t('clubs.know') + '</h2><ul class="clist">' + sc.know.map(function (x) { return '<li>' + L(x) + '</li>'; }).join('') + '</ul></div>' +
         '<p class="src">' + L(sc.source) + '</p><p class="disclaimer">' + t('clubs.trial') + '</p>';
     }

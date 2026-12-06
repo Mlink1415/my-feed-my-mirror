@@ -198,13 +198,14 @@ c('[data-act=h-back]'); ok(!!q('.goalcard'), 'hobby 1: Back returns to the intro
 // ---------- Reconnect: School clubs ----------
 c('[data-act=clubs]'); snap('clubs');
 ok(/School clubs|學校社團/.test(q('h1').textContent) && document.activeElement === q('h1'), 'clubs: opens from the intro, focus on the title');
-ok(document.querySelectorAll('.cgroup').length === 4 && /Football|足球/.test(q('.clubs').textContent) && /Young Chefs|小小廚師/.test(q('.clubs').textContent), 'clubs: 4 groups of real clubs');
+ok(document.querySelectorAll('.cgroup').length === 6 && /Football|足球/.test(q('.clubs').textContent) && /Young Chefs|小小廚師/.test(q('.clubs').textContent), 'clubs: 4 club groups + 2 campus cards');
 ok(/8:00–9:30/.test(q('.clubs').textContent) && /16:30–18:00/.test(q('.clubs').textContent), 'clubs: schedule is shown');
-ok(document.querySelectorAll('.clubs ol.how li').length === 5 && /parent|爸爸媽媽/.test(q('.clubs ol.how').textContent), 'clubs: 5 how-to-join steps, a parent does the form');
-ok(!/forms\.gle|\b0\d{3}[ .]?\d{3}/.test(q('.clubs').textContent) && !q('.clubs a'), 'clubs: no links, no phone numbers on the page');
+ok(document.querySelectorAll('.clubs ol.how li').length === 6 && /parent|爸爸媽媽/.test(q('.clubs ol.how').textContent), 'clubs: 6 how-to-join steps, a parent does the form');
+ok(document.querySelectorAll('.clubs .cgroup .clist li b').length === 6 && /0879 625 888/.test(q('.clubs').textContent) && /0866 191 475/.test(q('.clubs').textContent), 'clubs: forms and 6 phone numbers (3 per campus) are shown');
+ok(!/forms\.gle|\d{10,}/.test(q('.clubs').textContent) && !q('.clubs a'), 'clubs: no form links, no bank account, no clickable links');
 ok(!!q('.clubs .disclaimer') && /thcs-doanthidiem/.test(q('.clubs .src').textContent), 'clubs: source and "trial content" note');
 c('[data-act=c-school][data-id=taren]'); ok(!q('.cgroup') && /Taren/.test(q('.clubs').textContent) && document.activeElement === q('[data-act=c-school][data-id=taren]'), 'clubs: Taren shows "coming soon", focus stays');
-c('[data-act=c-school][data-id=dtd]'); c('[data-lang=' + other + ']'); ok(document.querySelectorAll('.cgroup').length === 4, 'clubs: language switch keeps the school');
+c('[data-act=c-school][data-id=dtd]'); c('[data-lang=' + other + ']'); ok(document.querySelectorAll('.cgroup').length === 6, 'clubs: language switch keeps the school');
 c('[data-lang=' + LANG + ']'); c('[data-act=open2]'); ok(!!q('.goalcard') && !q('.clubs'), 'clubs: Back returns to the intro');
 ok(/Reconnect/.test(q('h1').textContent), 'Reconnect: the feature title is the new name');
 c('[data-act=home]');

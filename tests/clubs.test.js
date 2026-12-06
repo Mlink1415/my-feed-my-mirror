@@ -42,16 +42,20 @@ test('schedule and rules match the post: Saturday morning 8:00-9:30 and 9:40-11:
   assert.strictEqual(s.slots.length, 2);
 });
 
-test('privacy: no phone numbers, bank accounts, e-mails or form links; a parent does the form and payment', () => {
-  const all = JSON.stringify(C.SCHOOLS);
-  assert.ok(!/\b0\d{2,3}[ .]?\d{3}[ .]?\d{3,4}\b/.test(all), 'phone number');
-  assert.ok(!/\b\d{10,}\b/.test(all), 'long number (bank account?)');
+test('contacts: only the 5 phone numbers of the school post, nothing else private', () => {
+  const s = ready[0], all = JSON.stringify(C.SCHOOLS);
+  const phones = [].concat(...s.campuses.map(c => c.contacts.map(k => k.phone)));
+  assert.deepStrictEqual(phones.slice().sort(), ['0866 191 475', '0879 625 888', '0968 779 066', '0977 280 838', '0377 055 852', '0377 055 852'].sort());
+  s.campuses.forEach(c => { assert.ok(c.contacts.length >= 3 && c.forms.en.length === c.forms['zh-TW'].length && c.forms.en.length >= 2, c.id); c.contacts.forEach(k => both(k.who, 'who')); });
+  const rest = all.replace(/\b0\d{3} \d{3} \d{3}\b/g, '');
+  assert.ok(!/\b\d{9,}\b/.test(rest), 'bank account or other long number');
   assert.ok(!/forms\.gle|drive\.google|@|https?:/i.test(all), 'link or e-mail');
-  assert.ok(/parent or guardian/.test(JSON.stringify(ready[0].how)));
+  assert.ok(/parent or guardian/.test(JSON.stringify(s.how)) && /account numbers are in the school/.test(JSON.stringify(s.how)));
+  assert.strictEqual(s.how.length, 6);
 });
 
 test('no invented dates: nothing but the course year and the times above', () => {
-  const all = JSON.stringify(ready[0]).replace(/2026–2027/g, '').replace(/\d{1,2}:\d{2}/g, '');
+  const all = JSON.stringify(ready[0]).replace(/\b0\d{3} \d{3} \d{3}\b/g, '').replace(/2026–2027/g, '').replace(/\d{1,2}:\d{2}/g, '');
   assert.deepStrictEqual((all.match(/\b\d+\b/g) || []).filter(n => !/^(1|2|10|48)$/.test(n)), [], 'unexpected number');
 });
 

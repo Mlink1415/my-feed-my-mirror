@@ -25,8 +25,20 @@
       ],
       more: { en: 'And more: the school may add or change clubs each course.', 'zh-TW': '還有其他社團：學校每一期可能會增加或調整。' },
       campuses: [
-        { id: 'c1', name: { en: 'Campus 1', 'zh-TW': '第 1 校區' }, where: { en: '48 Luu Huu Phuoc, Nam Tu Liem, Ha Noi', 'zh-TW': '河內，南從廉，Luu Huu Phuoc 街 48 號' } },
-        { id: 'c2', name: { en: 'Campus 2', 'zh-TW': '第 2 校區' }, where: { en: 'Nguyen Dinh Tu, Dong Ngac ward, Ha Noi', 'zh-TW': '河內，東岳坊，Nguyen Dinh Tu 街' } }
+        { id: 'c1', name: { en: 'Campus 1', 'zh-TW': '第 1 校區' }, where: { en: '48 Luu Huu Phuoc, Nam Tu Liem, Ha Noi', 'zh-TW': '河內，南從廉，Luu Huu Phuoc 街 48 號' },
+          forms: { en: ['Saturday morning clubs', 'Wednesday & Thursday afternoon clubs', 'Second foreign language club', 'Minds Speak club'],
+                   'zh-TW': ['週六早上社團', '週三、週四下午社團', '第二外語社團', 'Minds Speak 社團'] },
+          contacts: [
+            { who: { en: 'Talent clubs: Thầy Thọ', 'zh-TW': '才藝社團：Thọ 老師' }, phone: '0879 625 888' },
+            { who: { en: 'Talent clubs: Thầy Thắng', 'zh-TW': '才藝社團：Thắng 老師' }, phone: '0968 779 066' },
+            { who: { en: 'Second foreign language & Minds Speak: Cô Tâm', 'zh-TW': '第二外語與 Minds Speak：Tâm 老師' }, phone: '0377 055 852' }] },
+        { id: 'c2', name: { en: 'Campus 2', 'zh-TW': '第 2 校區' }, where: { en: 'Nguyen Dinh Tu, Dong Ngac ward, Ha Noi', 'zh-TW': '河內，東岳坊，Nguyen Dinh Tu 街' },
+          forms: { en: ['Saturday morning and Wednesday afternoon clubs (one form)', 'Minds Speak club (English communication)'],
+                   'zh-TW': ['週六早上與週三下午社團（同一份表單）', 'Minds Speak 社團（英語溝通）'] },
+          contacts: [
+            { who: { en: 'Clubs: Thầy Dũng', 'zh-TW': '社團：Dũng 老師' }, phone: '0866 191 475' },
+            { who: { en: 'Clubs: Thầy Quân', 'zh-TW': '社團：Quân 老師' }, phone: '0977 280 838' },
+            { who: { en: 'Minds Speak: Cô Tâm', 'zh-TW': 'Minds Speak：Tâm 老師' }, phone: '0377 055 852' }] }
       ],
       slots: [
         { e: '☀️', name: { en: 'Saturday morning clubs', 'zh-TW': '週六早上社團' },
@@ -35,16 +47,17 @@
           when: { en: '16:30–18:00', 'zh-TW': '16:30–18:00' } }
       ],
       how: [
-        { en: 'Look at the club groups and choose what you love.', 'zh-TW': '看看社團分類，選出你喜歡的。' },
-        { en: 'Choose up to 2 clubs (a few clubs fill both slots).', 'zh-TW': '最多選 2 個社團（少數社團會佔滿兩個時段）。' },
-        { en: 'Ask a parent or guardian to fill in the online form for your campus. The links are in the school’s post.', 'zh-TW': '請爸爸媽媽或監護人，為你的校區填寫線上表單。連結在學校的公告裡。' },
-        { en: 'A parent or guardian pays the fee as the school says (at the accounting office or by bank transfer).', 'zh-TW': '由爸爸媽媽或監護人依學校的說明繳費（到會計室，或銀行轉帳）。' },
-        { en: 'Questions? Ask the club teachers. Their names and numbers are in the school’s post.', 'zh-TW': '有問題？請問社團老師。老師的姓名和電話在學校的公告裡。' }
+        { en: 'Look at the club groups and choose what you love. You can choose up to 2 clubs (a few clubs fill both slots).', 'zh-TW': '看看社團分類，選出你喜歡的。最多可以選 2 個社團（少數社團會佔滿兩個時段）。' },
+        { en: 'Check which campus you study at. Each campus has its own online forms (listed below).', 'zh-TW': '確認你在哪個校區。每個校區有自己的線上表單（列在下面）。' },
+        { en: 'Ask a parent or guardian to open the registration post on the school’s website or fanpage and fill in the online form for your campus and club type.', 'zh-TW': '請爸爸媽媽或監護人打開學校網站或粉絲專頁上的報名公告，為你的校區和社團類型填寫線上表單。' },
+        { en: 'Register in the registration window of the course. It is short, so do not wait.', 'zh-TW': '要在該期的報名時間內報名。時間很短，不要拖。' },
+        { en: 'A parent or guardian pays the fee at the school accounting office or by bank transfer. The account numbers are in the school’s post. In the transfer note write: student’s name_class_club_day.', 'zh-TW': '由爸爸媽媽或監護人到學校會計室繳費，或用銀行轉帳。帳號在學校的公告裡。轉帳備註寫：學生姓名_班級_社團_星期。' },
+        { en: 'Questions before you register? Call the club teachers of your campus (numbers below).', 'zh-TW': '報名前有問題？請打電話給你所在校區的社團老師（電話在下面）。' }
       ],
       know: [
         { en: 'A club opens only when at least 10 students join.', 'zh-TW': '社團要至少 10 位學生報名才會開班。' },
         { en: 'You cannot change clubs in the middle of a course, so look carefully first.', 'zh-TW': '一期中途不能換社團，所以要先看清楚。' },
-        { en: 'Registration has a short time window each course.', 'zh-TW': '每一期的報名時間都很短。' }
+        { en: 'Registration has a short time window each course. The numbers and forms are for Course 1, 2026–2027: always check the school’s newest post.', 'zh-TW': '每一期的報名時間都很短。這裡的電話和表單是第 1 期（2026–2027）的，請務必看學校最新的公告。' }
       ],
       source: { en: 'Source: Doan Thi Diem Secondary School, post “Register for Talent & Foreign-language Clubs, Course 1, 2026–2027”. School website: thcs-doanthidiem.edu.vn/posts/hoat-dong-ngoai-khoa',
                 'zh-TW': '資料來源：Doan Thi Diem 國中公告「才藝與外語社團第 1 期（2026–2027 學年）報名」。學校網站：thcs-doanthidiem.edu.vn/posts/hoat-dong-ngoai-khoa' }
