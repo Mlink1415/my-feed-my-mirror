@@ -81,6 +81,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outlin
 .visual.tp-appearance { background: #fde3f0; } .visual.tp-hobbies { background: #ffeed8; }
 .visual.tp-learning { background: #dcecff; }   .visual.tp-friends { background: #d9f5e6; }
 .visual.tp-fun { background: #ebe1ff; }
+.visual { overflow: hidden; } .visual img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 16px; }
 
 /* ---- "Why am I seeing this?" pop-up ---- */
 .backdrop { position: fixed; inset: 0; background: rgba(31, 27, 58, .55); display: grid; place-items: center; padding: 1rem; z-index: 10; }

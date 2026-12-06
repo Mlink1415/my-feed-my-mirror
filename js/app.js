@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  var M = window.MFMM, POSTS = window.MFMM_CONTENT.POSTS, I = window.MFMM_I18N, HB = window.BEYONDA_HOBBY, BD = window.BEYONDA_BUDDY, QZ = window.BEYONDA_QUIZ;
+  var M = window.MFMM, POSTS = window.MFMM_CONTENT.POSTS, I = window.MFMM_I18N, HB = window.BEYONDA_HOBBY, BD = window.BEYONDA_BUDDY, QZ = window.BEYONDA_QUIZ, PH = window.MFMM_PHOTOS || {};
   var ACTIONS = [['watch', '👀'], ['like', '❤️'], ['share', '🔁'], ['skip', '⏭️'], ['notInterested', '🚫']];
   var $app = document.getElementById('app'), $top = document.getElementById('topbar');
 
@@ -373,7 +373,7 @@
       '<div class="stage"><section class="phone"><div class="flip" id="flip"><div class="flip-inner">' +
       '<div class="face front" id="front" aria-live="polite">' +
         '<div class="head"><span class="avatar" aria-hidden="true">' + p.avatarEmoji + '</span>' + p.creator + '</div>' +
-        '<div class="visual tp-' + p.topic + '" aria-hidden="true">' + p.visual + '</div>' +
+        '<div class="visual tp-' + p.topic + '" aria-hidden="true">' + (PH[p.id] ? "<img alt='' src='" + PH[p.id] + "'>" : p.visual) + '</div>' +
         '<div class="caption">' + p.caption[S.lang] + '</div>' +
         '<div class="likes">❤️ ' + t('likes', { n: formatLikes(p.likes) }) + '</div>' +
         '<div class="links"><button class="link" data-act="why">' + t('link.why') + '</button>' +
