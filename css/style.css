@@ -354,3 +354,22 @@ h1, h2, h3, .brand, .big, .btn, .chip, .tile .tt {
 .mtable .dotc { display: inline-block; width: .8rem; height: .8rem; border-radius: 50%; margin-right: .5rem; vertical-align: middle; }
 .mtable + .small { text-align: center; color: var(--muted); font-size: .85rem; margin: 0 0 1rem; }
 
+
+/* ---- Reconnect: the 8-9-10 rule ---- */
+.rule .rh { margin: 1.2rem 0 .6rem; }
+.rcards { display: grid; gap: .8rem; margin-bottom: 1rem; }
+.rcard { display: flex; gap: 1rem; align-items: center; text-align: left; background: #fff; border: 3px solid var(--ink); border-radius: 20px; padding: .8rem 1rem; box-shadow: 0 5px 0 rgba(31,27,58,.85); }
+.rcard h3 { margin: 0 0 .2rem; } .rcard p { margin: .15rem 0; }
+.rnum { flex: none; width: 4.2rem; height: 4.2rem; border-radius: 50%; display: grid; place-items: center; font-size: 2.2rem; font-weight: 800; border: 3px solid var(--ink); }
+.r8 .rnum { background: var(--lav); } .r9 .rnum { background: var(--pink); } .r10 .rnum { background: var(--mint); }
+.rticks { list-style: none; padding: 0; margin: 0 0 .6rem; }
+.rtick { display: flex; align-items: center; gap: .8rem; width: 100%; min-height: 52px; margin: .35rem 0; padding: .4rem .9rem; text-align: left; font-size: 1.05rem; font-weight: 700; background: #fff; border: 2px solid var(--ink); border-radius: 16px; cursor: pointer; }
+.rtick .box { flex: none; width: 1.8rem; height: 1.8rem; border: 3px solid var(--ink); border-radius: 8px; display: grid; place-items: center; font-weight: 800; background: #fff; }
+.rtick.on { background: var(--mint); } .rtick.on .box { background: var(--accent); color: #fff; }
+.rprog { font-weight: 800; margin: .4rem 0; }
+.bookfeat { background: var(--sky); border-radius: 16px; padding: .7rem 1rem; margin: .6rem 0 1rem; }
+.bookfeat p { margin: .2rem 0; }
+.btitle { font-size: 1.25rem; font-weight: 800; margin: .2rem 0; }
+.flabel { display: block; font-weight: 700; margin: .7rem 0 .25rem; }
+.finput { width: 100%; box-sizing: border-box; min-height: 44px; padding: .4rem .8rem; font: inherit; border: 2px solid var(--ink); border-radius: 12px; }
+.bookcard { background: linear-gradient(160deg, var(--butter), var(--pink)); border: 3px solid var(--ink); border-radius: 20px; padding: .8rem 1.2rem; margin: .8rem 0; text-align: center; box-shadow: 0 5px 0 rgba(31,27,58,.85); }

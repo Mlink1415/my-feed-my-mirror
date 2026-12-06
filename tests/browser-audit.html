@@ -182,6 +182,23 @@ var other = LANG === 'en' ? 'zh-TW' : 'en';
 c('[data-lang=' + other + ']'); ok(document.querySelectorAll('.cgroup').length === 5 && picked('c-school').join() === 'taren', 'clubs: language switch keeps the school');
 c('[data-lang=' + LANG + ']'); ok(!!q('[data-act=b-reflect]'), 'clubs: a way to reflect with AI Buddy after the club');
 c('[data-act=open2]'); ok(!!q('.goalcard') && !q('.clubs'), 'clubs: Back returns to the intro');
+// ---------- Reconnect: the 8-9-10 rule page ----------
+ok(!!q('[data-act=rule]'), '8-9-10: the Reconnect intro has the rule button');
+c('[data-act=rule]'); snap('rule 8-9-10');
+ok(document.querySelectorAll('.rcard').length === 3 && /8/.test(q('.r8 .rnum').textContent) && /9/.test(q('.r9 .rnum').textContent) && /10/.test(q('.r10 .rnum').textContent), '8-9-10: three challenge cards 8, 9, 10');
+ok(document.querySelectorAll('.rtick').length === 3 && document.querySelectorAll('.rtick[aria-pressed=true]').length === 0, '8-9-10: a 3-item checklist, nothing ticked at first');
+c('.rtick[data-id="8"]'); c('.rtick[data-id="10"]');
+ok(document.querySelectorAll('.rtick[aria-pressed=true]').length === 2 && /2/.test(q('.rprog').textContent) && document.activeElement === q('.rtick[data-id="10"]'), '8-9-10: ticking works, progress says 2, focus stays');
+c('.rtick[data-id="9"]'); ok(document.querySelectorAll('.rtick.on').length === 3 && /🎉/.test(q('.rprog').textContent), '8-9-10: all three ticked shows the well-done line');
+c('[data-act=r-reset]'); ok(document.querySelectorAll('.rtick.on').length === 0, '8-9-10: a new day clears the ticks');
+c('[data-act=r-make]'); ok(!q('.bookcard') && !!q('[role=alert]'), '8-9-10: no book title, no card, a gentle message');
+q('#bkTitle').value = '<b>Test</b> & "Book"'; q('#bkTitle').dispatchEvent(new Event('input', { bubbles: true }));
+q('#bkLine').value = '<img src=x onerror=1> nice'; q('#bkLine').dispatchEvent(new Event('input', { bubbles: true }));
+c('[data-act=r-make]'); ok(!!q('.bookcard') && !q('.bookcard b') && !q('.bookcard img') && /<b>Test<\/b>/.test(q('.bookcard .btitle').textContent), '8-9-10: the book card shows the typed text safely (no HTML runs)');
+c('[data-act=r-again]'); ok(!q('.bookcard') && q('#bkTitle').value === '', '8-9-10: Write another gives an empty form');
+ok(/Anxious Generation/.test(q('.bookfeat').textContent) && !/undefined|NaN|\{[a-z]\}|rl\.[a-z]/.test(q('.rule').textContent) && !q('.rule a'), '8-9-10: the featured book is shown, no raw keys, no links');
+c('[data-act=go2]'); ok(document.querySelectorAll('[data-act=c-school]').length === 2, '8-9-10: Let\'s go continues to the school choice');
+ok(!!q('[data-act=rule]'), '8-9-10: the school choice also has the rule button');
 c('[data-act=home]');
 
 // ---------- About Beyonda & how to use ----------

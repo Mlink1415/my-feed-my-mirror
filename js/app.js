@@ -8,9 +8,11 @@
 
   // Everything the app remembers lives here, in memory only. Reload = fresh start.
   // screen is one of: home, guide, about1, about2, about3, hobby, clubs, buddy, start, learn, quiz, feed, mirror, end
+  function freshRule() { return { done: {}, title: '', line: '', card: null, need: false }; }
   var S = { lang: 'en', screen: 'home', game: null, current: null, prevMix: null, card: 0,
             buddy: freshBuddy(),              // AI Buddy: ask or reflect, the topic, the question and the feeling picked
             quiz: freshQuiz(),                // Quiz time: which step, the pick, if it was checked, how many were right
+            rule: freshRule(),                // 8-9-10 page: today's ticks and the book card (memory only, never saved)
             open: {} };                       // which How-to-use boxes are open
 
   // The Learn cards. Facts come ONLY from the sources below (names stay in English).
@@ -62,7 +64,7 @@
   // ---- drawing ----
   function brandName() {
     if (S.screen === 'home') return t('brand.home');
-    var name = { guide: 'guide.title', about2: 'home.f2.title', about3: 'home.f3.title', hobby: 'home.f2.title', clubs: 'clubs.title',
+    var name = { guide: 'guide.title', about2: 'home.f2.title', about3: 'home.f3.title', hobby: 'home.f2.title', clubs: 'clubs.title', rule: 'rl.title',
                  buddy: 'home.f3.title' }[S.screen] || 'app';
     return t('brand.home') + ' · ' + t(name);   // e.g. "Beyonda · My Feed, My Mirror"
   }
@@ -105,6 +107,7 @@
       '<div class="panel left"><h2>' + t('about1.you') + '</h2>' + olist([k + 'l1', k + 'l2', k + 'l3']) + '</div>' +
       '<div class="panel left safecard"><h2>' + t(k + 'safe.title') + '</h2><p>' + t(k + 'safe') + '</p></div>' +
       (n === 2 ? '<p class="disclaimer">' + t('hobby.note') + '</p>' : '') +
+      (n === 2 ? '<div class="row"><button class="big alt" data-act="rule">' + t('btn.rule') + '</button></div>' : '') +
       '<div class="row"><button class="ghost" data-act="home">' + t('btn.back') + '</button>' +
       '<button class="btn" data-act="go' + n + '">' + t('btn.go') + '</button></div></section>';
   }
@@ -116,7 +119,8 @@
       '<p class="small">' + t('clubs.pick') + '</p>';
     if (!sc) {
       html += '<div class="pickgrid two-picks">' + CL.SCHOOLS.map(function (x) { return pickButton('c-school', x, false, 0, false); }).join('') + '</div>' +
-        '<div class="row"><button class="ghost" data-act="open2">' + t('clubs.back') + '</button></div></section>';
+        '<div class="row"><button class="ghost" data-act="open2">' + t('clubs.back') + '</button>' +
+        '<button class="btn" data-act="rule">' + t('btn.rule') + '</button></div></section>';
       return html;
     }
     html += '<div class="samples modes">' + CL.SCHOOLS.map(function (x) {
@@ -141,9 +145,49 @@
       '<div class="panel left safecard"><h2>💡 ' + t('clubs.know') + '</h2><ul class="clist">' + sc.know.map(function (x) { return '<li>' + L(x) + '</li>'; }).join('') + '</ul></div>' +
       '<p class="src">' + L(sc.source) + '</p><p class="disclaimer">' + (sc.trial ? L(sc.trial) : t('clubs.trial')) + '</p>' +
       '<div class="row"><button class="ghost" data-act="open2">' + t('clubs.back') + '</button>' +
+      '<button class="ghost" data-act="rule">' + t('btn.rule') + '</button>' +
       '<button class="btn" data-act="b-reflect">' + t('hb.reflect') + '</button></div></section>';
     return html;
   }
+
+  // ---- Reconnect: the 8-9-10 rule (the team's own idea): three daily challenges, a checklist, and the book corner ----
+  function esc(x) { return String(x).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  var RULE_ITEMS = [{ id: '8', n: 8, em: '😴', c: 'c8' }, { id: '9', n: 9, em: '💬', c: 'c9' }, { id: '10', n: 10, em: '📖', c: 'c10' }];
+  function renderRule() {
+    var R = S.rule, done = RULE_ITEMS.filter(function (x) { return R.done[x.id]; }).length;
+    var cards = RULE_ITEMS.map(function (x) {
+      return '<article class="rcard r' + x.n + '"><div class="rnum" aria-hidden="true">' + x.n + '</div><div><h3><span aria-hidden="true">' + x.em + '</span> ' + t('rl.' + x.c + '.name') +
+        ' <span class="small">(' + x.n + ' ' + t('rl.unit' + x.n) + ')</span></h3><p>' + t('rl.' + x.c + '.do') + '</p><p class="small">' + t('rl.' + x.c + '.harm') + '</p></div></article>';
+    }).join('');
+    var ticks = RULE_ITEMS.map(function (x) {
+      var on = !!R.done[x.id];
+      return '<li><button class="rtick' + (on ? ' on' : '') + '" data-act="r-tick" data-id="' + x.id + '" aria-pressed="' + on + '">' +
+        '<span class="box" aria-hidden="true">' + (on ? '✓' : '') + '</span><span>' + t('rl.k' + x.n) + '</span></button></li>';
+    }).join('');
+    var book = R.card
+      ? '<div class="bookcard"><p class="small">' + t('rl.card') + '</p><p class="btitle">' + esc(R.card.title) + '</p>' + (R.card.line ? '<p>“' + esc(R.card.line) + '”</p>' : '') +
+        '<p class="small">' + t('rl.card.hint') + '</p></div><div class="row"><button class="ghost" data-act="r-again">' + t('rl.again') + '</button></div>'
+      : '<p class="small">' + t('rl.share.hint') + '</p>' +
+        '<label class="flabel" for="bkTitle">' + t('rl.l.title') + '</label><input id="bkTitle" class="finput" type="text" maxlength="60" autocomplete="off" value="' + esc(R.title) + '">' +
+        '<label class="flabel" for="bkLine">' + t('rl.l.line') + '</label><input id="bkLine" class="finput" type="text" maxlength="140" autocomplete="off" value="' + esc(R.line) + '">' +
+        (R.need ? '<p class="small" role="alert">' + t('rl.need') + '</p>' : '') +
+        '<div class="row"><button class="btn" data-act="r-make">' + t('rl.make') + '</button></div>';
+    return '<section class="page wide rule"><div class="hero" aria-hidden="true">😴💬📖</div><h1>' + t('rl.title') + '</h1><p class="lead">' + t('rl.lead') + '</p>' +
+      '<p class="small">' + t('rl.origin') + '</p>' +
+      '<h2 class="rh">' + t('rl.h.three') + '</h2><div class="rcards">' + cards + '</div>' +
+      '<div class="panel left"><h2>' + t('rl.h.table') + '</h2><ul class="clist"><li>' + ['t', 'a', 'b', 'l', 'e'].map(function (k) { return t('rl.tb.' + k); }).join('</li><li>') + '</li></ul></div>' +
+      '<div class="panel left safecard"><h2>✨ ' + t('rl.h.why') + '</h2><ul class="clist">' + olistItems(['rl.w1', 'rl.w2', 'rl.w3', 'rl.w4', 'rl.w5']) + '</ul><p class="small">' + t('rl.caution') + '</p></div>' +
+      '<div class="goalcard"><h2>🙌 ' + t('rl.h.join') + '</h2><p>' + t('rl.join') + '</p></div>' +
+      '<div class="panel left"><h2>✅ ' + t('rl.h.check') + '</h2><p class="small">' + t('rl.check.hint') + '</p><ul class="rticks">' + ticks + '</ul>' +
+      '<p class="rprog" role="status">' + t('rl.progress', { n: done }) + (done === 3 ? ' · ' + t('rl.all') : done > 0 ? ' · ' + t('rl.some') : '') + '</p>' +
+      '<div class="row"><button class="ghost" data-act="r-reset">' + t('rl.reset') + '</button></div></div>' +
+      '<div class="panel left"><h2>📚 ' + t('rl.h.book') + '</h2><p>' + t('rl.book.intro') + '</p>' +
+      '<div class="bookfeat"><p class="btitle">' + t('rl.bk.title') + '</p><p class="small">' + t('rl.bk.by') + '</p><p>' + t('rl.bk.what') + '</p><p class="small">' + t('rl.bk.ask') + '</p></div>' +
+      '<h3>' + t('rl.h.share') + '</h3>' + book + '</div>' +
+      '<div class="row"><button class="ghost" data-act="open2">' + t('clubs.back') + '</button>' +
+      '<button class="btn" data-act="go2">' + t('btn.go') + '</button></div></section>';
+  }
+  function olistItems(keys) { return keys.map(function (k) { return '<li>' + t(k) + '</li>'; }).join(''); }
 
   // A big button to pick or unpick. `order` shows "✓ 1", "✓ 2" because the first pick comes first.
   function pickButton(act, x, on, order, disabled) {
@@ -437,7 +481,7 @@
                          about2: function () { return renderFeatureIntro(2); }, about3: function () { return renderFeatureIntro(3); },
                          clubs: renderClubs,
                          start: renderStart, learn: renderLearn, quiz: renderQuiz,
-                         mirror: renderMirror, end: renderEnd }[S.screen]();
+                         mirror: renderMirror, rule: renderRule, end: renderEnd }[S.screen]();
     }
     requestAnimationFrame(function () {   // let the bars slide to their new size
       $app.querySelectorAll('.fill').forEach(function (el) { el.style.width = el.dataset.w + '%'; });
@@ -500,7 +544,7 @@
     if (!el) return;
     var a = el.dataset.act;
     if (a === 'play') startGame();
-    else if (a === 'restart' || a === 'home') { S.game = null; goto('home'); }
+    else if (a === 'restart' || a === 'home') { S.game = null; if (a === 'restart') S.rule = freshRule(); goto('home'); }
     else if (a === 'again') { S.game = null; goto('start'); }
     else if (a === 'open1') goto('about1');
     else if (a === 'go1') goto('start');
@@ -508,6 +552,16 @@
     else if (a === 'c-open') { clubSchool = el.dataset.id; goto('clubs'); }
     else if (a === 'c-school') { clubSchool = el.dataset.id; redrawKeepFocus('[data-act="c-school"][data-id="' + clubSchool + '"]'); }
     else if (a === 'open3') goto('about3');
+    else if (a === 'rule') { goto('rule'); window.scrollTo(0, 0); }
+    else if (a === 'r-tick') { S.rule.done[el.dataset.id] = !S.rule.done[el.dataset.id]; redrawKeepFocus('[data-act="r-tick"][data-id="' + el.dataset.id + '"]'); }
+    else if (a === 'r-reset') { S.rule.done = {}; redrawKeepFocus('[data-act="r-reset"]'); }
+    else if (a === 'r-make') {
+      var bt = document.getElementById('bkTitle'), bl = document.getElementById('bkLine');
+      S.rule.title = bt.value.trim(); S.rule.line = bl.value.trim();
+      if (!S.rule.title) { S.rule.need = true; redrawKeepFocus('#bkTitle'); }
+      else { S.rule.need = false; S.rule.card = { title: S.rule.title, line: S.rule.line }; redrawKeepFocus('[data-act="r-again"]'); }
+    }
+    else if (a === 'r-again') { S.rule.card = null; S.rule.title = ''; S.rule.line = ''; redrawKeepFocus('#bkTitle'); }
     else if (a === 'guide') goto('guide');
     else if (a === 'go2') { clubSchool = null; goto('clubs'); }
     else if (a === 'go3') { S.buddy = freshBuddy(); goto('buddy'); }
@@ -539,6 +593,11 @@
     else if (a === 'flipback') { flip(false); document.querySelector('[data-act="behind"]').focus(); }
   });
   // Remember which How-to-use boxes are open (the toggle event does not bubble, so listen while capturing).
+  // Keep what the student is typing in the book form if the page is redrawn.
+  document.addEventListener('input', function (e) {
+    if (e.target.id === 'bkTitle') S.rule.title = e.target.value;
+    else if (e.target.id === 'bkLine') S.rule.line = e.target.value;
+  });
   document.addEventListener('toggle', function (e) {
     var d = e.target;
     if (d && d.tagName === 'DETAILS' && d.dataset.key) S.open[d.dataset.key] = d.open;
