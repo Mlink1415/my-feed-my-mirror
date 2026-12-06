@@ -157,8 +157,7 @@ test('RULES.md is under 250 words and quotes the CONFIG numbers', () => {
   [sign(a.watch), sign(a.like), sign(a.share), sign(a.skip), sign(a.notInterested)].forEach(x =>
     assert.ok(text.includes(x), 'RULES.md is missing ' + x));
   assert.ok(text.includes('Every ' + CONFIG.exploreEvery + 'th'), 'explore number');
-  assert.ok(text.includes(CONFIG.challenge.actionLimit + ' actions'), 'challenge limit');
-  assert.ok(text.includes(CONFIG.challenge.maxAppearancePct + '%'), 'appearance limit');
+  assert.ok(!/Rewrite Challenge/.test(text), 'the Rewrite Challenge was removed from the app');
 });
 
 console.log('\n' + passed + ' tests passed');

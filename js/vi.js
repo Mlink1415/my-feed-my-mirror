@@ -1,4 +1,4 @@
-// vi.js: Vietnamese (tiếng Việt) for "My Feed, My Mirror" (Learn, Quiz time, Feed, Mirror Check, Rewrite Challenge, Home).
+// vi.js: Vietnamese (tiếng Việt) for "My Feed, My Mirror" (Learn, Quiz time, Feed, Mirror Check, Home).
 // A DRAFT by the project: it must be read by a Vietnamese teacher before the app is shown.
 // Plan A: only this part is translated. Reconnect, AI Buddy and "About Beyonda" still show English when Vietnamese is chosen
 // (a missing Vietnamese text always falls back to English, never to an empty space or an error).
@@ -65,19 +65,7 @@
     'mirror.q1': 'Vì sao mình thích cái này?',
     'mirror.q2': 'Những gì mình thấy có thật sự là tất cả không?',
     'mirror.source': 'Các câu hỏi lấy từ một bài học về hiểu biết truyền thông của Bộ Giáo dục Đài Loan. Nguồn: tin của Cục Quản lý Giáo dục phổ thông K-12 (26/10/2026).',
-    'btn.challenge': 'Thử Thách Viết Lại',
     'btn.keep': 'Chơi tiếp',
-    'ch.title': 'Thử Thách Viết Lại',
-    'ch.goal': 'Bảng tin của bạn đang bị kẹt ở các bài Ngoại hình. Bạn có {n} lần chọn để sửa nó. Sau đó trò chơi xem 10 bài tiếp theo. Bạn thắng nếu có tối đa {a} bài Ngoại hình, và ít nhất {k} chủ đề có từ {m} bài trở lên.',
-    'res.c1': 'Bài Ngoại hình: {x} (cần tối đa {a})',
-    'res.c2': 'Số chủ đề có từ {m} bài trở lên: {y} (cần ít nhất {k})',
-    'ch.counter': 'Số lần chọn: {n} / {max}',
-    'ch.check': 'Kiểm tra bảng tin ngay',
-    'res.win': 'Bạn đã viết lại bảng tin chỉ trong {n} lần chọn! 🎉',
-    'res.try': 'Chưa được. Hãy thử cố ý dùng “Không quan tâm” và các bài Khám phá.',
-    'res.code': 'Mã kết quả',
-    'res.next': '10 bài tiếp theo sẽ là:',
-    'btn.again': 'Thử lại',
     'btn.finish': 'Kết thúc',
     'end.line': 'Thuật toán là tấm gương của những gì mình dừng lại xem. Bạn có thể chọn mình dừng lại ở đâu.',
     'end.teaser': 'Câu lạc bộ Unplug & Connect: đặt màn hình xuống, chơi trò chơi và âm nhạc với bạn bè thật. Ai cũng được chào đón!',
@@ -185,7 +173,7 @@
     'about1.refs.note': 'Phần mô tả về các nền tảng là điều chính các công ty tự nói về mình. Có thể đã được rút gọn và có thể đã thay đổi. Các điểm và luật trong trò chơi là mô hình đơn giản của riêng chúng mình.',
     'about1.how1': 'Học trước: đọc 6 thẻ ngắn (khoảng 2 phút).',
     'about1.how2': 'Chơi: chạm 👀 ❤️ 🔁 ⏭️ 🚫 và xem bảng tin thay đổi.',
-    'about1.how3': 'Soi gương và Thử Thách Viết Lại: xem bảng tin nghĩ gì về bạn, rồi thử cân bằng lại nó.'
+    'about1.how3': 'Soi gương: xem bảng tin nghĩ gì về bạn, và đó có phải là bạn thật không.'
   };
 
   // ---- the 40 captions ----

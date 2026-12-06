@@ -114,13 +114,7 @@ c('[data-act=mirror]'); snap('mirror');
 ok(document.querySelectorAll('.mirror-grid .mirror-frame').length === 2 && document.querySelectorAll('.mtable tbody tr').length === 5 && document.querySelectorAll('.mtable thead th').length === 3, 'mirror: two plain answers (you chose most / the feed showed most) and a 5-topic table with 2 number columns');
 ok(!!q('.mtable td.best') && !!q('.mcompare'), 'mirror: the best number of each column is highlighted, and a same / different sentence is shown');
 ok(!/undefined|NaN|\{[a-z]\}/.test(q('.page').textContent), 'mirror: no raw placeholders');
-c('[data-act=challenge]');
-var n = 0;
-while (q('[data-action=share]') && n++ < 20) {
-  var v = q('.visual');
-  c('[data-action=' + ((v && /tp-appearance/.test(v.className)) ? 'notInterested' : 'share') + ']');
-}
-ok(!!q('.result-code'), 'challenge ends with a result code'); snap('result');
+ok(!q('[data-act=challenge]') && !!q('[data-act=keep]'), 'mirror: no Rewrite Challenge button, only Finish and Keep playing');
 c('[data-act=finish]'); snap('end'); c('[data-act=again]');
 ok(!!q('[data-act=play]'), 'Play again returns to Start');
 c('[data-act=home]'); ok(!!q('.hcard'), 'Home button returns to home');
@@ -205,12 +199,7 @@ c('[data-act=restart]'); ok(document.querySelectorAll('.hcard').length === 3, 'R
 if (q('[data-act=home]')) q('[data-act=home]').click();   // start from Home
 c('[data-act=open1]'); c('[data-act=go1]'); c('[data-act=play]');
 for (var k = 0; k < 10; k++) c('[data-action=like]');
-c('[data-act=mirror]'); c('[data-act=challenge]');
-var m = 0;
-while (q('[data-action=share]') && m++ < 20) {
-  var vv = q('.visual');
-  c('[data-action=' + ((vv && /tp-appearance/.test(vv.className)) ? 'notInterested' : 'share') + ']');
-}
+c('[data-act=mirror]');
 c('[data-act=finish]'); snap('loop: end of My Feed');
 ok(/Unplug & Connect/.test(q('.teaser').textContent) && !/Real Me|真實的我/.test(txt()), 'loop: the end invites to the Unplug & Connect Club');
 c('[data-act=go2]'); ok(document.querySelectorAll('[data-act=c-school]').length === 2, 'loop: My Feed -> Reconnect: choose a school');
@@ -223,10 +212,7 @@ c('[data-act=b-felt][data-id=game]'); c('#bOut [data-act=go2]');
 ok(document.querySelectorAll('[data-act=c-school]').length === 2 && !q('.cgroup'),
    'loop: AI Buddy -> pick the next activity (fresh start)');
 c('[data-act=home]'); c('[data-act=open1]'); c('[data-act=go1]'); c('[data-act=play]'); for (var k2 = 0; k2 < 10; k2++) c('[data-action=like]');
-c('[data-act=mirror]'); c('[data-act=challenge]');
-ok(!!q('.goal h2') && !!q('.goal p') && !/undefined|NaN|\{[a-z]\}/.test(q('.goal').textContent) && !/\d%/.test(q('.goal p').textContent), 'challenge: one short explanation in numbers of posts (no percentages)');
-m = 0;
-while (q('[data-action=share]') && m++ < 20) c('[data-action=share]');
+c('[data-act=mirror]');
 c('[data-act=finish]'); c('[data-act=again]'); ok(!!q('[data-act=play]'), 'loop: Play again still returns to Start');
 c('[data-act=home]');
 

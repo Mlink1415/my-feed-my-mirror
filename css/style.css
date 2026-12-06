@@ -95,7 +95,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outlin
 
 @media (max-width: 860px) { .flip { height: 17.8rem; } }
 
-/* ---- Mirror Check, Rewrite Challenge result, End ---- */
+/* ---- Mirror Check, End ---- */
 .page { max-width: 35rem; margin: 0 auto; padding: 1.5rem 1rem 2.5rem; text-align: center; }
 .page h1 { font-size: 1.8rem; margin: .25rem 0 1rem; }
 .page .panel { text-align: left; }
@@ -103,14 +103,11 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outlin
 .btn { min-height: 48px; padding: 0 1.5rem; border: 0; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-weight: 800; margin: 0 0 1rem; }
 .row { display: flex; gap: .75rem; justify-content: center; flex-wrap: wrap; margin-top: 1rem; }
 .row .btn { margin: 0; }
-.goal p { margin: 0; font-size: .95rem; }
 .mirror-frame { border: 8px double var(--muted); border-radius: 28px; background: #eef3ff; padding: 1.25rem 1rem; margin-bottom: 1rem; }
 .mirror-frame p { margin: 0; }
 .mirror-topic { font-size: 1.9rem; font-weight: 800; margin-top: .4rem !important; }
 .question { font-size: 1.25rem; font-weight: 800; margin: 1rem 0 .25rem; }
 .qs { list-style: none; padding: 0; margin: 0 0 .75rem; color: var(--muted); font-style: italic; }
-.result-label { margin: 0; color: var(--muted); font-weight: 700; }
-.result-code { margin: 0 0 1rem; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 3.6rem; font-weight: 800; letter-spacing: .05em; }
 .teaser { background: #fff8e6; border: 2px dashed #c98a00; border-radius: 16px; padding: 1rem; font-weight: 700; margin: 1rem 0; }
 .tint-appearance { background: #fde3f0; border-color: var(--appearance); } .tint-hobbies { background: #ffeed8; border-color: var(--hobbies); }
 .tint-learning { background: #dcecff; border-color: var(--learning); }   .tint-friends { background: #d9f5e6; border-color: var(--friends); }
@@ -357,5 +354,3 @@ h1, h2, h3, .brand, .big, .btn, .chip, .tile .tt {
 .mtable .dotc { display: inline-block; width: .8rem; height: .8rem; border-radius: 50%; margin-right: .5rem; vertical-align: middle; }
 .mtable + .small { text-align: center; color: var(--muted); font-size: .85rem; margin: 0 0 1rem; }
 
-.rchecks { list-style: none; padding: 0; margin: 0 0 1rem; font-weight: 700; }
-.rchecks li { margin-bottom: .3rem; }

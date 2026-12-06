@@ -229,6 +229,7 @@
     if (last) state.shownIds[last.id] = true;
   }
 
+  // (Not used by the app any more: the Rewrite Challenge screen was removed. Kept, with its tests, in case it comes back.)
   // Rewrite Challenge start: a feed that has ALREADY drifted. We let it show 10 posts first,
   // so the mix meter starts "drifted", then start a fresh round so those posts can come back.
   function startChallenge(posts, options) {

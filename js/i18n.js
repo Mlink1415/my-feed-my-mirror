@@ -68,20 +68,8 @@
       'mirror.q1': 'Why do I like this?',
       'mirror.q2': 'Is what I see really everything?',
       'mirror.source': 'Questions from a Taiwan Ministry of Education media-literacy lesson. Source: K-12 Education Administration news (26 Oct 2026).',
-      'btn.challenge': 'Try the Rewrite Challenge',
       'btn.keep': 'Keep playing',
 
-      'ch.title': 'Rewrite Challenge',
-      'ch.goal': 'Your feed is stuck on Appearance posts. You have {n} actions to fix it. Then the game looks at the next 10 posts. You win if there are {a} or fewer Appearance posts, and at least {k} topics have {m} or more posts each.',
-      'res.c1': 'Appearance posts: {x} (you need {a} or fewer)',
-      'res.c2': 'Topics with {m} or more posts: {y} (you need at least {k})',
-      'ch.counter': 'Actions: {n} / {max}',
-      'ch.check': 'Check my feed now',
-      'res.win': 'You rewrote your feed in {n} actions! 🎉',
-      'res.try': 'Not yet. Try using “Not interested” and Explore on purpose.',
-      'res.code': 'Result code',
-      'res.next': 'The next 10 posts would be:',
-      'btn.again': 'Try again',
       'btn.finish': 'Finish',
 
       'end.line': 'The algorithm is a mirror of what we stop on. You can choose what you stop on.',
@@ -272,7 +260,7 @@
       'about1.refs.note': 'Platform descriptions are what the companies say about themselves. They may be simplified and may have changed. The points and rules in the game are our own simplified model.',
       'about1.how1': 'Learn first: read 6 short cards (about 2 minutes).',
       'about1.how2': 'Play: tap 👀 ❤️ 🔁 ⏭️ 🚫 and watch the feed change.',
-      'about1.how3': 'Mirror Check and Rewrite Challenge: see what the feed thinks of you, then try to rebalance it.',
+      'about1.how3': 'Mirror Check: see what the feed thinks of you, and whether it is the real you.',
     },
 
     'zh-TW': {
@@ -339,20 +327,8 @@
       'mirror.q1': '我為什麼會喜歡這個？',
       'mirror.q2': '我看到的真的是全部嗎？',
       'mirror.source': '這兩個問題來自臺灣教育部的媒體素養課程。來源：國民及學前教育署新聞（2026 年 10 月 26 日）。',
-      'btn.challenge': '挑戰重寫我的動態',
       'btn.keep': '繼續玩',
 
-      'ch.title': '重寫挑戰',
-      'ch.goal': '你的動態卡在「外表與比較」的貼文上。你有 {n} 個動作可以修正它。接著遊戲會看接下來的 10 則貼文。如果「外表與比較」最多 {a} 則，而且至少有 {k} 個主題各有 {m} 則以上，你就贏了。',
-      'res.c1': '「外表與比較」貼文：{x} 則（需要最多 {a} 則）',
-      'res.c2': '有 {m} 則以上的主題數：{y}（需要至少 {k}）',
-      'ch.counter': '動作：{n} / {max}',
-      'ch.check': '現在檢查我的動態',
-      'res.win': '你用了 {n} 個動作就重寫了你的動態！🎉',
-      'res.try': '還沒成功。試著故意多用「不感興趣」和探索看看。',
-      'res.code': '結果代碼',
-      'res.next': '接下來的 10 則貼文會是：',
-      'btn.again': '再試一次',
       'btn.finish': '完成',
 
       'end.line': '演算法是我們停下來看的東西的鏡子。你可以選擇自己要停在哪裡。',
@@ -543,7 +519,7 @@
       'about1.refs.note': '各平台的說明是這些公司對自己的描述，可能已經簡化，也可能已經改變。遊戲裡的分數和規則是我們自己的簡化模型。',
       'about1.how1': '先學習：看 6 張小卡片（約 2 分鐘）。',
       'about1.how2': '開始玩：按 👀 ❤️ 🔁 ⏭️ 🚫，看動態怎麼變。',
-      'about1.how3': '鏡子檢查與重寫挑戰：看動態怎麼「看」你，再試著把它調整回來。',
+      'about1.how3': '鏡子檢查：看動態怎麼「看」你，以及那是不是真正的你。',
     }
   };
 })(typeof window !== 'undefined' ? window : this);

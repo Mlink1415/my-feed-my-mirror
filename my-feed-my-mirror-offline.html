@@ -102,7 +102,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outlin
 
 @media (max-width: 860px) { .flip { height: 17.8rem; } }
 
-/* ---- Mirror Check, Rewrite Challenge result, End ---- */
+/* ---- Mirror Check, End ---- */
 .page { max-width: 35rem; margin: 0 auto; padding: 1.5rem 1rem 2.5rem; text-align: center; }
 .page h1 { font-size: 1.8rem; margin: .25rem 0 1rem; }
 .page .panel { text-align: left; }
@@ -110,14 +110,11 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outlin
 .btn { min-height: 48px; padding: 0 1.5rem; border: 0; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-weight: 800; margin: 0 0 1rem; }
 .row { display: flex; gap: .75rem; justify-content: center; flex-wrap: wrap; margin-top: 1rem; }
 .row .btn { margin: 0; }
-.goal p { margin: 0; font-size: .95rem; }
 .mirror-frame { border: 8px double var(--muted); border-radius: 28px; background: #eef3ff; padding: 1.25rem 1rem; margin-bottom: 1rem; }
 .mirror-frame p { margin: 0; }
 .mirror-topic { font-size: 1.9rem; font-weight: 800; margin-top: .4rem !important; }
 .question { font-size: 1.25rem; font-weight: 800; margin: 1rem 0 .25rem; }
 .qs { list-style: none; padding: 0; margin: 0 0 .75rem; color: var(--muted); font-style: italic; }
-.result-label { margin: 0; color: var(--muted); font-weight: 700; }
-.result-code { margin: 0 0 1rem; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 3.6rem; font-weight: 800; letter-spacing: .05em; }
 .teaser { background: #fff8e6; border: 2px dashed #c98a00; border-radius: 16px; padding: 1rem; font-weight: 700; margin: 1rem 0; }
 .tint-appearance { background: #fde3f0; border-color: var(--appearance); } .tint-hobbies { background: #ffeed8; border-color: var(--hobbies); }
 .tint-learning { background: #dcecff; border-color: var(--learning); }   .tint-friends { background: #d9f5e6; border-color: var(--friends); }
@@ -364,8 +361,6 @@ h1, h2, h3, .brand, .big, .btn, .chip, .tile .tt {
 .mtable .dotc { display: inline-block; width: .8rem; height: .8rem; border-radius: 50%; margin-right: .5rem; vertical-align: middle; }
 .mtable + .small { text-align: center; color: var(--muted); font-size: .85rem; margin: 0 0 1rem; }
 
-.rchecks { list-style: none; padding: 0; margin: 0 0 1rem; font-weight: 700; }
-.rchecks li { margin-bottom: .3rem; }
 
 </style>
 </head>
@@ -447,20 +442,8 @@ h1, h2, h3, .brand, .big, .btn, .chip, .tile .tt {
       'mirror.q1': 'Why do I like this?',
       'mirror.q2': 'Is what I see really everything?',
       'mirror.source': 'Questions from a Taiwan Ministry of Education media-literacy lesson. Source: K-12 Education Administration news (26 Oct 2026).',
-      'btn.challenge': 'Try the Rewrite Challenge',
       'btn.keep': 'Keep playing',
 
-      'ch.title': 'Rewrite Challenge',
-      'ch.goal': 'Your feed is stuck on Appearance posts. You have {n} actions to fix it. Then the game looks at the next 10 posts. You win if there are {a} or fewer Appearance posts, and at least {k} topics have {m} or more posts each.',
-      'res.c1': 'Appearance posts: {x} (you need {a} or fewer)',
-      'res.c2': 'Topics with {m} or more posts: {y} (you need at least {k})',
-      'ch.counter': 'Actions: {n} / {max}',
-      'ch.check': 'Check my feed now',
-      'res.win': 'You rewrote your feed in {n} actions! 🎉',
-      'res.try': 'Not yet. Try using “Not interested” and Explore on purpose.',
-      'res.code': 'Result code',
-      'res.next': 'The next 10 posts would be:',
-      'btn.again': 'Try again',
       'btn.finish': 'Finish',
 
       'end.line': 'The algorithm is a mirror of what we stop on. You can choose what you stop on.',
@@ -651,7 +634,7 @@ h1, h2, h3, .brand, .big, .btn, .chip, .tile .tt {
       'about1.refs.note': 'Platform descriptions are what the companies say about themselves. They may be simplified and may have changed. The points and rules in the game are our own simplified model.',
       'about1.how1': 'Learn first: read 6 short cards (about 2 minutes).',
       'about1.how2': 'Play: tap 👀 ❤️ 🔁 ⏭️ 🚫 and watch the feed change.',
-      'about1.how3': 'Mirror Check and Rewrite Challenge: see what the feed thinks of you, then try to rebalance it.',
+      'about1.how3': 'Mirror Check: see what the feed thinks of you, and whether it is the real you.',
     },
 
     'zh-TW': {
@@ -718,20 +701,8 @@ h1, h2, h3, .brand, .big, .btn, .chip, .tile .tt {
       'mirror.q1': '我為什麼會喜歡這個？',
       'mirror.q2': '我看到的真的是全部嗎？',
       'mirror.source': '這兩個問題來自臺灣教育部的媒體素養課程。來源：國民及學前教育署新聞（2026 年 10 月 26 日）。',
-      'btn.challenge': '挑戰重寫我的動態',
       'btn.keep': '繼續玩',
 
-      'ch.title': '重寫挑戰',
-      'ch.goal': '你的動態卡在「外表與比較」的貼文上。你有 {n} 個動作可以修正它。接著遊戲會看接下來的 10 則貼文。如果「外表與比較」最多 {a} 則，而且至少有 {k} 個主題各有 {m} 則以上，你就贏了。',
-      'res.c1': '「外表與比較」貼文：{x} 則（需要最多 {a} 則）',
-      'res.c2': '有 {m} 則以上的主題數：{y}（需要至少 {k}）',
-      'ch.counter': '動作：{n} / {max}',
-      'ch.check': '現在檢查我的動態',
-      'res.win': '你用了 {n} 個動作就重寫了你的動態！🎉',
-      'res.try': '還沒成功。試著故意多用「不感興趣」和探索看看。',
-      'res.code': '結果代碼',
-      'res.next': '接下來的 10 則貼文會是：',
-      'btn.again': '再試一次',
       'btn.finish': '完成',
 
       'end.line': '演算法是我們停下來看的東西的鏡子。你可以選擇自己要停在哪裡。',
@@ -922,7 +893,7 @@ h1, h2, h3, .brand, .big, .btn, .chip, .tile .tt {
       'about1.refs.note': '各平台的說明是這些公司對自己的描述，可能已經簡化，也可能已經改變。遊戲裡的分數和規則是我們自己的簡化模型。',
       'about1.how1': '先學習：看 6 張小卡片（約 2 分鐘）。',
       'about1.how2': '開始玩：按 👀 ❤️ 🔁 ⏭️ 🚫，看動態怎麼變。',
-      'about1.how3': '鏡子檢查與重寫挑戰：看動態怎麼「看」你，再試著把它調整回來。',
+      'about1.how3': '鏡子檢查：看動態怎麼「看」你，以及那是不是真正的你。',
     }
   };
 })(typeof window !== 'undefined' ? window : this);
@@ -1376,6 +1347,7 @@ h1, h2, h3, .brand, .big, .btn, .chip, .tile .tt {
     if (last) state.shownIds[last.id] = true;
   }
 
+  // (Not used by the app any more: the Rewrite Challenge screen was removed. Kept, with its tests, in case it comes back.)
   // Rewrite Challenge start: a feed that has ALREADY drifted. We let it show 10 posts first,
   // so the mix meter starts "drifted", then start a fresh round so those posts can come back.
   function startChallenge(posts, options) {
@@ -1768,8 +1740,8 @@ h1, h2, h3, .brand, .big, .btn, .chip, .tile .tt {
       q: { en: 'Can I change my feed?', 'zh-TW': '我可以改變我的動態嗎？' },
       a: { en: 'Yes, a little. What you stop on, like and share sends signals. Apps say they offer tools like “Not interested”, and taking breaks helps too.',
            'zh-TW': '可以，改變一點點。你停下來看、按讚和分享的內容都會送出訊號。應用程式說它們有「不感興趣」之類的工具，適時休息也有幫助。' },
-      try: { en: 'Try the Rewrite Challenge in the club’s STEM corner: can you rebalance a feed in 12 actions?',
-             'zh-TW': '到社團的 STEM 角落試試「重寫挑戰」：你能在 12 個動作內把動態調整回來嗎？' } }
+      try: { en: 'Visit the club’s STEM corner and try My Feed, My Mirror with a friend: what does your feed think you like?',
+             'zh-TW': '到社團的 STEM 角落和朋友一起玩「我的動態，我的鏡子」：你的動態覺得你喜歡什麼？' } }
   ];
 
   // Reflection after the club: "What did I enjoy offline today?" Nothing is saved.
@@ -2016,7 +1988,7 @@ h1, h2, h3, .brand, .big, .btn, .chip, .tile .tt {
 </script>
   <script>
 // ---- js/vi.js ----
-// vi.js: Vietnamese (tiếng Việt) for "My Feed, My Mirror" (Learn, Quiz time, Feed, Mirror Check, Rewrite Challenge, Home).
+// vi.js: Vietnamese (tiếng Việt) for "My Feed, My Mirror" (Learn, Quiz time, Feed, Mirror Check, Home).
 // A DRAFT by the project: it must be read by a Vietnamese teacher before the app is shown.
 // Plan A: only this part is translated. Reconnect, AI Buddy and "About Beyonda" still show English when Vietnamese is chosen
 // (a missing Vietnamese text always falls back to English, never to an empty space or an error).
@@ -2083,19 +2055,7 @@ h1, h2, h3, .brand, .big, .btn, .chip, .tile .tt {
     'mirror.q1': 'Vì sao mình thích cái này?',
     'mirror.q2': 'Những gì mình thấy có thật sự là tất cả không?',
     'mirror.source': 'Các câu hỏi lấy từ một bài học về hiểu biết truyền thông của Bộ Giáo dục Đài Loan. Nguồn: tin của Cục Quản lý Giáo dục phổ thông K-12 (26/10/2026).',
-    'btn.challenge': 'Thử Thách Viết Lại',
     'btn.keep': 'Chơi tiếp',
-    'ch.title': 'Thử Thách Viết Lại',
-    'ch.goal': 'Bảng tin của bạn đang bị kẹt ở các bài Ngoại hình. Bạn có {n} lần chọn để sửa nó. Sau đó trò chơi xem 10 bài tiếp theo. Bạn thắng nếu có tối đa {a} bài Ngoại hình, và ít nhất {k} chủ đề có từ {m} bài trở lên.',
-    'res.c1': 'Bài Ngoại hình: {x} (cần tối đa {a})',
-    'res.c2': 'Số chủ đề có từ {m} bài trở lên: {y} (cần ít nhất {k})',
-    'ch.counter': 'Số lần chọn: {n} / {max}',
-    'ch.check': 'Kiểm tra bảng tin ngay',
-    'res.win': 'Bạn đã viết lại bảng tin chỉ trong {n} lần chọn! 🎉',
-    'res.try': 'Chưa được. Hãy thử cố ý dùng “Không quan tâm” và các bài Khám phá.',
-    'res.code': 'Mã kết quả',
-    'res.next': '10 bài tiếp theo sẽ là:',
-    'btn.again': 'Thử lại',
     'btn.finish': 'Kết thúc',
     'end.line': 'Thuật toán là tấm gương của những gì mình dừng lại xem. Bạn có thể chọn mình dừng lại ở đâu.',
     'end.teaser': 'Câu lạc bộ Unplug & Connect: đặt màn hình xuống, chơi trò chơi và âm nhạc với bạn bè thật. Ai cũng được chào đón!',
@@ -2203,7 +2163,7 @@ h1, h2, h3, .brand, .big, .btn, .chip, .tile .tt {
     'about1.refs.note': 'Phần mô tả về các nền tảng là điều chính các công ty tự nói về mình. Có thể đã được rút gọn và có thể đã thay đổi. Các điểm và luật trong trò chơi là mô hình đơn giản của riêng chúng mình.',
     'about1.how1': 'Học trước: đọc 6 thẻ ngắn (khoảng 2 phút).',
     'about1.how2': 'Chơi: chạm 👀 ❤️ 🔁 ⏭️ 🚫 và xem bảng tin thay đổi.',
-    'about1.how3': 'Soi gương và Thử Thách Viết Lại: xem bảng tin nghĩ gì về bạn, rồi thử cân bằng lại nó.'
+    'about1.how3': 'Soi gương: xem bảng tin nghĩ gì về bạn, và đó có phải là bạn thật không.'
   };
 
   // ---- the 40 captions ----
@@ -2366,8 +2326,8 @@ h1, h2, h3, .brand, .big, .btn, .chip, .tile .tt {
   var $app = document.getElementById('app'), $top = document.getElementById('topbar');
 
   // Everything the app remembers lives here, in memory only. Reload = fresh start.
-  // screen is one of: home, guide, about1, about2, about3, hobby, clubs, buddy, start, learn, quiz, feed, mirror, challenge, result, end
-  var S = { lang: 'en', screen: 'home', game: null, current: null, prevMix: null, result: null, card: 0,
+  // screen is one of: home, guide, about1, about2, about3, hobby, clubs, buddy, start, learn, quiz, feed, mirror, end
+  var S = { lang: 'en', screen: 'home', game: null, current: null, prevMix: null, card: 0,
             buddy: freshBuddy(),              // AI Buddy: ask or reflect, the topic, the question and the feeling picked
             quiz: freshQuiz(),                // Quiz time: which step, the pick, if it was checked, how many were right
             open: {} };                       // which How-to-use boxes are open
@@ -2734,22 +2694,13 @@ h1, h2, h3, .brand, .big, .btn, .chip, .tile .tt {
     return { html: html, mix: mix };
   }
 
-  // The challenge rules in "number of posts" (the next 10 posts), so a Grade 6 student can count them.
-  function chNums() {
-    var c = M.CONFIG.challenge;
-    return { a: Math.floor(c.maxAppearancePct * c.window / 100), m: Math.ceil(c.minTopicPct * c.window / 100) };
-  }
-
   // Right-hand panel: meter, counter, and the button that leads to the next screen.
   function renderSide(mix) {
-    var n = S.game.actionCount, ch = S.screen === 'challenge', c = M.CONFIG.challenge;
+    var n = S.game.actionCount;
     return '<aside class="side">' +
-      (ch ? '<div class="panel goal"><h2>' + t('ch.title') + '</h2><p>' +
-            t('ch.goal', { n: c.actionLimit, a: chNums().a, k: c.minTopics, m: chNums().m }) + '</p></div>' : '') +
       '<div class="panel"><h2>' + t('meter.title') + '</h2>' + renderMeter(mix) + '</div>' +
-      '<p class="counter">' + (ch ? t('ch.counter', { n: n, max: c.actionLimit }) : t('counter', { n: n })) + '</p>' +
-      (ch && n > 0 ? '<button class="btn" data-act="check">' + t('ch.check') + '</button>' : '') +
-      (!ch && n >= 10 ? '<button class="btn" data-act="mirror">' + t('btn.mirror') + '</button>' : '') +
+      '<p class="counter">' + t('counter', { n: n }) + '</p>' +
+      (n >= 10 ? '<button class="btn" data-act="mirror">' + t('btn.mirror') + '</button>' : '') +
       '<p class="disclaimer">' + t('disclaimer') + '</p></aside>';
   }
 
@@ -2780,20 +2731,9 @@ h1, h2, h3, .brand, .big, .btn, .chip, .tile .tt {
       '<p class="small">' + t('mirror.legend') + '</p>' +
       '<p class="question">' + t('mirror.question') + '</p>' +
       '<ul class="qs"><li>' + t('mirror.q1') + '</li><li>' + t('mirror.q2') + '</li></ul>' +
-      '<div class="row"><button class="btn" data-act="challenge">' + t('btn.challenge') + '</button>' +
+      '<div class="row"><button class="btn" data-act="finish">' + t('btn.finish') + '</button>' +
       '<button class="ghost" data-act="keep">' + t('btn.keep') + '</button></div>' +
       '<p class="disclaimer">' + t('mirror.source') + '</p></section>';
-  }
-
-  function renderResult() {
-    var r = S.result;
-    return '<section class="page"><h1>' + (r.win ? t('res.win', { n: r.actions }) : t('res.try')) + '</h1>' +
-      '<ul class="rchecks"><li>' + (r.mix.appearance / 10 <= chNums().a ? '✅ ' : '❌ ') + t('res.c1', { x: Math.round(r.mix.appearance / 10), a: chNums().a }) + '</li>' +
-      '<li>' + (r.topicsOk >= M.CONFIG.challenge.minTopics ? '✅ ' : '❌ ') + t('res.c2', { m: chNums().m, y: r.topicsOk, k: M.CONFIG.challenge.minTopics }) + '</li></ul>' +
-      '<p class="result-label">' + t('res.code') + '</p><p class="result-code">' + r.code + '</p>' +
-      '<div class="panel"><h2>' + t('res.next') + '</h2>' + renderMeter(r.mix, r.mix) + '</div>' +
-      '<div class="row"><button class="btn" data-act="challenge">' + t('btn.again') + '</button>' +
-      '<button class="ghost" data-act="finish">' + t('btn.finish') + '</button></div></section>';
   }
 
   function renderEnd() {
@@ -2807,7 +2747,7 @@ h1, h2, h3, .brand, .big, .btn, .chip, .tile .tt {
     document.documentElement.lang = S.lang;
     document.title = brandName();
     renderTopbar();
-    if (S.screen === 'feed' || S.screen === 'challenge') {
+    if (S.screen === 'feed') {
       var f = renderFeed();
       $app.innerHTML = f.html;
       S.prevMix = f.mix;
@@ -2816,7 +2756,7 @@ h1, h2, h3, .brand, .big, .btn, .chip, .tile .tt {
                          about2: function () { return renderFeatureIntro(2); }, about3: function () { return renderFeatureIntro(3); },
                          clubs: renderClubs,
                          start: renderStart, learn: renderLearn, quiz: renderQuiz,
-                         mirror: renderMirror, result: renderResult, end: renderEnd }[S.screen]();
+                         mirror: renderMirror, end: renderEnd }[S.screen]();
     }
     requestAnimationFrame(function () {   // let the bars slide to their new size
       $app.querySelectorAll('.fill').forEach(function (el) { el.style.width = el.dataset.w + '%'; });
@@ -2843,22 +2783,8 @@ h1, h2, h3, .brand, .big, .btn, .chip, .tile .tt {
     goto('feed');
   }
 
-  // Rewrite Challenge: a feed that already drifted toward Appearance.
-  function startChallenge() {
-    S.game = M.startChallenge(POSTS);
-    S.current = M.pickNext(S.game);
-    S.prevMix = null;
-    goto('challenge');
-  }
-
-  function finishChallenge() {
-    S.result = M.evaluateChallenge(S.game);
-    goto('result');
-  }
-
   function doAction(action) {
     M.applyAction(S.game, action, S.current.post);   // 1. the topic gains or loses points
-    if (S.screen === 'challenge' && S.game.actionCount >= M.CONFIG.challenge.actionLimit) return finishChallenge();
     S.current = M.pickNext(S.game);                   // 2. the model picks the next post
     render();
     $app.querySelector('.act').focus({ preventScroll: true });
@@ -2893,8 +2819,8 @@ h1, h2, h3, .brand, .big, .btn, .chip, .tile .tt {
     if (!el) return;
     var a = el.dataset.act;
     if (a === 'play') startGame();
-    else if (a === 'restart' || a === 'home') { S.game = null; S.result = null; goto('home'); }
-    else if (a === 'again') { S.game = null; S.result = null; goto('start'); }
+    else if (a === 'restart' || a === 'home') { S.game = null; goto('home'); }
+    else if (a === 'again') { S.game = null; goto('start'); }
     else if (a === 'open1') goto('about1');
     else if (a === 'go1') goto('start');
     else if (a === 'open2') goto('about2');
@@ -2923,8 +2849,6 @@ h1, h2, h3, .brand, .big, .btn, .chip, .tile .tt {
     else if (a === 'toplay') startGame();
     else if (a === 'mirror') goto('mirror');
     else if (a === 'keep') goto('feed');
-    else if (a === 'challenge') startChallenge();
-    else if (a === 'check') finishChallenge();
     else if (a === 'finish') goto('end');
     else if (a === 'lang') { S.lang = el.dataset.lang; render(); }
     else if (a === 'action') doAction(el.dataset.action);

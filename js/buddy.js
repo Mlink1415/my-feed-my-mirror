@@ -87,8 +87,8 @@
       q: { en: 'Can I change my feed?', 'zh-TW': '我可以改變我的動態嗎？' },
       a: { en: 'Yes, a little. What you stop on, like and share sends signals. Apps say they offer tools like “Not interested”, and taking breaks helps too.',
            'zh-TW': '可以，改變一點點。你停下來看、按讚和分享的內容都會送出訊號。應用程式說它們有「不感興趣」之類的工具，適時休息也有幫助。' },
-      try: { en: 'Try the Rewrite Challenge in the club’s STEM corner: can you rebalance a feed in 12 actions?',
-             'zh-TW': '到社團的 STEM 角落試試「重寫挑戰」：你能在 12 個動作內把動態調整回來嗎？' } }
+      try: { en: 'Visit the club’s STEM corner and try My Feed, My Mirror with a friend: what does your feed think you like?',
+             'zh-TW': '到社團的 STEM 角落和朋友一起玩「我的動態，我的鏡子」：你的動態覺得你喜歡什麼？' } }
   ];
 
   // Reflection after the club: "What did I enjoy offline today?" Nothing is saved.

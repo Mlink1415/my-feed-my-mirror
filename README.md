@@ -9,7 +9,7 @@ and the Unplug & Connect Club is the real place to go. Live app: https://mlink14
 ## Module 1: My Feed, My Mirror (E-learning game). Who Am I Beyond the Likes?
 
 A small, offline, bilingual (English / Traditional Chinese zh-TW) web app that **simulates** a social-media feed.
-Players see how their own actions change what the feed shows next, why each post appeared, what may be hidden behind a "perfect" post, and whether they can rewrite a feed that drifted toward appearance and comparison.
+Players see how their own actions change what the feed shows next, why each post appeared, what may be hidden behind a "perfect" post, and what the feed thinks they like (Mirror Check).
 
 Made by Grade 7–8 students for ASEP 2026 (theme: *Breaking the Algorithm, Rewriting Youth: Youth Building a Safer Campus Ecosystem*).
 
@@ -23,7 +23,7 @@ Double-click `index.html`. That is all. It works offline, with Wi-Fi turned off.
 - **Guides:** `HUONG-DAN.html` (Vietnamese) and `GUIDE-EN-zh-TW.html` (English + Traditional Chinese, with appendices for checking the zh-TW text).
 
 - Add `?presenter=1` to the address (for example `index.html?presenter=1`) for bigger text and slower animations when screen-recording.
-- Switch language with the **EN | VI | 繁中** button at the top. Vietnamese (VI) covers My Feed, My Mirror (Home, intro, Learn, Quiz time, Feed, Mirror Check, Rewrite Challenge) and the "About Beyonda" page. Reconnect and AI Buddy still show English in VI. A missing Vietnamese text always falls back to English. The Vietnamese text is a draft and must be read by a Vietnamese teacher.
+- Switch language with the **EN | VI | 繁中** button at the top. Vietnamese (VI) covers My Feed, My Mirror (Home, intro, Learn, Quiz time, Feed, Mirror Check) and the "About Beyonda" page. Reconnect and AI Buddy still show English in VI. A missing Vietnamese text always falls back to English. The Vietnamese text is a draft and must be read by a Vietnamese teacher.
 - **Restart** goes back to the start screen. Reloading the page also resets everything.
 
 To run the tests (needs Node.js, nothing else to install):
@@ -64,9 +64,8 @@ The app opens on a **Home** screen with three cards and an **About Beyonda & how
 2. **Learn**: 6 cards on how real recommendation systems work. Each card shows its source.
 2b. **Quiz time**: 12 multiple-choice questions in 4 topics (What is an algorithm? · How does it work? · Why is it hard to put the phone down? · Good, not so good, and what can we do?). After **Check**, every answer has a reason and a source page. No timer, no streak, no ranking, nothing saved. The questions are simplified by students from the JRC report below (CC BY 4.0).
 3. **Feed**: one post at a time. Buttons 👀 Keep watching, ❤️ Like, 🔁 Share, ⏭️ Skip, 🚫 Not interested. A live **feed mix meter**. Links to **Why am I seeing this?** and **Behind the post**.
-4. **Mirror Check** (after 10 actions): what the feed thinks you care about most.
-5. **Rewrite Challenge**: start from a drifted feed and rebalance it in 12 actions. The result code (for example `WIN-7` or `TRY-12`) is shown so a facilitator can write it on paper. Nothing is stored.
-6. **End**.
+4. **Mirror Check** (after 10 actions): two plain answers (what you chose most, what the feed showed most), one sentence that says same or different, and a small table. Then **Finish** or **Keep playing**.
+5. **End**.
 
 ## How the teaching model works (plain English)
 
@@ -79,8 +78,7 @@ The model lives in `js/algorithm.js`. It is rule-based, so every choice can be e
 - **No repeats** until all posts have been shown (then a new round starts).
 - **Reasons:** `pickNext()` always returns the chosen post *and* a list of reasons, shown in "Why am I seeing this?".
 - **Feed mix meter:** share of each topic among the last 10 posts shown.
-- **Mirror Check:** the topic with the highest score.
-- **Rewrite Challenge:** starts with Appearance at 12 points. When the player finishes (after 12 actions, or by pressing "Check my feed now"), we look at the **next 10 posts** on a copy of the feed. The player wins if Appearance is 20% or less **and** at least 3 topics have 15% or more. We judge a fresh round, so only the player's new scores matter.
+- **Mirror Check:** "You chose most" = the topic with the highest score. "The feed showed you most" = the topic with the most posts among the last 10 shown. They can differ.
 
 The one-page version for presenting is in `RULES.md`.
 

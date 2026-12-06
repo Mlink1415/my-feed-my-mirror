@@ -1,5 +1,5 @@
 // Tests for the Vietnamese text (js/vi.js). Run with: node tests/vi.test.js
-// Plan A: only My Feed, My Mirror (Learn, Quiz, Feed, Mirror, Rewrite, Home) is translated. Everything else falls back to English.
+// Plan A: only My Feed, My Mirror (Learn, Quiz, Feed, Mirror, Home) is translated. Everything else falls back to English.
 const assert = require('assert');
 const fs = require('fs');
 const path = require('path');

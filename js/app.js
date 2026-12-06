@@ -7,8 +7,8 @@
   var $app = document.getElementById('app'), $top = document.getElementById('topbar');
 
   // Everything the app remembers lives here, in memory only. Reload = fresh start.
-  // screen is one of: home, guide, about1, about2, about3, hobby, clubs, buddy, start, learn, quiz, feed, mirror, challenge, result, end
-  var S = { lang: 'en', screen: 'home', game: null, current: null, prevMix: null, result: null, card: 0,
+  // screen is one of: home, guide, about1, about2, about3, hobby, clubs, buddy, start, learn, quiz, feed, mirror, end
+  var S = { lang: 'en', screen: 'home', game: null, current: null, prevMix: null, card: 0,
             buddy: freshBuddy(),              // AI Buddy: ask or reflect, the topic, the question and the feeling picked
             quiz: freshQuiz(),                // Quiz time: which step, the pick, if it was checked, how many were right
             open: {} };                       // which How-to-use boxes are open
@@ -375,22 +375,13 @@
     return { html: html, mix: mix };
   }
 
-  // The challenge rules in "number of posts" (the next 10 posts), so a Grade 6 student can count them.
-  function chNums() {
-    var c = M.CONFIG.challenge;
-    return { a: Math.floor(c.maxAppearancePct * c.window / 100), m: Math.ceil(c.minTopicPct * c.window / 100) };
-  }
-
   // Right-hand panel: meter, counter, and the button that leads to the next screen.
   function renderSide(mix) {
-    var n = S.game.actionCount, ch = S.screen === 'challenge', c = M.CONFIG.challenge;
+    var n = S.game.actionCount;
     return '<aside class="side">' +
-      (ch ? '<div class="panel goal"><h2>' + t('ch.title') + '</h2><p>' +
-            t('ch.goal', { n: c.actionLimit, a: chNums().a, k: c.minTopics, m: chNums().m }) + '</p></div>' : '') +
       '<div class="panel"><h2>' + t('meter.title') + '</h2>' + renderMeter(mix) + '</div>' +
-      '<p class="counter">' + (ch ? t('ch.counter', { n: n, max: c.actionLimit }) : t('counter', { n: n })) + '</p>' +
-      (ch && n > 0 ? '<button class="btn" data-act="check">' + t('ch.check') + '</button>' : '') +
-      (!ch && n >= 10 ? '<button class="btn" data-act="mirror">' + t('btn.mirror') + '</button>' : '') +
+      '<p class="counter">' + t('counter', { n: n }) + '</p>' +
+      (n >= 10 ? '<button class="btn" data-act="mirror">' + t('btn.mirror') + '</button>' : '') +
       '<p class="disclaimer">' + t('disclaimer') + '</p></aside>';
   }
 
@@ -421,20 +412,9 @@
       '<p class="small">' + t('mirror.legend') + '</p>' +
       '<p class="question">' + t('mirror.question') + '</p>' +
       '<ul class="qs"><li>' + t('mirror.q1') + '</li><li>' + t('mirror.q2') + '</li></ul>' +
-      '<div class="row"><button class="btn" data-act="challenge">' + t('btn.challenge') + '</button>' +
+      '<div class="row"><button class="btn" data-act="finish">' + t('btn.finish') + '</button>' +
       '<button class="ghost" data-act="keep">' + t('btn.keep') + '</button></div>' +
       '<p class="disclaimer">' + t('mirror.source') + '</p></section>';
-  }
-
-  function renderResult() {
-    var r = S.result;
-    return '<section class="page"><h1>' + (r.win ? t('res.win', { n: r.actions }) : t('res.try')) + '</h1>' +
-      '<ul class="rchecks"><li>' + (r.mix.appearance / 10 <= chNums().a ? '✅ ' : '❌ ') + t('res.c1', { x: Math.round(r.mix.appearance / 10), a: chNums().a }) + '</li>' +
-      '<li>' + (r.topicsOk >= M.CONFIG.challenge.minTopics ? '✅ ' : '❌ ') + t('res.c2', { m: chNums().m, y: r.topicsOk, k: M.CONFIG.challenge.minTopics }) + '</li></ul>' +
-      '<p class="result-label">' + t('res.code') + '</p><p class="result-code">' + r.code + '</p>' +
-      '<div class="panel"><h2>' + t('res.next') + '</h2>' + renderMeter(r.mix, r.mix) + '</div>' +
-      '<div class="row"><button class="btn" data-act="challenge">' + t('btn.again') + '</button>' +
-      '<button class="ghost" data-act="finish">' + t('btn.finish') + '</button></div></section>';
   }
 
   function renderEnd() {
@@ -448,7 +428,7 @@
     document.documentElement.lang = S.lang;
     document.title = brandName();
     renderTopbar();
-    if (S.screen === 'feed' || S.screen === 'challenge') {
+    if (S.screen === 'feed') {
       var f = renderFeed();
       $app.innerHTML = f.html;
       S.prevMix = f.mix;
@@ -457,7 +437,7 @@
                          about2: function () { return renderFeatureIntro(2); }, about3: function () { return renderFeatureIntro(3); },
                          clubs: renderClubs,
                          start: renderStart, learn: renderLearn, quiz: renderQuiz,
-                         mirror: renderMirror, result: renderResult, end: renderEnd }[S.screen]();
+                         mirror: renderMirror, end: renderEnd }[S.screen]();
     }
     requestAnimationFrame(function () {   // let the bars slide to their new size
       $app.querySelectorAll('.fill').forEach(function (el) { el.style.width = el.dataset.w + '%'; });
@@ -484,22 +464,8 @@
     goto('feed');
   }
 
-  // Rewrite Challenge: a feed that already drifted toward Appearance.
-  function startChallenge() {
-    S.game = M.startChallenge(POSTS);
-    S.current = M.pickNext(S.game);
-    S.prevMix = null;
-    goto('challenge');
-  }
-
-  function finishChallenge() {
-    S.result = M.evaluateChallenge(S.game);
-    goto('result');
-  }
-
   function doAction(action) {
     M.applyAction(S.game, action, S.current.post);   // 1. the topic gains or loses points
-    if (S.screen === 'challenge' && S.game.actionCount >= M.CONFIG.challenge.actionLimit) return finishChallenge();
     S.current = M.pickNext(S.game);                   // 2. the model picks the next post
     render();
     $app.querySelector('.act').focus({ preventScroll: true });
@@ -534,8 +500,8 @@
     if (!el) return;
     var a = el.dataset.act;
     if (a === 'play') startGame();
-    else if (a === 'restart' || a === 'home') { S.game = null; S.result = null; goto('home'); }
-    else if (a === 'again') { S.game = null; S.result = null; goto('start'); }
+    else if (a === 'restart' || a === 'home') { S.game = null; goto('home'); }
+    else if (a === 'again') { S.game = null; goto('start'); }
     else if (a === 'open1') goto('about1');
     else if (a === 'go1') goto('start');
     else if (a === 'open2') goto('about2');
@@ -564,8 +530,6 @@
     else if (a === 'toplay') startGame();
     else if (a === 'mirror') goto('mirror');
     else if (a === 'keep') goto('feed');
-    else if (a === 'challenge') startChallenge();
-    else if (a === 'check') finishChallenge();
     else if (a === 'finish') goto('end');
     else if (a === 'lang') { S.lang = el.dataset.lang; render(); }
     else if (a === 'action') doAction(el.dataset.action);
