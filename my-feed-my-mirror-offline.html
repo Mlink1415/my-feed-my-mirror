@@ -76,6 +76,11 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outlin
 .panel h2 { font-size: 1rem; margin: 0 0 .6rem; }
 .mrow { display: grid; grid-template-columns: 1fr 3rem; gap: .1rem .5rem; margin-bottom: .55rem; font-size: .85rem; font-weight: 700; }
 .mpct { text-align: right; }
+.mrow.wide { grid-template-columns: 1fr 5.5rem; }
+.mrow.ismax { color: var(--accent); }
+.panel .small { font-size: .85rem; color: var(--muted); margin: 0 0 .7rem; }
+.mcompare { border-radius: 14px; padding: .7rem .9rem; margin: 0 0 1rem; font-weight: 600; background: #eef3ff; border: 2px solid var(--line); }
+.mcompare.diff { background: #fff4d6; border-color: #f0c55b; }
 .track { grid-column: 1 / -1; height: 14px; background: #ece8fb; border-radius: 999px; overflow: hidden; }
 .fill { height: 100%; width: 0; border-radius: 999px; transition: width var(--t); }
 .disclaimer { font-size: .85rem; color: var(--muted); margin: 0; }
@@ -154,7 +159,7 @@ h1:focus { outline: none; }
 
 /* Mirror Check: two columns on wide screens so the buttons fit on one screen */
 .page.wide { max-width: 53rem; }
-.mirror-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-items: start; }
+.mirror-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-items: start; margin-bottom: 1rem; }
 .mirror-grid .panel { margin-bottom: 0; }
 @media (max-width: 860px) { .mirror-grid { grid-template-columns: 1fr; } }
 
@@ -415,7 +420,14 @@ h1, h2, h3, .brand, .big, .btn, .chip, .tile .tt {
 
       'btn.mirror': 'Mirror Check',
       'mirror.title': 'Mirror Check',
-      'mirror.care': 'Your feed thinks you care most about:',
+      'mirror.did.title': '① What YOU did',
+      'mirror.did.sub': 'Points for each topic: Keep watching, Like and Share add points; Skip and Not interested take points away.',
+      'mirror.shown.title': '② What the feed SHOWED you',
+      'mirror.shown.sub': 'Share of each topic in the last 10 posts.',
+      'mirror.pts': '{n} pts',
+      'mirror.care': 'From ① (what you did), your feed thinks you care most about:',
+      'mirror.same': 'These match: the feed shows you a lot of what you stopped on.',
+      'mirror.diff': 'Notice: you reacted most to “{a}”, but the feed showed you most “{b}”. The feed also adds Explore picks and keeps variety, so ① and ② do not have to match.',
       'mirror.unknown': 'Your feed doesn’t know yet. Keep playing!',
       'mirror.question': 'Is this the real you, or just what you stopped on?',
       'mirror.q1': 'Why do I like this?',
@@ -675,7 +687,14 @@ h1, h2, h3, .brand, .big, .btn, .chip, .tile .tt {
 
       'btn.mirror': '鏡子檢查',
       'mirror.title': '鏡子檢查',
-      'mirror.care': '你的動態認為你最在意：',
+      'mirror.did.title': '① 你做了什麼',
+      'mirror.did.sub': '每個主題的分數：繼續看、按讚、分享會加分，跳過、不感興趣會扣分。',
+      'mirror.shown.title': '② 動態讓你看到了什麼',
+      'mirror.shown.sub': '最近 10 則貼文中，每個主題所占的比例。',
+      'mirror.pts': '{n} 分',
+      'mirror.care': '根據 ①（你做的事），你的動態認為你最在意：',
+      'mirror.same': '兩者吻合：動態讓你看到很多你停下來看的東西。',
+      'mirror.diff': '注意：你反應最多的是「{a}」，但動態讓你看最多的是「{b}」。動態還會加入探索貼文並保持多樣，所以 ① 和 ② 不一定一樣。',
       'mirror.unknown': '你的動態還不知道，再多玩一下吧！',
       'mirror.question': '這是真正的你，還是只是你停下來看的東西？',
       'mirror.q1': '我為什麼會喜歡這個？',
@@ -2029,7 +2048,14 @@ h1, h2, h3, .brand, .big, .btn, .chip, .tile .tt {
     'r.chance': 'Chưa có việc nào bạn làm chỉ đến bài này, nên nó được chọn theo độ nổi tiếng và một chút may rủi.',
     'btn.mirror': 'Soi gương',
     'mirror.title': 'Soi gương',
-    'mirror.care': 'Bảng tin nghĩ bạn quan tâm nhất đến:',
+    'mirror.did.title': '① Điều BẠN đã làm',
+    'mirror.did.sub': 'Điểm của từng chủ đề: xem tiếp, thích, chia sẻ thì được cộng điểm; bỏ qua, không quan tâm thì bị trừ điểm.',
+    'mirror.shown.title': '② Điều bảng tin đã CHO BẠN XEM',
+    'mirror.shown.sub': 'Tỉ lệ từng chủ đề trong 10 bài gần nhất.',
+    'mirror.pts': '{n} điểm',
+    'mirror.care': 'Dựa vào ① (điều bạn đã làm), bảng tin nghĩ bạn quan tâm nhất đến:',
+    'mirror.same': 'Hai điều này khớp nhau: bảng tin cho bạn xem nhiều đúng thứ bạn đã dừng lại.',
+    'mirror.diff': 'Để ý: bạn phản ứng nhiều nhất với “{a}”, nhưng bảng tin cho bạn xem nhiều nhất “{b}”. Bảng tin còn thêm bài khám phá và giữ sự đa dạng, nên ① và ② không nhất thiết giống nhau.',
     'mirror.unknown': 'Bảng tin chưa biết đâu. Chơi tiếp nhé!',
     'mirror.question': 'Đây có phải là bạn thật, hay chỉ là thứ bạn đã dừng lại xem?',
     'mirror.q1': 'Vì sao mình thích cái này?',
@@ -2697,16 +2723,37 @@ h1, h2, h3, .brand, .big, .btn, .chip, .tile .tt {
       '<p class="disclaimer">' + t('disclaimer') + '</p></aside>';
   }
 
+  // Mirror Check shows TWO different things side by side, so they are never mixed up:
+  // (1) what the player DID (points per topic) and (2) what the feed SHOWED (share of the last 10 posts).
   function renderMirror() {
     var g = S.game, mix = M.mix(g), top = M.mirror(g), known = g.scores[top] > 0;
-    return '<section class="page wide"><h1>' + t('mirror.title') + '</h1><div class="mirror-grid"><div>' +
+    var maxPts = Math.max.apply(null, M.TOPICS.map(function (id) { return g.scores[id]; }));
+    var did = M.TOPICS.map(function (id) {
+      var pts = Math.round(g.scores[id]), w = maxPts > 0 ? Math.round(Math.max(0, g.scores[id]) / maxPts * 100) : 0;
+      return '<div class="mrow wide' + (known && id === top ? ' ismax' : '') + '"><span>' + (known && id === top ? '⭐ ' : '') + topicName(id) + '</span>' +
+        '<span class="mpct">' + t('mirror.pts', { n: (pts > 0 ? '+' : '') + pts }) + '</span>' +
+        '<div class="track"><div class="fill tp-' + id + '" style="width:' + w + '%"></div></div></div>';
+    }).join('');
+    var shown = M.TOPICS.map(function (id) {
+      var pct = Math.round(mix[id]);
+      return '<div class="mrow wide"><span>' + topicName(id) + '</span><span class="mpct">' + pct + '%</span>' +
+        '<div class="track"><div class="fill tp-' + id + '" style="width:' + pct + '%"></div></div></div>';
+    }).join('');
+    var maxMix = Math.max.apply(null, M.TOPICS.map(function (id) { return mix[id]; }));
+    var topShown = M.TOPICS.filter(function (id) { return mix[id] === maxMix; });
+    var compare = !known ? '' : topShown.indexOf(top) !== -1
+      ? '<p class="mcompare same">' + t('mirror.same') + '</p>'
+      : '<p class="mcompare diff">' + t('mirror.diff', { a: topicName(top), b: topicName(topShown[0]) }) + '</p>';
+    return '<section class="page wide"><h1>' + t('mirror.title') + '</h1>' +
+      '<div class="mirror-grid">' +
+      '<div class="panel"><h2>' + t('mirror.did.title') + '</h2><p class="small">' + t('mirror.did.sub') + '</p>' + did + '</div>' +
+      '<div class="panel"><h2>' + t('mirror.shown.title') + '</h2><p class="small">' + t('mirror.shown.sub') + '</p>' + shown + '</div></div>' +
       '<div class="mirror-frame' + (known ? ' tint-' + top : '') + '"><p>' + (known ? t('mirror.care') : t('mirror.unknown')) + '</p>' +
-      (known ? '<p class="mirror-topic">' + topicName(top) + '</p>' : '') + '</div>' +
+      (known ? '<p class="mirror-topic">' + topicName(top) + '</p>' : '') + '</div>' + compare +
       '<p class="question">' + t('mirror.question') + '</p>' +
       '<ul class="qs"><li>' + t('mirror.q1') + '</li><li>' + t('mirror.q2') + '</li></ul>' +
       '<div class="row"><button class="btn" data-act="challenge">' + t('btn.challenge') + '</button>' +
-      '<button class="ghost" data-act="keep">' + t('btn.keep') + '</button></div></div>' +
-      '<div class="panel"><h2>' + t('meter.title') + '</h2>' + renderMeter(mix, mix) + '</div></div>' +
+      '<button class="ghost" data-act="keep">' + t('btn.keep') + '</button></div>' +
       '<p class="disclaimer">' + t('mirror.source') + '</p></section>';
   }
 

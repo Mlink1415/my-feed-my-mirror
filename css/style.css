@@ -69,6 +69,11 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outlin
 .panel h2 { font-size: 1rem; margin: 0 0 .6rem; }
 .mrow { display: grid; grid-template-columns: 1fr 3rem; gap: .1rem .5rem; margin-bottom: .55rem; font-size: .85rem; font-weight: 700; }
 .mpct { text-align: right; }
+.mrow.wide { grid-template-columns: 1fr 5.5rem; }
+.mrow.ismax { color: var(--accent); }
+.panel .small { font-size: .85rem; color: var(--muted); margin: 0 0 .7rem; }
+.mcompare { border-radius: 14px; padding: .7rem .9rem; margin: 0 0 1rem; font-weight: 600; background: #eef3ff; border: 2px solid var(--line); }
+.mcompare.diff { background: #fff4d6; border-color: #f0c55b; }
 .track { grid-column: 1 / -1; height: 14px; background: #ece8fb; border-radius: 999px; overflow: hidden; }
 .fill { height: 100%; width: 0; border-radius: 999px; transition: width var(--t); }
 .disclaimer { font-size: .85rem; color: var(--muted); margin: 0; }
@@ -147,7 +152,7 @@ h1:focus { outline: none; }
 
 /* Mirror Check: two columns on wide screens so the buttons fit on one screen */
 .page.wide { max-width: 53rem; }
-.mirror-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-items: start; }
+.mirror-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-items: start; margin-bottom: 1rem; }
 .mirror-grid .panel { margin-bottom: 0; }
 @media (max-width: 860px) { .mirror-grid { grid-template-columns: 1fr; } }
 

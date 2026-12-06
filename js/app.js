@@ -388,16 +388,37 @@
       '<p class="disclaimer">' + t('disclaimer') + '</p></aside>';
   }
 
+  // Mirror Check shows TWO different things side by side, so they are never mixed up:
+  // (1) what the player DID (points per topic) and (2) what the feed SHOWED (share of the last 10 posts).
   function renderMirror() {
     var g = S.game, mix = M.mix(g), top = M.mirror(g), known = g.scores[top] > 0;
-    return '<section class="page wide"><h1>' + t('mirror.title') + '</h1><div class="mirror-grid"><div>' +
+    var maxPts = Math.max.apply(null, M.TOPICS.map(function (id) { return g.scores[id]; }));
+    var did = M.TOPICS.map(function (id) {
+      var pts = Math.round(g.scores[id]), w = maxPts > 0 ? Math.round(Math.max(0, g.scores[id]) / maxPts * 100) : 0;
+      return '<div class="mrow wide' + (known && id === top ? ' ismax' : '') + '"><span>' + (known && id === top ? '⭐ ' : '') + topicName(id) + '</span>' +
+        '<span class="mpct">' + t('mirror.pts', { n: (pts > 0 ? '+' : '') + pts }) + '</span>' +
+        '<div class="track"><div class="fill tp-' + id + '" style="width:' + w + '%"></div></div></div>';
+    }).join('');
+    var shown = M.TOPICS.map(function (id) {
+      var pct = Math.round(mix[id]);
+      return '<div class="mrow wide"><span>' + topicName(id) + '</span><span class="mpct">' + pct + '%</span>' +
+        '<div class="track"><div class="fill tp-' + id + '" style="width:' + pct + '%"></div></div></div>';
+    }).join('');
+    var maxMix = Math.max.apply(null, M.TOPICS.map(function (id) { return mix[id]; }));
+    var topShown = M.TOPICS.filter(function (id) { return mix[id] === maxMix; });
+    var compare = !known ? '' : topShown.indexOf(top) !== -1
+      ? '<p class="mcompare same">' + t('mirror.same') + '</p>'
+      : '<p class="mcompare diff">' + t('mirror.diff', { a: topicName(top), b: topicName(topShown[0]) }) + '</p>';
+    return '<section class="page wide"><h1>' + t('mirror.title') + '</h1>' +
+      '<div class="mirror-grid">' +
+      '<div class="panel"><h2>' + t('mirror.did.title') + '</h2><p class="small">' + t('mirror.did.sub') + '</p>' + did + '</div>' +
+      '<div class="panel"><h2>' + t('mirror.shown.title') + '</h2><p class="small">' + t('mirror.shown.sub') + '</p>' + shown + '</div></div>' +
       '<div class="mirror-frame' + (known ? ' tint-' + top : '') + '"><p>' + (known ? t('mirror.care') : t('mirror.unknown')) + '</p>' +
-      (known ? '<p class="mirror-topic">' + topicName(top) + '</p>' : '') + '</div>' +
+      (known ? '<p class="mirror-topic">' + topicName(top) + '</p>' : '') + '</div>' + compare +
       '<p class="question">' + t('mirror.question') + '</p>' +
       '<ul class="qs"><li>' + t('mirror.q1') + '</li><li>' + t('mirror.q2') + '</li></ul>' +
       '<div class="row"><button class="btn" data-act="challenge">' + t('btn.challenge') + '</button>' +
-      '<button class="ghost" data-act="keep">' + t('btn.keep') + '</button></div></div>' +
-      '<div class="panel"><h2>' + t('meter.title') + '</h2>' + renderMeter(mix, mix) + '</div></div>' +
+      '<button class="ghost" data-act="keep">' + t('btn.keep') + '</button></div>' +
       '<p class="disclaimer">' + t('mirror.source') + '</p></section>';
   }
 
