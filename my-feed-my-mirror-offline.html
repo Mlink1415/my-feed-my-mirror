@@ -589,11 +589,13 @@ h1, h2, h3, .brand, .big, .btn, .chip, .tile .tt {
       'about1.src': 'A Taiwan Ministry of Education lesson says algorithms and business models can influence what we like and choose.',
       'about1.srcline': 'Source: Taiwan Ministry of Education, K-12 Education Administration news (26 Oct 2026).',
       'about1.refs.title': '📚 References used to design this game',
-      'about1.refs.intro': 'The rules of our teaching model and the Learn cards are based on these sources:',
+      'about1.refs.intro': 'The rules of our teaching model, the Learn cards and the Quiz time questions are based on these sources:',
       'about1.refs.ig': 'signals, predictions, not too many posts from one person, and user controls',
       'about1.refs.tt': 'strong and weak signals, the “filter bubble” risk, and mixing in variety',
       'about1.refs.yt': 'watch history and the controls to remove or pause recommendations',
       'about1.refs.moe': 'the questions “Why do I like this?” and “Is what I see really everything?”, and the habit Stop · Check · Ask for help',
+      'about1.refs.jrc': 'the 12 Quiz time questions (simplified by students, with the page of the report shown after each answer): how feeds use data, infinite scroll and autoplay, streaks and fear of missing out, and what can help',
+      'about1.refs.jrc.link': 'Read the report (type this address in a browser, with an adult if you like):',
       'about1.refs.note': 'Platform descriptions are what the companies say about themselves. They may be simplified and may have changed. The points and rules in the game are our own simplified model.',
       'about1.how1': 'Learn first: read 6 short cards (about 2 minutes).',
       'about1.how2': 'Play: tap 👀 ❤️ 🔁 ⏭️ 🚫 and watch the feed change.',
@@ -829,11 +831,13 @@ h1, h2, h3, .brand, .big, .btn, .chip, .tile .tt {
       'about1.src': '臺灣教育部的一堂課說，演算法和商業模式會影響我們喜歡和選擇什麼。',
       'about1.srcline': '來源：臺灣教育部國民及學前教育署新聞（2026 年 10 月 26 日）。',
       'about1.refs.title': '📚 設計這個遊戲時參考的資料',
-      'about1.refs.intro': '我們教學模型的規則和學習卡片，是根據以下資料設計的：',
+      'about1.refs.intro': '我們教學模型的規則、學習卡片和測驗時間的題目，是根據以下資料設計的：',
       'about1.refs.ig': '訊號、預測、不連續出現太多同一個人的貼文，以及使用者的控制選項',
       'about1.refs.tt': '強訊號與弱訊號、「過濾氣泡」的風險，以及混入多樣的內容',
       'about1.refs.yt': '觀看紀錄，以及移除或暫停推薦的控制選項',
       'about1.refs.moe': '「我為什麼會喜歡這個？」和「我看到的真的是全部嗎？」這兩個問題，以及「停一下 · 查一查 · 找人幫忙」的習慣',
+      'about1.refs.jrc': '12 題「測驗時間」的題目（由學生簡化，每題答完會顯示報告的頁碼）：動態如何使用資料、無限捲動與自動播放、連續天數與錯過焦慮，以及有什麼能幫上忙',
+      'about1.refs.jrc.link': '閱讀報告（請在瀏覽器輸入這個網址，也可以請大人陪你）：',
       'about1.refs.note': '各平台的說明是這些公司對自己的描述，可能已經簡化，也可能已經改變。遊戲裡的分數和規則是我們自己的簡化模型。',
       'about1.how1': '先學習：看 6 張小卡片（約 2 分鐘）。',
       'about1.how2': '開始玩：按 👀 ❤️ 🔁 ⏭️ 🚫，看動態怎麼變。',
@@ -1811,7 +1815,8 @@ h1, h2, h3, .brand, .big, .btn, .chip, .tile .tt {
     ig: 'Instagram, “Instagram Ranking Explained” (May 2023)',
     tt: 'TikTok Newsroom, “How TikTok recommends videos #ForYou” (June 2020)',
     yt: 'YouTube Help, “How YouTube recommendations work”',
-    moe: 'Taiwan Ministry of Education, K-12 Education Administration news, 26 Oct 2026, 「走進學生生活日常 深耕媒體素養教育」'
+    moe: 'Taiwan Ministry of Education, K-12 Education Administration news, 26 Oct 2026, 「走進學生生活日常 深耕媒體素養教育」',
+    jrc: 'European Commission, Joint Research Centre, “Addictive online design” (2026), doi:10.2760/9900781, CC BY 4.0'
   };
   var LEARN = [
     { e: '📡', src: ['ig', 'tt', 'yt'] },
@@ -2045,7 +2050,7 @@ h1, h2, h3, .brand, .big, .btn, .chip, .tile .tt {
       '</li><li>' + t('about1.l3') + '</li></ul></div>' +
       '<p class="disclaimer">' + t('about1.src') + ' ' + t('about1.srcline') + '</p>' +
       '<div class="panel left refs"><h2>' + t('about1.refs.title') + '</h2><p>' + t('about1.refs.intro') + '</p><ul class="clist">' +
-      ['ig', 'tt', 'yt', 'moe'].map(function (id) { return '<li><b>' + SRC[id] + '</b>: ' + t('about1.refs.' + id) + '</li>'; }).join('') +
+      ['ig', 'tt', 'yt', 'moe', 'jrc'].map(function (id) { return '<li><b>' + SRC[id] + '</b>: ' + t('about1.refs.' + id) + (id === 'jrc' ? '<br><span class="small">' + t('about1.refs.jrc.link') + ' https://publications.jrc.ec.europa.eu/repository/handle/JRC148512</span>' : '') + '</li>'; }).join('') +
       '</ul><p class="small">' + t('about1.refs.note') + '</p></div>' +
       '<div class="guide">' + dtl('about1:how', t('ui.how'), olist(['about1.how1', 'about1.howq', 'about1.how2', 'about1.how3'])) + '</div>' +
       '<div class="row"><button class="ghost" data-act="home">' + t('btn.back') + '</button>' +

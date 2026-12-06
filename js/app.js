@@ -19,7 +19,8 @@
     ig: 'Instagram, “Instagram Ranking Explained” (May 2023)',
     tt: 'TikTok Newsroom, “How TikTok recommends videos #ForYou” (June 2020)',
     yt: 'YouTube Help, “How YouTube recommendations work”',
-    moe: 'Taiwan Ministry of Education, K-12 Education Administration news, 26 Oct 2026, 「走進學生生活日常 深耕媒體素養教育」'
+    moe: 'Taiwan Ministry of Education, K-12 Education Administration news, 26 Oct 2026, 「走進學生生活日常 深耕媒體素養教育」',
+    jrc: 'European Commission, Joint Research Centre, “Addictive online design” (2026), doi:10.2760/9900781, CC BY 4.0'
   };
   var LEARN = [
     { e: '📡', src: ['ig', 'tt', 'yt'] },
@@ -253,7 +254,7 @@
       '</li><li>' + t('about1.l3') + '</li></ul></div>' +
       '<p class="disclaimer">' + t('about1.src') + ' ' + t('about1.srcline') + '</p>' +
       '<div class="panel left refs"><h2>' + t('about1.refs.title') + '</h2><p>' + t('about1.refs.intro') + '</p><ul class="clist">' +
-      ['ig', 'tt', 'yt', 'moe'].map(function (id) { return '<li><b>' + SRC[id] + '</b>: ' + t('about1.refs.' + id) + '</li>'; }).join('') +
+      ['ig', 'tt', 'yt', 'moe', 'jrc'].map(function (id) { return '<li><b>' + SRC[id] + '</b>: ' + t('about1.refs.' + id) + (id === 'jrc' ? '<br><span class="small">' + t('about1.refs.jrc.link') + ' https://publications.jrc.ec.europa.eu/repository/handle/JRC148512</span>' : '') + '</li>'; }).join('') +
       '</ul><p class="small">' + t('about1.refs.note') + '</p></div>' +
       '<div class="guide">' + dtl('about1:how', t('ui.how'), olist(['about1.how1', 'about1.howq', 'about1.how2', 'about1.how3'])) + '</div>' +
       '<div class="row"><button class="ghost" data-act="home">' + t('btn.back') + '</button>' +

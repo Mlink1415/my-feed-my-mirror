@@ -30,7 +30,7 @@ function txt() { return q('#topbar').innerText + ' ' + q('#app').innerText; }
 function snap(name) {
   var t = txt();
   var leaks = (t.match(/\b[a-z]{1,8}\.[a-z0-9]{1,10}(\.[a-z0-9]{1,10}){0,2}\b/g) || []).filter(function (w) {
-    return !/^(www|e\.g|i\.e|index|my-feed|pp?\.\d)/.test(w) && !/\.(html|js|css)$/.test(w) && !/^\d/.test(w);
+    return !/^(www|e\.g|i\.e|index|my-feed|pp?\.\d|jrc\.ec\.europa\.eu|https?:)/.test(w) && !/\.(html|js|css)$/.test(w) && !/^\d/.test(w);
   });
   ok(leaks.length === 0, 'no raw i18n keys on "' + name + '" ' + (leaks.length ? JSON.stringify(leaks) : ''));
   ok(!/undefined|NaN|\[object/.test(t), 'no undefined/NaN on "' + name + '"');
@@ -55,7 +55,7 @@ ok(!/Great ASEP|更安心的校園/.test(txt()) && !/Safer Campus/.test(q('h1').
 // ---------- Feature 1: My Feed, My Mirror ----------
 c('[data-act=open1]'); snap('about1'); ok(!!q('h1'), 'about1 has a title');
 ok(!q('.brandblock .theme'), 'Theme line shows on Home only');
-ok(document.querySelectorAll('.refs li').length === 4 && /Instagram/.test(q('.refs').textContent) && /TikTok/.test(q('.refs').textContent) && /YouTube/.test(q('.refs').textContent), 'About 1: 4 references used to design the game');
+ok(document.querySelectorAll('.refs li').length === 5 && /Addictive online design/.test(q('.refs').textContent) && /JRC148512/.test(q('.refs').textContent) && /Instagram/.test(q('.refs').textContent) && /TikTok/.test(q('.refs').textContent) && /YouTube/.test(q('.refs').textContent), 'About 1: 5 references (incl. JRC with its address) used to design the game');
 ok(/^Beyonda · /.test(q('.brand').textContent) && /^Beyonda · /.test(document.title), 'Feature 1: top bar and tab title start with "Beyonda · "');
 c('[data-act=go1]'); snap('start'); ok(!!q('[data-act=play]'), 'start has Play');
 
