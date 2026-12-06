@@ -1,6 +1,6 @@
 // vi.js: Vietnamese (tiếng Việt) for "My Feed, My Mirror" (Learn, Quiz time, Feed, Mirror Check, Home).
 // A DRAFT by the project: it must be read by a Vietnamese teacher before the app is shown.
-// Plan A: only this part (and the 8-9-10 rule page of Reconnect) is translated. Reconnect, AI Buddy and "About Beyonda" still show English when Vietnamese is chosen
+// Plan A: only this part (and the 8-9-10 rule page of Reconnect) is translated. Reconnect (except the 8-9-10 page) and "About Beyonda" still show English when Vietnamese is chosen
 // (a missing Vietnamese text always falls back to English, never to an empty space or an error).
 // How it works: vi.js adds a `vi` text next to the existing `en` and `zh-TW` texts when the page loads (apply()).
 // It changes no English or Chinese text. Tests: tests/vi.test.js.
@@ -69,6 +69,14 @@
     'clubs.back': 'Quay lại',
     'btn.rule': '📖 Tìm hiểu luật 8-9-10',
     'rl.title': 'Luật 8-9-10',
+    'rule.toclubs': 'Xem các câu lạc bộ thật',
+    'rl.g3': 'Chia sẻ một cuốn sách bạn yêu thích.',
+    'rl.g2': 'Đánh dấu những việc bạn đã làm xong hôm nay.',
+    'rl.g1': 'Làm quen ba nhiệm vụ: 8, 9 và 10.',
+    'bd.help.lines': 'Ở Đài Loan: 1925 (24 giờ, miễn phí). Đang gặp nguy hiểm? Gọi 110 hoặc 119.',
+    'bd.help.title': '💛 Cần giúp đỡ về chuyện riêng tư?',
+    'bd.help.body': 'Hãy nói chuyện với một người lớn đáng tin ở trường: giáo viên chủ nhiệm hoặc phòng tư vấn của trường.',
+    'home.f3.title': 'Thử thách 8-9-10',
     'rl.bk.help': 'Nhờ bố mẹ hoặc thầy cô giúp bạn tìm sách ở thư viện hoặc hiệu sách nhé.',
     'rl.bk.tip': '📌 Gợi ý sách nên đọc: Thế Hệ Lo Âu!',
     'rl.start': 'Bắt đầu danh sách của mình ⬇️',
@@ -200,8 +208,8 @@
     'home.pick': 'Chọn một tính năng để khám phá ✨',
     'home.f1.kicker': 'Trò chơi học trực tuyến',
     'home.f2.desc': 'Xem các câu lạc bộ thật ở Đoàn Thị Điểm và Taren, tìm câu lạc bộ hợp với điều bạn thích, và biết cách tham gia.',
-    'home.f3.tag': 'Hỏi · Học',
-    'home.f3.desc': 'Người giúp bạn giải đáp câu hỏi STEM: robot, khoa học, lập trình và thuật toán.',
+    'home.f3.tag': 'Thử · Tick · Chia sẻ',
+    'home.f3.desc': 'Ba nhiệm vụ nhỏ mỗi ngày: ngủ, trò chuyện, đọc sách. Rủ bạn cùng tham gia và chia sẻ cuốn sách bạn yêu thích.',
     'btn.go': 'Bắt đầu thôi!',
     'home.guide': '📖 Giới thiệu Beyonda & cách dùng',
     'guide.title': 'Giới thiệu Beyonda & cách dùng',
@@ -210,7 +218,7 @@
     'guide.loop1': '📱 Tìm hiểu bảng tin hoạt động thế nào',
     'guide.loop2': '🎨 Chọn một hoạt động thật',
     'guide.loop3': '🎲 Cùng bạn bè tham gia câu lạc bộ',
-    'guide.loop4': '💬 Cùng AI Buddy nhìn lại cảm nhận của mình',
+    'guide.loop4': '💬 Chia sẻ một cuốn sách và một suy nghĩ với bạn',
     'guide.note': 'Một dự án của học sinh cho ASEP 2026. Không cần đăng nhập, không lưu gì cả, và dùng được khi không có mạng. Ứng dụng là cây cầu; câu lạc bộ mới là nơi đến.',
     'about1.howq': 'Giờ đố vui: 12 câu hỏi, có lý do và nguồn (khoảng 5 phút).',
     'about1.title': 'Trước khi bắt đầu',

@@ -19,7 +19,7 @@ const ph = s => (String(s).match(/\{\w+\}/g) || []).filter(p => p !== '{posts}')
 const nums = s => (String(s).match(/\d+/g) || []).sort().join(',');
 const emoji = s => (String(s).match(/[\u{1F300}-\u{1FAFF}✨✅]/gu) || []).join('');
 // Parts that are NOT translated in plan A: they show English in Vietnamese mode.
-const NOT_YET = /^(clubs|hobby|buddy2|hb|bd)\.|^(brand\.home|brand\.theme|home\.title|home\.f2\.title|home\.f2\.tag|home\.f3\.title|btn\.clubs)$/;
+const NOT_YET = /^(clubs|hobby|hb)\.|^(brand\.home|brand\.theme|home\.title|home\.f2\.title|home\.f2\.tag|home\.f3\.title|btn\.clubs)$/;
 
 test('apply() does not change the English or the Chinese text', () => {
   assert.strictEqual(JSON.stringify(I.en), enBefore);

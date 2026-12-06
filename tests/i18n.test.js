@@ -42,7 +42,7 @@ test('every key used by app.js exists', () => {
   // only complete keys: t('a.b') or t('a.b', {...}); skip t('a.' + x) which are built from a prefix
   (src.match(/\bt\('([\w.]+)'\s*[,)]/g) || []).forEach(m => used.add(m.match(/'([\w.]+)'/)[1]));
   [1, 2, 3].forEach(n => ['title', 'tag', 'desc'].forEach(s => used.add('home.f' + n + '.' + s)));
-  ['hobby.', 'buddy2.'].forEach(k => ['lead', 'goal', 'l1', 'l2', 'l3', 'safe.title', 'safe'].forEach(s => used.add(k + s)));
+  ['hobby.'].forEach(k => ['lead', 'goal', 'l1', 'l2', 'l3', 'safe.title', 'safe'].forEach(s => used.add(k + s)));
   [1, 2, 3, 4].forEach(i => used.add('guide.loop' + i));
   ['top', 'good', 'keep'].forEach(v => used.add('quiz.res.' + v));   // built from quiz.js verdict()
   [1, 2, 3, 4, 5].forEach(i => used.add('loop.' + i));

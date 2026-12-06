@@ -2,15 +2,14 @@
 (function () {
   'use strict';
 
-  var M = window.MFMM, POSTS = window.MFMM_CONTENT.POSTS, I = window.MFMM_I18N, HB = window.BEYONDA_HOBBY, BD = window.BEYONDA_BUDDY, CL = window.BEYONDA_CLUBS, QZ = window.BEYONDA_QUIZ, PH = window.MFMM_PHOTOS || {};
+  var M = window.MFMM, POSTS = window.MFMM_CONTENT.POSTS, I = window.MFMM_I18N, CL = window.BEYONDA_CLUBS, QZ = window.BEYONDA_QUIZ, PH = window.MFMM_PHOTOS || {};
   var ACTIONS = [['watch', '👀'], ['like', '❤️'], ['share', '🔁'], ['skip', '⏭️'], ['notInterested', '🚫']];
   var $app = document.getElementById('app'), $top = document.getElementById('topbar');
 
   // Everything the app remembers lives here, in memory only. Reload = fresh start.
-  // screen is one of: home, guide, about1, about2, about3, hobby, clubs, buddy, start, learn, quiz, feed, mirror, end
+  // screen is one of: home, guide, about1, about2, hobby, clubs, rule, start, learn, quiz, feed, mirror, end
   function freshRule() { return { done: {}, title: '', line: '', card: null, need: false }; }
   var S = { lang: 'en', screen: 'home', game: null, current: null, prevMix: null, card: 0,
-            buddy: freshBuddy(),              // AI Buddy: ask or reflect, the topic, the question and the feeling picked
             quiz: freshQuiz(),                // Quiz time: which step, the pick, if it was checked, how many were right
             rule: freshRule(),                // 8-9-10 page: today's ticks and the book card (memory only, never saved)
             open: {} };                       // which How-to-use boxes are open
@@ -41,7 +40,6 @@
   }
   var clubSchool = null;   // Reconnect: no school chosen yet
   function freshQuiz() { return { step: 0, picked: null, checked: false, right: 0 }; }
-  function freshBuddy() { return { mode: 'ask', topic: 'robotics', q: null, felt: null }; }
 
   // L(text) picks the right language from a { en, 'zh-TW' } pair (for bilingual data files).
   function L(o) { return o[S.lang] || o.en; }
@@ -64,8 +62,7 @@
   // ---- drawing ----
   function brandName() {
     if (S.screen === 'home') return t('brand.home');
-    var name = { guide: 'guide.title', about2: 'home.f2.title', about3: 'home.f3.title', hobby: 'home.f2.title', clubs: 'clubs.title', rule: 'rl.title',
-                 buddy: 'home.f3.title' }[S.screen] || 'app';
+    var name = { guide: 'guide.title', about2: 'home.f2.title', hobby: 'home.f2.title', clubs: 'clubs.title', rule: 'rl.title',  }[S.screen] || 'app';
     return t('brand.home') + ' · ' + t(name);   // e.g. "Beyonda · My Feed, My Mirror"
   }
 
@@ -93,12 +90,12 @@
     }
     return '<section class="home"><div class="sparkles" aria-hidden="true">✨ 🌸 ⭐ 🍀 ☁️</div><h1>' + t('home.title') + '</h1>' +
       '<p class="sub">' + t('home.sub') + '</p><p class="pickline">' + t('home.pick') + '</p>' +
-      '<div class="home-grid three">' + card(1, '📱🪞') + card(2, '🎨⚽') + card(3, '🤖🔬') + '</div>' +
+      '<div class="home-grid three">' + card(1, '📱🪞') + card(2, '🎨⚽') + card(3, '😴💬📖') + '</div>' +
       '<button class="big alt guide-btn" data-act="guide">' + t('home.guide') + '</button></section>';
   }
 
-  // Intro pages of Hobby Recommendation (2) and AI Buddy (3). Words: "hobby.*" and "buddy2.*" in i18n.js.
-  var INTRO = { 2: { k: 'hobby.', em: '🎨⚽' }, 3: { k: 'buddy2.', em: '🤖🔬' } };
+  // Intro page of Reconnect (2). Words: "hobby.*" in i18n.js.
+  var INTRO = { 2: { k: 'hobby.', em: '🎨⚽' } };
   function renderFeatureIntro(n) {
     var k = INTRO[n].k;
     return '<section class="page wide about"><div class="hero" aria-hidden="true">' + INTRO[n].em + '</div><h1>' + t('home.f' + n + '.title') + '</h1>' +
@@ -145,8 +142,7 @@
       '<div class="panel left safecard"><h2>💡 ' + t('clubs.know') + '</h2><ul class="clist">' + sc.know.map(function (x) { return '<li>' + L(x) + '</li>'; }).join('') + '</ul></div>' +
       '<p class="src">' + L(sc.source) + '</p><p class="disclaimer">' + (sc.trial ? L(sc.trial) : t('clubs.trial')) + '</p>' +
       '<div class="row"><button class="ghost" data-act="open2">' + t('clubs.back') + '</button>' +
-      '<button class="ghost" data-act="rule">' + t('btn.rule') + '</button>' +
-      '<button class="btn" data-act="b-reflect">' + t('hb.reflect') + '</button></div></section>';
+      '<button class="btn" data-act="rule">' + t('btn.rule') + '</button></div></section>';
     return html;
   }
 
@@ -190,8 +186,9 @@
       '<div class="bookfeat"><span class="rtag">' + t('rl.bk.tip') + '</span><p class="btitle">' + t('rl.bk.title') + '</p><p class="small">' + t('rl.bk.by') + '</p><p>' + t('rl.bk.what') + '</p>' +
       '<p class="small">' + t('rl.bk.ask') + '</p><p class="small">👨‍👩‍👧 ' + t('rl.bk.help') + '</p></div>' +
       '<h3>' + t('rl.h.share') + '</h3>' + book + '</div>' +
-      '<div class="row"><button class="ghost" data-act="open2">' + t('clubs.back') + '</button>' +
-      '<button class="btn" data-act="go2">' + t('btn.go') + '</button></div></section>';
+      '<div class="talkbox helpcard"><h3>' + t('bd.help.title') + '</h3><p>' + t('bd.help.body') + '</p><p><b>' + t('bd.help.lines') + '</b></p></div>' +
+      '<div class="row"><button class="ghost" data-act="' + (S.ruleBack === 'home' ? 'home' : 'open2') + '">' + t(S.ruleBack === 'home' ? 'nav.home' : 'clubs.back') + '</button>' +
+      '<button class="btn" data-act="go2">' + t('rule.toclubs') + '</button></div></section>';
   }
   function olistItems(keys) { return keys.map(function (k) { return '<li>' + t(k) + '</li>'; }).join(''); }
 
@@ -216,53 +213,11 @@
     if (el) el.focus({ preventScroll: true });
   }
 
-  // ---- AI Buddy: pick a STEM question (pre-written answers in buddy.js), or reflect after the club ----
-  function chip(act, id, label, on) {
-    return '<button class="chip' + (on ? ' on' : '') + '" data-act="' + act + '" data-id="' + id + '" aria-pressed="' + on + '">' + label + '</button>';
-  }
-
-  // "📍 Where: STEM corner. Lunch break, ..." for an activity id from hobby.js.
-  function activityLine(id) {
-    var a = HB.ACTIVITIES.filter(function (x) { return x.id === id; })[0];
-    return '<p class="where">' + t('bd.where', { name: a.e + ' ' + L(a.name), when: L(a.when) }) + '</p>';
-  }
-
-  function renderBuddy() {
-    var b = S.buddy, left, right, wait = '<p class="placeholder">' + t('bd.wait') + '</p>';
-    var tabs = '<div class="samples modes">' + [['ask', 'bd.mode.ask'], ['reflect', 'bd.mode.reflect']].map(function (m) {
-      return '<button class="chip' + (b.mode === m[0] ? ' on' : '') + '" data-act="b-mode" data-mode="' + m[0] + '" aria-pressed="' + (b.mode === m[0]) + '">' + t(m[1]) + '</button>';
-    }).join('') + '</div>';
-    if (b.mode === 'ask') {
-      var qa = BD.QA.filter(function (x) { return x.id === b.q; })[0];
-      left = '<div class="bubble"><span class="mascot" aria-hidden="true">🤖</span><p>' + t('bd.hello') + '</p></div>' +
-        '<p class="small">' + t('bd.topic') + '</p><div class="samples">' +
-        BD.TOPICS.map(function (tp) { return chip('b-topic', tp.id, tp.e + ' ' + L(tp.name), b.topic === tp.id); }).join('') + '</div>' +
-        '<p class="small">' + t('bd.pickq') + '</p><div class="qlist">' +
-        BD.QA.filter(function (x) { return x.topic === b.topic; }).map(function (x) { return chip('b-q', x.id, L(x.q), b.q === x.id); }).join('') + '</div>';
-      right = !qa ? wait :
-        '<div class="bubble answer"><span class="mascot" aria-hidden="true">🤖</span><div><h3>' + L(qa.q) + '</h3><p>' + L(qa.a) + '</p></div></div>' +
-        '<div class="trybox"><h3>' + t('bd.try') + '</h3><p>' + L(qa.try) + '</p>' + activityLine(qa.activity) + '</div>';
-    } else {
-      var f = BD.FEELINGS.filter(function (x) { return x.id === b.felt; })[0];
-      left = '<div class="bubble"><span class="mascot" aria-hidden="true">🤖</span><p><b>' + t('bd.reflect.q') + '</b><br>' + t('bd.reflect.hint') + '</p></div>' +
-        '<div class="qlist">' + BD.FEELINGS.map(function (x) { return chip('b-felt', x.id, x.e + ' ' + L(x.label), b.felt === x.id); }).join('') + '</div>';
-      right = !f ? wait :
-        '<div class="bubble answer"><span class="mascot" aria-hidden="true">🤖</span><div><p>' + L(f.reply) + '</p></div></div>' +
-        '<div class="trybox"><h3>' + t('bd.reflect.next') + '</h3>' + activityLine(f.activity) +
-        '<button class="btn" data-act="go2">' + t('bd.find') + '</button></div>';
-    }
-    return '<section class="page wide buddy"><h1>' + t('home.f3.title') + '</h1>' + tabs +
-      '<div class="two"><div>' + left + '</div><div id="bOut" aria-live="polite">' + right + '</div></div>' +
-      '<div class="talkbox helpcard"><h3>' + t('bd.help.title') + '</h3><p>' + t('bd.help.body') + '</p><p><b>' + t('bd.help.lines') + '</b></p></div>' +
-      '<p class="disclaimer">' + t('bd.note') + '</p>' +
-      '<div class="row"><button class="ghost" data-act="open3">' + t('hb.back') + '</button></div></section>';
-  }
-
   // "About Beyonda & how to use": the loop, then each feature with its steps.
   function renderGuide() {
     var feats = [[1, '📱🪞', ['about1.how1', 'about1.howq', 'about1.how2', 'about1.how3']],
                  [2, '🎨⚽', ['hobby.l1', 'hobby.l2', 'hobby.l3']],
-                 [3, '🤖🔬', ['buddy2.l1', 'buddy2.l2', 'buddy2.l3']]];
+                 [3, '😴💬📖', ['rl.g1', 'rl.g2', 'rl.g3']]];
     return '<section class="page wide guidepage"><div class="hero" aria-hidden="true">📖</div><h1>' + t('guide.title') + '</h1>' +
       '<p class="lead">' + t('guide.intro') + '</p><h2>' + t('guide.loop.title') + '</h2><ol class="loop">' +
       [1, 2, 3, 4].map(function (i) { return '<li style="--i:' + (i - 1) + '">' + t('guide.loop' + i) + '</li>'; }).join('') + '</ol>' +
@@ -483,8 +438,8 @@
       $app.innerHTML = f.html;
       S.prevMix = f.mix;
     } else {
-      $app.innerHTML = { home: renderHome, guide: renderGuide, about1: renderAbout1, buddy: renderBuddy,
-                         about2: function () { return renderFeatureIntro(2); }, about3: function () { return renderFeatureIntro(3); },
+      $app.innerHTML = { home: renderHome, guide: renderGuide, about1: renderAbout1,
+                         about2: function () { return renderFeatureIntro(2); },
                          clubs: renderClubs,
                          start: renderStart, learn: renderLearn, quiz: renderQuiz,
                          mirror: renderMirror, rule: renderRule, end: renderEnd }[S.screen]();
@@ -557,8 +512,8 @@
     else if (a === 'open2') goto('about2');
     else if (a === 'c-open') { clubSchool = el.dataset.id; goto('clubs'); }
     else if (a === 'c-school') { clubSchool = el.dataset.id; redrawKeepFocus('[data-act="c-school"][data-id="' + clubSchool + '"]'); }
-    else if (a === 'open3') goto('about3');
-    else if (a === 'rule') { goto('rule'); window.scrollTo(0, 0); }
+    else if (a === 'open3') { S.ruleBack = 'home'; goto('rule'); window.scrollTo(0, 0); }
+    else if (a === 'rule') { S.ruleBack = 'open2'; goto('rule'); window.scrollTo(0, 0); }
     else if (a === 'r-tick') { S.rule.done[el.dataset.id] = !S.rule.done[el.dataset.id]; redrawKeepFocus('[data-act="r-tick"][data-id="' + el.dataset.id + '"]'); }
     else if (a === 'r-go') { var ck = document.getElementById('rlCheck'); if (ck) { ck.scrollIntoView({ behavior: 'smooth', block: 'start' }); ck.focus({ preventScroll: true }); } }
     else if (a === 'r-reset') { S.rule.done = {}; redrawKeepFocus('[data-act="r-reset"]'); }
@@ -571,12 +526,6 @@
     else if (a === 'r-again') { S.rule.card = null; S.rule.title = ''; S.rule.line = ''; redrawKeepFocus('#bkTitle'); }
     else if (a === 'guide') goto('guide');
     else if (a === 'go2') { clubSchool = null; goto('clubs'); }
-    else if (a === 'go3') { S.buddy = freshBuddy(); goto('buddy'); }
-    else if (a === 'b-reflect') { S.buddy = freshBuddy(); S.buddy.mode = 'reflect'; goto('buddy'); }   // the loop: club -> reflect
-    else if (a === 'b-mode') { S.buddy.mode = el.dataset.mode; redrawKeepFocus('[data-act="b-mode"][data-mode="' + el.dataset.mode + '"]'); }
-    else if (a === 'b-topic') { S.buddy.topic = el.dataset.id; S.buddy.q = null; redrawKeepFocus('[data-act="b-topic"][data-id="' + el.dataset.id + '"]'); }
-    else if (a === 'b-q') { S.buddy.q = el.dataset.id; redrawKeepFocus('[data-act="b-q"][data-id="' + el.dataset.id + '"]'); }
-    else if (a === 'b-felt') { S.buddy.felt = el.dataset.id; redrawKeepFocus('[data-act="b-felt"][data-id="' + el.dataset.id + '"]'); }
     else if (a === 'learn') { S.card = 0; goto('learn'); }
     else if (a === 'quiz' || a === 'q-again') { S.quiz = freshQuiz(); goto('quiz'); window.scrollTo(0, 0); }
     else if (a === 'q-begin' || a === 'q-next') { S.quiz.step += 1; S.quiz.picked = null; S.quiz.checked = false; goto('quiz'); window.scrollTo(0, 0); }

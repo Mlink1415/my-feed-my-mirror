@@ -23,7 +23,7 @@ Double-click `index.html`. That is all. It works offline, with Wi-Fi turned off.
 - **Guides:** `HUONG-DAN.html` (Vietnamese) and `GUIDE-EN-zh-TW.html` (English + Traditional Chinese, with appendices for checking the zh-TW text).
 
 - Add `?presenter=1` to the address (for example `index.html?presenter=1`) for bigger text and slower animations when screen-recording.
-- Switch language with the **EN | VI | 繁中** button at the top. Vietnamese (VI) covers My Feed, My Mirror (Home, intro, Learn, Quiz time, Feed, Mirror Check) and the "About Beyonda" page. Reconnect and AI Buddy still show English in VI. A missing Vietnamese text always falls back to English. The Vietnamese text is a draft and must be read by a Vietnamese teacher.
+- Switch language with the **EN | VI | 繁中** button at the top. Vietnamese (VI) covers My Feed, My Mirror (Home, intro, Learn, Quiz time, Feed, Mirror Check) and the "About Beyonda" page. Reconnect still shows English in VI, except its 8-9-10 page. A missing Vietnamese text always falls back to English. The Vietnamese text is a draft and must be read by a Vietnamese teacher.
 - **Restart** goes back to the start screen. Reloading the page also resets everything.
 
 To run the tests (needs Node.js, nothing else to install):
@@ -31,7 +31,6 @@ To run the tests (needs Node.js, nothing else to install):
 ```
 node tests/algorithm.test.js
 node tests/hobby.test.js
-node tests/buddy.test.js
 node tests/quiz.test.js
 node tests/clubs.test.js
 node tests/i18n.test.js
@@ -56,7 +55,7 @@ The app opens on a **Home** screen with three cards and an **About Beyonda & how
 
 1. **E-learning Game: My Feed, My Mirror** (Learn · Play): learn how algorithms work and how we use social media so we do not get nudged without noticing. Described below.
 2. **Reconnect `<8-9-10 Community>`** (was Hobby Recommendation): **Let's go** → choose your school (Doan Thi Diem or Taren) → the school's real clubs: groups, when they meet, where, how to register, who to ask. Doan Thi Diem: 16 clubs, forms and club-teacher phone numbers from the school's public post (Course 1, 2026–2027). Taren: 7 clubs, Friday 16:05–17:00, register through the Student Affairs Office (information from the Taiwan team). The Unplug & Connect Club is an idea of the Taren team. Check each school every course. **The 8-9-10 rule** button (on the Reconnect intro and the school choice) opens a page that explains the team's own idea (8 hours of sleep, 9 minutes of TABLE talk, 10 minutes of reading), why it can help, a call to join, a tick-list for today and a Book corner (The Anxious Generation, plus a small card to share your own book). Nothing is saved: ticks and the card live in memory only.
-3. **AI Buddy** (Ask · Learn): a STEM question helper (robots, science, coding, algorithms) with pre-written answers. It is not a real AI. 
+3. **8-9-10 Challenge** (Try · Tick · Share): the page of the team's own idea: three daily missions, a tick-list for today, a Book corner and a "Need help?" card. It replaced AI Buddy (removed Dec 2026).
 
 ## The screens of My Feed, My Mirror
 
@@ -94,12 +93,11 @@ js/algorithm.js       the teaching model (no DOM; also runs in Node)
 js/clubs.js           Reconnect, School clubs: Doan Thi Diem (trial content), Taren (coming soon) (no DOM)
 js/hobby.js           Reconnect matching: interests, campuses, the 16 real clubs, rules (no DOM)
 # interests, free times, SAMPLE activities, matching rules (no DOM)
-js/buddy.js           AI Buddy: STEM questions with pre-written answers, reflection choices (no DOM)
 js/vi.js              Vietnamese for My Feed, My Mirror (added next to EN and zh-TW when the page loads)
 js/quiz.js            Quiz time: the 12 questions, reasons, sources and rules (no DOM)
 tools/build_offline.py  builds my-feed-my-mirror-offline.html (+ .zip): everything in one file
 js/app.js             screens, buttons, drawing
-tests/*.test.js (algorithm, hobby, buddy, quiz, i18n), browser-audit.html (+ run_browser_audit.py [--offline])
+tests/*.test.js (algorithm, hobby, quiz, i18n), browser-audit.html (+ run_browser_audit.py [--offline])
 RULES.md              "Our algorithm rules" (under 250 words)
 CONTENT-REVIEW.md     checklist for a teacher to review every post
 QUIZ-DRAFT.md         the 12 Quiz time questions with sources and page numbers, for review

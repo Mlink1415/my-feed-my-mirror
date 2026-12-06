@@ -16,7 +16,6 @@
 <script src="../js/algorithm.js"></script>
 <script src="../js/hobby.js"></script>
 <script src="../js/clubs.js"></script>
-<script src="../js/buddy.js"></script>
 <script src="../js/quiz.js"></script>
 <script src="../js/vi.js"></script>
 <script src="../js/app.js"></script>
@@ -120,7 +119,7 @@ ok(!!q('[data-act=play]'), 'Play again returns to Start');
 c('[data-act=home]'); ok(!!q('.hcard'), 'Home button returns to home');
 
 // ---------- Feature 2 and 3: intro pages (the features themselves come in Steps 5 and 6) ----------
-[[2, 'Unplug'], [3, null]].forEach(function (f) {
+[[2, 'Unplug']].forEach(function (f) {
   var n = f[0];
   c('[data-act=open' + n + ']'); snap('intro ' + n);
   ok(!!q('.lead') && !!q('.goalcard') && document.querySelectorAll('.how li').length === 3, 'intro ' + n + ': lead, goal and 3 steps');
@@ -130,45 +129,20 @@ c('[data-act=home]'); ok(!!q('.hcard'), 'Home button returns to home');
   c('[data-act=home]'); ok(document.querySelectorAll('.hcard').length === 3, 'intro ' + n + ': Home works');
 });
 
-// ---------- AI Buddy: STEM questions (pre-written), reflection, help card ----------
-c('[data-act=open3]'); c('[data-act=go3]'); snap('buddy ask');
-ok(!q('#app textarea') && !q('#app input'), 'buddy: no free-typing box (students pick only)');
-ok(document.querySelectorAll('[data-act=b-topic]').length === 4, 'buddy: 4 STEM topics');
-ok(!!q('#bOut .placeholder'), 'buddy: no answer before a question is picked');
-var help = q('.helpcard') ? q('.helpcard').textContent : '';
-ok(/1925/.test(help) && /110/.test(help) && /119/.test(help), 'buddy: help card shows 1925 and 110 / 119');
-var nq = 0;
-[].map.call(document.querySelectorAll('[data-act=b-topic]'), function (b) { return b.dataset.id; }).forEach(function (tp) {
-  c('[data-act=b-topic][data-id=' + tp + ']');
-  ok(!!q('#bOut .placeholder'), 'buddy: topic ' + tp + ' starts with no answer');
-  [].map.call(document.querySelectorAll('[data-act=b-q]'), function (b) { return b.dataset.id; }).forEach(function (id) {
-    c('[data-act=b-q][data-id=' + id + ']'); nq++;
-    ok(!!q('#bOut .bubble.answer') && !!q('#bOut .trybox .where'), 'buddy: ' + id + ' has an answer, an idea and a place');
-  });
-});
-ok(nq === 12, 'buddy: all 12 questions answered (' + nq + ')');
-ok(document.activeElement && document.activeElement.dataset.act === 'b-q', 'buddy: focus stays on the pressed question');
-c('[data-act=b-topic][data-id=algorithms]'); c('[data-act=b-q][data-id=a2]');
-ok(/teaching model|教學模型/.test(q('#bOut').textContent), 'buddy: the feed answer says it is our teaching model');
-var other2 = LANG === 'en' ? 'zh-TW' : 'en';
-c('[data-lang=' + other2 + ']'); ok(!!q('#bOut .bubble.answer'), 'buddy: language switch keeps the answer'); c('[data-lang=' + LANG + ']');
-c('[data-act=b-mode][data-mode=reflect]'); snap('buddy reflect');
-ok(document.querySelectorAll('[data-act=b-felt]').length === 6, 'buddy reflect: 6 choices');
-[].map.call(document.querySelectorAll('[data-act=b-felt]'), function (b) { return b.dataset.id; }).forEach(function (id) {
-  c('[data-act=b-felt][data-id=' + id + ']'); ok(!!q('#bOut .trybox .where'), 'buddy reflect: ' + id + ' suggests an activity');
-});
-c('[data-act=b-felt][data-id=notsure]'); ok(/Unplug & Connect/.test(q('#bOut').textContent), 'buddy reflect: "not sure" suggests the club');
-ok(!!q('.helpcard'), 'buddy reflect: the help card is still there');
-c('[data-act=b-mode][data-mode=ask]'); ok(document.querySelectorAll('[data-act=b-topic]').length === 4, 'buddy: back to asking');
-c('[data-act=open3]'); ok(!!q('.goalcard'), 'buddy: Back returns to the intro');
-c('[data-act=home]');
+// ---------- Feature 3: the 8-9-10 Challenge card opens the rule page; the help card is there ----------
+c('[data-act=open3]'); snap('home card 3 -> 8-9-10');
+ok(document.querySelectorAll('.rcard').length === 3 && !!q('.rtick'), 'card 3: opens the 8-9-10 page (3 missions + checklist)');
+var help3 = q('.helpcard') ? q('.helpcard').textContent : '';
+ok(/1925/.test(help3) && /110/.test(help3) && /119/.test(help3), 'card 3: the help card shows 1925 and 110 / 119');
+ok(!/Buddy|小夥伴|STEM question/i.test(document.body.innerText), 'card 3: no AI Buddy left on the page');
+c('[data-act=home]'); ok(document.querySelectorAll('.hcard').length === 3 && !/Buddy|小夥伴/i.test(q('.home-grid').textContent), 'card 3: Back returns to Home, no AI Buddy card');
 
 // ---------- Reconnect: choose a school, then the clubs ----------
 function picked(act) { return [].map.call(document.querySelectorAll('[data-act=' + act + '][aria-pressed=true]'), function (b) { return b.dataset.id; }); }
 c('[data-act=open2]'); ok(/Reconnect/.test(q('h1').textContent), 'Reconnect: the feature has its new name');
 c('[data-act=go2]'); snap('reconnect: choose a school');
 ok(/School clubs|學校社團/.test(q('h1').textContent) && document.activeElement === q('h1'), 'clubs: Let\'s go opens the school choice, focus on the title');
-ok(document.querySelectorAll('[data-act=c-school]').length === 2 && !q('.cgroup') && !q('[data-act=b-reflect]'), 'clubs: first only 2 schools to choose, no club yet');
+ok(document.querySelectorAll('[data-act=c-school]').length === 2 && !q('.cgroup'), 'clubs: first only 2 schools to choose, no club yet');
 c('[data-act=c-school][data-id=dtd]'); snap('clubs');
 ok(document.querySelectorAll('.cgroup').length === 6 && /Football|足球/.test(q('.clubs').textContent) && /Young Chefs|小小廚師/.test(q('.clubs').textContent), 'clubs: Doan Thi Diem shows 4 club groups + 2 campus cards');
 ok(/8:00–9:30/.test(q('.clubs').textContent) && /16:30–18:00/.test(q('.clubs').textContent), 'clubs: Doan Thi Diem schedule is shown');
@@ -180,7 +154,7 @@ c('[data-act=c-school][data-id=taren]'); ok(document.querySelectorAll('.cgroup')
 ok(/Student Affairs Office|學務處/.test(q('.clubs ol.how').textContent) && !/\d{9,}/.test(q('.clubs').textContent) && !q('.clubs .cgroup .clist li b'), 'clubs: Taren registers through the Student Affairs Office, no invented numbers');
 var other = LANG === 'en' ? 'zh-TW' : 'en';
 c('[data-lang=' + other + ']'); ok(document.querySelectorAll('.cgroup').length === 5 && picked('c-school').join() === 'taren', 'clubs: language switch keeps the school');
-c('[data-lang=' + LANG + ']'); ok(!!q('[data-act=b-reflect]'), 'clubs: a way to reflect with AI Buddy after the club');
+c('[data-lang=' + LANG + ']'); ok(!!q('[data-act=rule]'), 'clubs: a way to the 8-9-10 page after the club');
 c('[data-act=open2]'); ok(!!q('.goalcard') && !q('.clubs'), 'clubs: Back returns to the intro');
 // ---------- Reconnect: the 8-9-10 rule page ----------
 ok(!!q('[data-act=rule]'), '8-9-10: the Reconnect intro has the rule button');
@@ -221,13 +195,12 @@ c('[data-act=finish]'); snap('loop: end of My Feed');
 ok(/Unplug & Connect/.test(q('.teaser').textContent) && !/Real Me|真實的我/.test(txt()), 'loop: the end invites to the Unplug & Connect Club');
 c('[data-act=go2]'); ok(document.querySelectorAll('[data-act=c-school]').length === 2, 'loop: My Feed -> Reconnect: choose a school');
 c('[data-act=c-school][data-id=taren]'); ok(!!q('.clubs .cgroup'), 'loop: the school shows its clubs');
-ok(!!q('[data-act=b-reflect]'), 'loop: the clubs page offers a reflection with AI Buddy');
-c('[data-act=b-reflect]'); snap('loop: reflect');
-ok(document.querySelectorAll('[data-act=b-felt]').length === 6 && q('[data-act=b-mode][data-mode=reflect]').getAttribute('aria-pressed') === 'true',
-   'loop: Reconnect -> AI Buddy opens straight in Reflect');
-c('[data-act=b-felt][data-id=game]'); c('#bOut [data-act=go2]');
+ok(!!q('[data-act=rule]'), 'loop: the clubs page leads to the 8-9-10 page');
+c('[data-act=rule]'); snap('loop: 8-9-10');
+ok(document.querySelectorAll('.rcard').length === 3 && document.querySelectorAll('.rtick').length === 3, 'loop: Reconnect -> 8-9-10: three missions and a checklist');
+c('.rtick[data-id="9"]'); c('[data-act=go2]');
 ok(document.querySelectorAll('[data-act=c-school]').length === 2 && !q('.cgroup'),
-   'loop: AI Buddy -> pick the next activity (fresh start)');
+   'loop: 8-9-10 -> back to the school choice (fresh start)');
 c('[data-act=home]'); c('[data-act=open1]'); c('[data-act=go1]'); c('[data-act=play]'); for (var k2 = 0; k2 < 10; k2++) c('[data-action=like]');
 c('[data-act=mirror]');
 c('[data-act=finish]'); c('[data-act=again]'); ok(!!q('[data-act=play]'), 'loop: Play again still returns to Start');

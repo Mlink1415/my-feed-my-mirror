@@ -83,7 +83,6 @@ Sinh tự động từ `js/hobby.js`. Luật ghép: CLB Unplug & Connect luôn �
 ```
 node tests/algorithm.test.js
 node tests/hobby.test.js
-node tests/buddy.test.js
 node tests/quiz.test.js
 node tests/i18n.test.js
 python3 tests/run_browser_audit.py
@@ -97,3 +96,7 @@ python3 tools/build_offline.py && python3 tests/run_browser_audit.py --offline
 - Thầy cô duyệt 17 hoạt động mẫu (`js/hobby.js`, đổi `IS_SAMPLE_LIST` khi đã duyệt) và 12 câu trả lời STEM (`js/buddy.js`).
 - Thầy cô đọc 12 câu Quiz time (`js/quiz.js`, bản nháp `QUIZ-DRAFT.md`); đội Đài Loan duyệt chữ tiếng Trung của Quiz; mở báo cáo JRC xác nhận mục §7.2.2.2 của câu D3.
 - Mỗi lần sửa sau này: chạy test + `python3 tools/build_offline.py` + kiểm tra offline, commit, rồi `gh auth switch -u Mlink1415` và `git push origin main`.
+
+## Cập nhật 06/12/2026: gỡ AI Buddy
+
+Theo slide, Beyonda chỉ có 2 tính năng (My Feed, My Mirror và Reconnect 8-9-10). **AI Buddy đã bị gỡ**: thẻ số 3 trên Home nay là **Thử thách 8-9-10** (trang luật 8-9-10: 3 nhiệm vụ, checklist, Góc sách). Thẻ “Cần giúp đỡ?” (1925, 110 / 119) được giữ lại ở trang 8-9-10 và trang kết quả Quiz. Các mục “AI Buddy” ở trên là lịch sử; `js/buddy.js` và `tests/buddy.test.js` đã xóa (còn trong git).
