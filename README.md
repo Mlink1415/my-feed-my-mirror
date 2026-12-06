@@ -44,7 +44,7 @@ python3 tools/build_offline.py && python3 tests/run_browser_audit.py --offline  
 - No login, no accounts, no names, no analytics, no cookies.
 - Nothing is saved: no `localStorage`, `sessionStorage` or IndexedDB. All state is in memory.
 - No network requests: no `fetch`, no CDN, no external fonts or images.
-- Every post is **fictional**. No photos of people, no real names, creators or brands. Pictures are emoji, except 25 AI-made pictures (pets, food, rooms, science, selfies, clubs) kept inside `js/photos.js`; their "Behind the post" says they were made by AI. The Start screen says the same: the people and pictures are fictional, made by AI, not real people and not copied from anyone.
+- Every post is **fictional**. No photos of people, no real names, creators or brands. Pictures are emoji, except 30 AI-made pictures (pets, food, rooms, science, selfies, clubs) kept inside `js/photos.js`; their "Behind the post" says they were made by AI. The Start screen says the same: the people and pictures are fictional, made by AI, not real people and not copied from anyone.
 - Appearance posts stay gentle: no body size or weight, diets or insults.
 
 **Review of the current version (screenshots, checks, open points):** `review/index.html`, online at https://mlink1415.github.io/my-feed-my-mirror/review/
@@ -90,7 +90,7 @@ index.html            the page
 css/style.css         looks
 js/i18n.js            every word the app shows, EN + zh-TW
 js/content.js         the 40 fictional posts, EN + zh-TW
-js/photos.js          the 25 AI-made pictures, inside the file (works offline)
+js/photos.js          the 30 AI-made pictures, inside the file (works offline)
 js/algorithm.js       the teaching model (no DOM; also runs in Node)
 js/clubs.js           Reconnect, School clubs: Doan Thi Diem (trial content), Taren (coming soon) (no DOM)
 js/hobby.js           Reconnect matching: interests, campuses, the 16 real clubs, rules (no DOM)
