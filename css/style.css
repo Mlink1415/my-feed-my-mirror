@@ -373,3 +373,20 @@ h1, h2, h3, .brand, .big, .btn, .chip, .tile .tt {
 .flabel { display: block; font-weight: 700; margin: .7rem 0 .25rem; }
 .finput { width: 100%; box-sizing: border-box; min-height: 44px; padding: .4rem .8rem; font: inherit; border: 2px solid var(--ink); border-radius: 12px; }
 .bookcard { background: linear-gradient(160deg, var(--butter), var(--pink)); border: 3px solid var(--ink); border-radius: 20px; padding: .8rem 1.2rem; margin: .8rem 0; text-align: center; box-shadow: 0 5px 0 rgba(31,27,58,.85); }
+
+/* 8-9-10 page: friendlier, more visual */
+.rhero { background: linear-gradient(160deg, var(--butter), var(--pink) 55%, var(--lav)); border: 3px solid var(--ink); border-radius: 28px; padding: 1.2rem 1rem 1.4rem; margin-bottom: 1.2rem; box-shadow: 0 7px 0 rgba(31,27,58,.85); }
+.rhero h1 { margin: .3rem 0 .4rem; font-size: 1.9rem; } .rhero .lead { font-size: 1.12rem; font-weight: 600; margin: 0 0 1rem; }
+.rhero .hero { font-size: 2.6rem; }
+.rtag { display: inline-block; background: var(--ink); color: #fff; border-radius: 999px; padding: .1rem .7rem; font-size: .8rem; font-weight: 800; margin-bottom: .3rem; }
+.rcard { padding: 1rem; } .rcard.r8 { background: #f3eeff; } .rcard.r9 { background: #ffeaf4; } .rcard.r10 { background: #e9faf1; }
+.rnum { width: 5rem; height: 5rem; font-size: 2.8rem; background: #fff !important; } .rbody { flex: 1; }
+.runit { font-size: .95rem; background: #fff; border: 2px solid var(--ink); border-radius: 999px; padding: 0 .55rem; white-space: nowrap; }
+.rcard p { font-size: 1.05rem; font-weight: 600; } .rcard p.small { font-weight: 500; }
+.wgrid { list-style: none; padding: 0; margin: 0 0 .6rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: .6rem; }
+.wtile { display: flex; gap: .6rem; align-items: center; background: #fff; border: 2px solid #bfe8d0; border-radius: 16px; padding: .6rem .8rem; font-weight: 600; }
+.wem { font-size: 1.8rem; flex: none; }
+.rtick { min-height: 60px; } .rtick.r8.on { background: #e6defc; } .rtick.r9.on { background: #ffd9ec; } .rtick.r10.on { background: #d8f5e8; }
+.rtick .rtx b { margin-right: .3rem; }
+.bookfeat { border: 2px dashed var(--accent); }
+@media (max-width: 520px) { .rcard { flex-direction: column; text-align: center; } .rhero h1 { font-size: 1.5rem; } }

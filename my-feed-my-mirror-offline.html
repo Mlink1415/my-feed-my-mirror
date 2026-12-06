@@ -381,6 +381,23 @@ h1, h2, h3, .brand, .big, .btn, .chip, .tile .tt {
 .finput { width: 100%; box-sizing: border-box; min-height: 44px; padding: .4rem .8rem; font: inherit; border: 2px solid var(--ink); border-radius: 12px; }
 .bookcard { background: linear-gradient(160deg, var(--butter), var(--pink)); border: 3px solid var(--ink); border-radius: 20px; padding: .8rem 1.2rem; margin: .8rem 0; text-align: center; box-shadow: 0 5px 0 rgba(31,27,58,.85); }
 
+/* 8-9-10 page: friendlier, more visual */
+.rhero { background: linear-gradient(160deg, var(--butter), var(--pink) 55%, var(--lav)); border: 3px solid var(--ink); border-radius: 28px; padding: 1.2rem 1rem 1.4rem; margin-bottom: 1.2rem; box-shadow: 0 7px 0 rgba(31,27,58,.85); }
+.rhero h1 { margin: .3rem 0 .4rem; font-size: 1.9rem; } .rhero .lead { font-size: 1.12rem; font-weight: 600; margin: 0 0 1rem; }
+.rhero .hero { font-size: 2.6rem; }
+.rtag { display: inline-block; background: var(--ink); color: #fff; border-radius: 999px; padding: .1rem .7rem; font-size: .8rem; font-weight: 800; margin-bottom: .3rem; }
+.rcard { padding: 1rem; } .rcard.r8 { background: #f3eeff; } .rcard.r9 { background: #ffeaf4; } .rcard.r10 { background: #e9faf1; }
+.rnum { width: 5rem; height: 5rem; font-size: 2.8rem; background: #fff !important; } .rbody { flex: 1; }
+.runit { font-size: .95rem; background: #fff; border: 2px solid var(--ink); border-radius: 999px; padding: 0 .55rem; white-space: nowrap; }
+.rcard p { font-size: 1.05rem; font-weight: 600; } .rcard p.small { font-weight: 500; }
+.wgrid { list-style: none; padding: 0; margin: 0 0 .6rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: .6rem; }
+.wtile { display: flex; gap: .6rem; align-items: center; background: #fff; border: 2px solid #bfe8d0; border-radius: 16px; padding: .6rem .8rem; font-weight: 600; }
+.wem { font-size: 1.8rem; flex: none; }
+.rtick { min-height: 60px; } .rtick.r8.on { background: #e6defc; } .rtick.r9.on { background: #ffd9ec; } .rtick.r10.on { background: #d8f5e8; }
+.rtick .rtx b { margin-right: .3rem; }
+.bookfeat { border: 2px dashed var(--accent); }
+@media (max-width: 520px) { .rcard { flex-direction: column; text-align: center; } .rhero h1 { font-size: 1.5rem; } }
+
 </style>
 </head>
 <body>
@@ -570,20 +587,24 @@ h1, h2, h3, .brand, .big, .btn, .chip, .tile .tt {
       'clubs.back': 'Back',
       'btn.rule': '📖 Meet the 8-9-10 rule',
       'rl.title': 'The 8-9-10 rule',
-      'rl.lead': 'Three small things to do every day. It is not a ban and not a new club. It is a few minutes that belong to you.',
-      'rl.origin': '8-9-10 is the own idea of our Taiwan–Viet Nam student team. The numbers are not from a book.',
+      'rl.bk.help': 'Ask a parent or teacher to help you find it in a library or a bookshop.',
+      'rl.bk.tip': '📌 Book tip: read The Anxious Generation!',
+      'rl.start': 'Start my checklist ⬇️',
+      'rl.mission': 'Mission {n}',
+      'rl.hero': 'Ready for the 8-9-10 challenge? 🚀',
+      'rl.lead': 'Three tiny missions for every day. No new club, no ban. Just you, a friend and a book. Are you in?',
       'rl.h.three': 'The three daily challenges',
       'rl.unit8': 'hours',
       'rl.unit9': 'minutes',
       'rl.unit10': 'minutes',
       'rl.c8.name': 'Sleep Well',
-      'rl.c8.do': 'Sleep at least eight hours every day.',
+      'rl.c8.do': 'Go to bed on time and sleep at least eight hours.',
       'rl.c8.harm': 'Answers: not enough sleep',
       'rl.c9.name': 'Connect Well',
-      'rl.c9.do': 'Up to nine minutes of TABLE talk with one friend, during one recess each school day.',
+      'rl.c9.do': 'Pick one friend. Chat about something you both like, for up to nine minutes at recess.',
       'rl.c9.harm': 'Answers: less face-to-face time',
       'rl.c10.name': 'Read Daily',
-      'rl.c10.do': 'At least ten minutes of a book you choose, with no digital interruptions.',
+      'rl.c10.do': 'Read a book you like for at least ten minutes. Phone away!',
       'rl.c10.harm': 'Answers: a harder time to focus',
       'rl.h.table': 'TABLE talk: one friend, one shared interest, up to nine minutes',
       'rl.tb.t': 'Talk: share feelings, stories and interests.',
@@ -591,16 +612,16 @@ h1, h2, h3, .brand, .big, .btn, .chip, .tile .tt {
       'rl.tb.b': 'Bless: say something kind and encouraging.',
       'rl.tb.l': 'Listen: listen carefully and try to understand.',
       'rl.tb.e': 'Enjoy: enjoy a real conversation.',
-      'rl.h.why': 'Why 8-9-10 can work for you',
-      'rl.w1': 'Small and clear: three numbers you can remember.',
-      'rl.w2': 'Nothing new to join: no extra club, no extra class, no longer school day. You use time you already have.',
-      'rl.w3': 'Each number matches one thing we can check: sleep, talking face to face, and reading.',
-      'rl.w4': 'It is about real people and real books, not time in an app. This app has no scores, no leaderboard and no reminders.',
-      'rl.w5': 'You choose: it is voluntary, and you pick your friend, your topic and your book.',
+      'rl.h.why': 'Why you will like it',
+      'rl.w1': 'Easy to remember: just three numbers.',
+      'rl.w2': 'Nothing new to join. No extra club or class. You use time you already have.',
+      'rl.w3': 'Each mission is easy to check: did I sleep, talk, read?',
+      'rl.w4': 'Real friends and real books. No scores, no leaderboard, no reminders.',
+      'rl.w5': 'You choose your friend, your topic and your book.',
       'rl.caution': 'Honest note: we cannot promise that 8-9-10 will fix anything. We will check it with the same three questions in both schools. Researchers also disagree about how big the effects of phones are, so see this as a good experiment, not a promise.',
       'rl.h.join': 'Join the challenge!',
-      'rl.join': 'Join the 8-9-10 community. It is voluntary. Ask one friend to try it with you, starting today.',
-      'rl.h.check': 'My checklist for today',
+      'rl.join': 'Be one of the first! Ask a friend: “Want to try 8-9-10 with me today?” Then tick your missions below. Every tick is a small win.',
+      'rl.h.check': 'My mission checklist',
       'rl.check.hint': 'Tick each challenge when you finish it. Nothing is saved: when you close or reload this page the ticks are gone, so they stay private.',
       'rl.k8': 'I slept at least 8 hours',
       'rl.k9': 'I had a TABLE talk (up to 9 minutes)',
@@ -610,10 +631,10 @@ h1, h2, h3, .brand, .big, .btn, .chip, .tile .tt {
       'rl.some': 'Not all three? That is fine. Pick one to try tomorrow.',
       'rl.reset': 'Start a new day',
       'rl.h.book': 'Book corner',
-      'rl.book.intro': 'Reading is one of the three challenges. Share a book you love. Some of our team are reading The Anxious Generation, and everyone else reads what they like.',
+      'rl.book.intro': 'Reading is Mission 3, so let us share books! Tell a friend about a book you love.',
       'rl.bk.title': 'The Anxious Generation',
-      'rl.bk.by': 'by Jonathan Haidt (2024)',
-      'rl.bk.what': 'Haidt writes about how a childhood built around phones can affect young people. Our team looks at three of his ideas: not enough sleep, less face-to-face time, and a harder time to focus.',
+      'rl.bk.by': 'by Jonathan Haidt, a social psychologist (2024)',
+      'rl.bk.what': 'Haidt asks: what happens when growing up is all about phones? Our team picked three ideas from the book: sleep, time with friends face to face, and focus. Some of us are reading it right now.',
       'rl.bk.ask': 'Some researchers disagree with parts of the book. A good question for a reading chat: what do I agree with, and what do I not?',
       'rl.h.share': 'Share your book',
       'rl.share.hint': 'Write a title and one line. Do not write your name, your school or any private information. Nothing is sent or saved.',
@@ -885,20 +906,24 @@ h1, h2, h3, .brand, .big, .btn, .chip, .tile .tt {
       'clubs.back': '返回',
       'btn.rule': '📖 認識 8-9-10 法則',
       'rl.title': '8-9-10 法則',
-      'rl.lead': '每天做三件小事。這不是禁令，也不是新社團，而是幾分鐘屬於你自己的時間。',
-      'rl.origin': '8-9-10 是台灣與越南學生團隊自己的點子，這些數字不是來自哪一本書。',
+      'rl.bk.help': '請爸爸媽媽或老師幫你在圖書館或書店找找看。',
+      'rl.bk.tip': '📌 推薦好書：《失控的焦慮世代》！',
+      'rl.start': '開始我的檢查表 ⬇️',
+      'rl.mission': '任務 {n}',
+      'rl.hero': '準備好接受 8-9-10 挑戰了嗎？🚀',
+      'rl.lead': '每天三個小任務。不用加入新社團，也沒有禁止。只要你、一位朋友和一本書。你要加入嗎？',
       'rl.h.three': '三個每日挑戰',
       'rl.unit8': '小時',
       'rl.unit9': '分鐘',
       'rl.unit10': '分鐘',
       'rl.c8.name': '好好睡',
-      'rl.c8.do': '每天至少睡八小時。',
+      'rl.c8.do': '準時上床，每天至少睡八小時。',
       'rl.c8.harm': '對應：睡眠不足',
       'rl.c9.name': '好好聊',
-      'rl.c9.do': '每個上學日的一節下課，和一位朋友進行最多九分鐘的 TABLE 對話。',
+      'rl.c9.do': '選一位朋友，在下課時聊聊你們都喜歡的事，最多九分鐘。',
       'rl.c9.harm': '對應：面對面相處變少',
       'rl.c10.name': '每天讀',
-      'rl.c10.do': '每天至少讀十分鐘自己選的書，不被數位裝置打斷。',
+      'rl.c10.do': '讀一本你喜歡的書至少十分鐘，手機先收起來！',
       'rl.c10.harm': '對應：越來越難專心',
       'rl.h.table': 'TABLE 對話：一位朋友、一個共同興趣、最多九分鐘',
       'rl.tb.t': 'Talk（說）：分享心情、故事和興趣。',
@@ -906,16 +931,16 @@ h1, h2, h3, .brand, .big, .btn, .chip, .tile .tt {
       'rl.tb.b': 'Bless（祝福）：說些善意、鼓勵的話。',
       'rl.tb.l': 'Listen（聆聽）：專心聽，努力理解對方。',
       'rl.tb.e': 'Enjoy（享受）：享受一場真實的對話。',
-      'rl.h.why': '為什麼 8-9-10 對你有用',
-      'rl.w1': '簡單清楚：只有三個好記的數字。',
-      'rl.w2': '不用加入新的東西：不用多一個社團、不用多上課、不用延長在校時間，只用你本來就有的時間。',
-      'rl.w3': '每個數字都對應一件可以檢查的事：睡眠、面對面交談和閱讀。',
-      'rl.w4': '重點是真實的人和真實的書，不是花在 App 上的時間。這個 App 沒有分數、沒有排行榜、也沒有提醒。',
-      'rl.w5': '由你決定：完全自願，朋友、話題和書都由你選。',
+      'rl.h.why': '你會喜歡的原因',
+      'rl.w1': '好記：只有三個數字。',
+      'rl.w2': '不用加入新東西，不多社團、不多上課，用你本來就有的時間。',
+      'rl.w3': '每個任務都很好檢查：我睡了嗎？聊了嗎？讀了嗎？',
+      'rl.w4': '真實的朋友和真實的書。沒有分數、排行榜或提醒。',
+      'rl.w5': '朋友、話題和書，都由你選。',
       'rl.caution': '誠實說明：我們不能保證 8-9-10 會解決什麼問題。我們會在兩所學校用同樣的三個問題來檢查。研究者對手機影響有多大也有不同看法，所以請把它當成一次好的嘗試，而不是保證。',
       'rl.h.join': '一起來挑戰！',
-      'rl.join': '加入 8-9-10 社群，完全自願。從今天開始，邀請一位朋友和你一起試試看。',
-      'rl.h.check': '我今天的檢查表',
+      'rl.join': '當最早加入的人！問問朋友：「今天一起試試 8-9-10 好嗎？」然後在下面勾選任務。每一個勾都是一個小勝利。',
+      'rl.h.check': '我的任務檢查表',
       'rl.check.hint': '完成一個挑戰就勾起來。什麼都不會被儲存：關閉或重新整理頁面後，勾選就會消失，所以是私密的。',
       'rl.k8': '我睡了至少 8 小時',
       'rl.k9': '我進行了 TABLE 對話（最多 9 分鐘）',
@@ -925,10 +950,10 @@ h1, h2, h3, .brand, .big, .btn, .chip, .tile .tt {
       'rl.some': '沒有三個都完成嗎？沒關係，挑一個明天試試。',
       'rl.reset': '開始新的一天',
       'rl.h.book': '好書角',
-      'rl.book.intro': '閱讀是三個挑戰之一。分享一本你喜歡的書。我們團隊有些人在讀《The Anxious Generation》，其他人讀自己喜歡的書。',
+      'rl.book.intro': '閱讀是任務 3，所以來分享書吧！把你愛的書告訴朋友。',
       'rl.bk.title': '《失控的焦慮世代》（The Anxious Generation）',
-      'rl.bk.by': '作者：強納森·海德特（Jonathan Haidt，2024）',
-      'rl.bk.what': '海德特談到以手機為中心的童年可能如何影響年輕人。我們的團隊關注他提到的三個想法：睡眠不足、面對面相處變少、越來越難專心。',
+      'rl.bk.by': '作者：社會心理學家強納森·海德特（Jonathan Haidt，2024）',
+      'rl.bk.what': '海德特問：如果成長的過程都圍繞著手機，會發生什麼事？我們團隊從書中選了三個想法：睡眠、和朋友面對面相處、專心。我們有些人正在讀這本書。',
       'rl.bk.ask': '有些研究者不同意書中的部分看法。閱讀交流時可以問：我同意什麼？不同意什麼？',
       'rl.h.share': '分享你的書',
       'rl.share.hint': '寫下書名和一句話。請不要寫你的名字、學校或任何私人資訊。內容不會被送出或儲存。',
@@ -2190,20 +2215,24 @@ h1, h2, h3, .brand, .big, .btn, .chip, .tile .tt {
     'clubs.back': 'Quay lại',
     'btn.rule': '📖 Tìm hiểu luật 8-9-10',
     'rl.title': 'Luật 8-9-10',
-    'rl.lead': 'Ba việc nhỏ làm mỗi ngày. Đây không phải lệnh cấm và cũng không phải câu lạc bộ mới. Đó là vài phút thuộc về riêng bạn.',
-    'rl.origin': '8-9-10 là ý tưởng riêng của nhóm học sinh Đài Loan – Việt Nam. Các con số này không lấy từ một cuốn sách nào.',
+    'rl.bk.help': 'Nhờ bố mẹ hoặc thầy cô giúp bạn tìm sách ở thư viện hoặc hiệu sách nhé.',
+    'rl.bk.tip': '📌 Gợi ý sách nên đọc: Thế Hệ Lo Âu!',
+    'rl.start': 'Bắt đầu danh sách của mình ⬇️',
+    'rl.mission': 'Nhiệm vụ {n}',
+    'rl.hero': 'Bạn dám thử thách 8-9-10 không? 🚀',
+    'rl.lead': 'Ba nhiệm vụ nhỏ xíu mỗi ngày. Không câu lạc bộ mới, không cấm đoán. Chỉ cần bạn, một người bạn và một cuốn sách. Bạn tham gia nhé?',
     'rl.h.three': 'Ba thử thách mỗi ngày',
     'rl.unit8': 'giờ',
     'rl.unit9': 'phút',
     'rl.unit10': 'phút',
     'rl.c8.name': 'Ngủ đủ',
-    'rl.c8.do': 'Ngủ ít nhất tám giờ mỗi ngày.',
+    'rl.c8.do': 'Đi ngủ đúng giờ và ngủ ít nhất tám giờ.',
     'rl.c8.harm': 'Giúp với: thiếu ngủ',
     'rl.c9.name': 'Trò chuyện',
-    'rl.c9.do': 'Nói chuyện TABLE tối đa chín phút với một người bạn, trong một giờ ra chơi mỗi ngày đi học.',
+    'rl.c9.do': 'Chọn một người bạn. Trò chuyện về điều hai bạn cùng thích, tối đa chín phút trong giờ ra chơi.',
     'rl.c9.harm': 'Giúp với: ít gặp mặt trực tiếp hơn',
     'rl.c10.name': 'Đọc mỗi ngày',
-    'rl.c10.do': 'Đọc ít nhất mười phút một cuốn sách do bạn chọn, không bị thiết bị số làm gián đoạn.',
+    'rl.c10.do': 'Đọc một cuốn sách bạn thích ít nhất mười phút. Cất điện thoại đi nhé!',
     'rl.c10.harm': 'Giúp với: khó tập trung hơn',
     'rl.h.table': 'Nói chuyện TABLE: một người bạn, một sở thích chung, tối đa chín phút',
     'rl.tb.t': 'Talk (Nói): chia sẻ cảm xúc, câu chuyện và sở thích.',
@@ -2211,16 +2240,16 @@ h1, h2, h3, .brand, .big, .btn, .chip, .tile .tt {
     'rl.tb.b': 'Bless (Chúc phúc): nói lời tử tế và động viên.',
     'rl.tb.l': 'Listen (Lắng nghe): nghe thật kỹ và cố gắng hiểu bạn.',
     'rl.tb.e': 'Enjoy (Tận hưởng): tận hưởng một cuộc trò chuyện thật.',
-    'rl.h.why': 'Vì sao 8-9-10 có thể hợp với bạn',
-    'rl.w1': 'Nhỏ và rõ ràng: chỉ có ba con số dễ nhớ.',
-    'rl.w2': 'Không phải tham gia thêm gì mới: không thêm câu lạc bộ, không thêm lớp, không kéo dài giờ ở trường. Bạn dùng thời gian vốn đã có.',
-    'rl.w3': 'Mỗi con số ứng với một điều có thể kiểm tra: giấc ngủ, trò chuyện trực tiếp và đọc sách.',
-    'rl.w4': 'Điều quan trọng là người thật và sách thật, không phải thời gian trong một ứng dụng. Ứng dụng này không có điểm số, không có bảng xếp hạng và không có nhắc nhở.',
-    'rl.w5': 'Bạn tự chọn: hoàn toàn tự nguyện, bạn chọn người bạn, chủ đề và cuốn sách của mình.',
+    'rl.h.why': 'Vì sao bạn sẽ thích',
+    'rl.w1': 'Dễ nhớ: chỉ có ba con số.',
+    'rl.w2': 'Không phải tham gia gì mới. Không thêm câu lạc bộ hay lớp học. Bạn dùng thời gian vốn có.',
+    'rl.w3': 'Mỗi nhiệm vụ đều dễ kiểm tra: mình đã ngủ, trò chuyện, đọc chưa?',
+    'rl.w4': 'Bạn thật và sách thật. Không điểm số, không bảng xếp hạng, không nhắc nhở.',
+    'rl.w5': 'Bạn tự chọn người bạn, chủ đề và cuốn sách.',
     'rl.caution': 'Lưu ý thật lòng: tụi mình không hứa 8-9-10 sẽ giải quyết được điều gì. Tụi mình sẽ kiểm tra bằng cùng ba câu hỏi ở cả hai trường. Các nhà nghiên cứu cũng chưa thống nhất điện thoại ảnh hưởng lớn đến đâu, nên hãy xem đây là một thử nghiệm hay, không phải lời hứa.',
     'rl.h.join': 'Cùng tham gia thử thách nhé!',
-    'rl.join': 'Tham gia cộng đồng 8-9-10. Hoàn toàn tự nguyện. Rủ một người bạn thử cùng bạn, bắt đầu từ hôm nay.',
-    'rl.h.check': 'Danh sách việc hôm nay của mình',
+    'rl.join': 'Hãy là một trong những bạn đầu tiên! Rủ một người bạn: “Hôm nay mình thử 8-9-10 cùng nhau nhé?” Rồi đánh dấu các nhiệm vụ bên dưới. Mỗi dấu tick là một chiến thắng nhỏ.',
+    'rl.h.check': 'Danh sách nhiệm vụ của mình',
     'rl.check.hint': 'Hoàn thành thử thách nào thì đánh dấu vào đó. Không có gì được lưu lại: khi bạn đóng hoặc tải lại trang, dấu tick sẽ mất, nên chúng luôn riêng tư.',
     'rl.k8': 'Mình đã ngủ ít nhất 8 giờ',
     'rl.k9': 'Mình đã nói chuyện TABLE (tối đa 9 phút)',
@@ -2230,10 +2259,10 @@ h1, h2, h3, .brand, .big, .btn, .chip, .tile .tt {
     'rl.some': 'Chưa xong cả ba? Không sao đâu. Chọn một việc để thử vào ngày mai.',
     'rl.reset': 'Bắt đầu ngày mới',
     'rl.h.book': 'Góc sách',
-    'rl.book.intro': 'Đọc sách là một trong ba thử thách. Hãy chia sẻ một cuốn sách bạn thích. Một số bạn trong nhóm đang đọc cuốn Thế hệ lo âu (The Anxious Generation), còn các bạn khác đọc cuốn mình thích.',
-    'rl.bk.title': 'Thế hệ lo âu (The Anxious Generation)',
-    'rl.bk.by': 'của Jonathan Haidt (2024)',
-    'rl.bk.what': 'Haidt viết về việc tuổi thơ xoay quanh điện thoại có thể ảnh hưởng đến người trẻ như thế nào. Nhóm mình chọn ba ý trong sách: thiếu ngủ, ít gặp mặt trực tiếp hơn và khó tập trung hơn.',
+    'rl.book.intro': 'Đọc sách là Nhiệm vụ 3, nên mình cùng chia sẻ sách nhé! Hãy kể cho bạn bè nghe về một cuốn sách bạn yêu thích.',
+    'rl.bk.title': 'Thế Hệ Lo Âu (tên gốc tiếng Anh: The Anxious Generation)',
+    'rl.bk.by': 'của Jonathan Haidt, nhà tâm lý học xã hội (2024)',
+    'rl.bk.what': 'Haidt đặt câu hỏi: điều gì xảy ra khi tuổi lớn lên xoay quanh điện thoại? Nhóm mình chọn ba ý trong sách: giấc ngủ, thời gian gặp bạn trực tiếp và sự tập trung. Vài bạn trong nhóm đang đọc cuốn này.',
     'rl.bk.ask': 'Một số nhà nghiên cứu không đồng ý với vài phần của cuốn sách. Câu hỏi hay để trò chuyện: mình đồng ý điều gì, và không đồng ý điều gì?',
     'rl.h.share': 'Chia sẻ cuốn sách của bạn',
     'rl.share.hint': 'Viết tên sách và một câu. Đừng viết tên, trường hay thông tin riêng tư của bạn. Không có gì được gửi đi hay lưu lại.',
@@ -2662,14 +2691,18 @@ h1, h2, h3, .brand, .big, .btn, .chip, .tile .tt {
   var RULE_ITEMS = [{ id: '8', n: 8, em: '😴', c: 'c8' }, { id: '9', n: 9, em: '💬', c: 'c9' }, { id: '10', n: 10, em: '📖', c: 'c10' }];
   function renderRule() {
     var R = S.rule, done = RULE_ITEMS.filter(function (x) { return R.done[x.id]; }).length;
-    var cards = RULE_ITEMS.map(function (x) {
-      return '<article class="rcard r' + x.n + '"><div class="rnum" aria-hidden="true">' + x.n + '</div><div><h3><span aria-hidden="true">' + x.em + '</span> ' + t('rl.' + x.c + '.name') +
-        ' <span class="small">(' + x.n + ' ' + t('rl.unit' + x.n) + ')</span></h3><p>' + t('rl.' + x.c + '.do') + '</p><p class="small">' + t('rl.' + x.c + '.harm') + '</p></div></article>';
+    var cards = RULE_ITEMS.map(function (x, i) {
+      return '<article class="rcard r' + x.n + '"><div class="rnum" aria-hidden="true">' + x.n + '</div><div class="rbody"><span class="rtag">' + t('rl.mission', { n: i + 1 }) + '</span>' +
+        '<h3><span aria-hidden="true">' + x.em + '</span> ' + t('rl.' + x.c + '.name') + ' <span class="runit">' + x.n + ' ' + t('rl.unit' + x.n) + '</span></h3>' +
+        '<p>' + t('rl.' + x.c + '.do') + '</p><p class="small">' + t('rl.' + x.c + '.harm') + '</p></div></article>';
     }).join('');
     var ticks = RULE_ITEMS.map(function (x) {
       var on = !!R.done[x.id];
-      return '<li><button class="rtick' + (on ? ' on' : '') + '" data-act="r-tick" data-id="' + x.id + '" aria-pressed="' + on + '">' +
-        '<span class="box" aria-hidden="true">' + (on ? '✓' : '') + '</span><span>' + t('rl.k' + x.n) + '</span></button></li>';
+      return '<li><button class="rtick r' + x.n + (on ? ' on' : '') + '" data-act="r-tick" data-id="' + x.id + '" aria-pressed="' + on + '">' +
+        '<span class="box" aria-hidden="true">' + (on ? '✓' : '') + '</span><span class="rtx"><b>' + x.em + ' ' + x.n + '</b> ' + t('rl.k' + x.n) + '</span></button></li>';
+    }).join('');
+    var whys = [['🎯', 'rl.w1'], ['🆓', 'rl.w2'], ['✅', 'rl.w3'], ['🤝', 'rl.w4'], ['🎒', 'rl.w5']].map(function (w) {
+      return '<li class="wtile"><span class="wem" aria-hidden="true">' + w[0] + '</span><span>' + t(w[1]) + '</span></li>';
     }).join('');
     var book = R.card
       ? '<div class="bookcard"><p class="small">' + t('rl.card') + '</p><p class="btitle">' + esc(R.card.title) + '</p>' + (R.card.line ? '<p>“' + esc(R.card.line) + '”</p>' : '') +
@@ -2679,17 +2712,19 @@ h1, h2, h3, .brand, .big, .btn, .chip, .tile .tt {
         '<label class="flabel" for="bkLine">' + t('rl.l.line') + '</label><input id="bkLine" class="finput" type="text" maxlength="140" autocomplete="off" value="' + esc(R.line) + '">' +
         (R.need ? '<p class="small" role="alert">' + t('rl.need') + '</p>' : '') +
         '<div class="row"><button class="btn" data-act="r-make">' + t('rl.make') + '</button></div>';
-    return '<section class="page wide rule"><div class="hero" aria-hidden="true">😴💬📖</div><h1>' + t('rl.title') + '</h1><p class="lead">' + t('rl.lead') + '</p>' +
-      '<p class="small">' + t('rl.origin') + '</p>' +
-      '<h2 class="rh">' + t('rl.h.three') + '</h2><div class="rcards">' + cards + '</div>' +
-      '<div class="panel left"><h2>' + t('rl.h.table') + '</h2><ul class="clist"><li>' + ['t', 'a', 'b', 'l', 'e'].map(function (k) { return t('rl.tb.' + k); }).join('</li><li>') + '</li></ul></div>' +
-      '<div class="panel left safecard"><h2>✨ ' + t('rl.h.why') + '</h2><ul class="clist">' + olistItems(['rl.w1', 'rl.w2', 'rl.w3', 'rl.w4', 'rl.w5']) + '</ul><p class="small">' + t('rl.caution') + '</p></div>' +
+    return '<section class="page wide rule">' +
+      '<div class="rhero"><div class="hero" aria-hidden="true">😴 💬 📖</div><h1>' + t('rl.hero') + '</h1><p class="lead">' + t('rl.lead') + '</p>' +
+      '<button class="big" data-act="r-go">' + t('rl.start') + '</button></div>' +
+      '<div class="rcards">' + cards + '</div>' +
+      '<div class="panel left"><h2>💬 ' + t('rl.h.table') + '</h2><ul class="clist">' + olistItems(['rl.tb.t', 'rl.tb.a', 'rl.tb.b', 'rl.tb.l', 'rl.tb.e']) + '</ul></div>' +
+      '<div class="panel left safecard"><h2>✨ ' + t('rl.h.why') + '</h2><ul class="wgrid">' + whys + '</ul><p class="small">' + t('rl.caution') + '</p></div>' +
       '<div class="goalcard"><h2>🙌 ' + t('rl.h.join') + '</h2><p>' + t('rl.join') + '</p></div>' +
-      '<div class="panel left"><h2>✅ ' + t('rl.h.check') + '</h2><p class="small">' + t('rl.check.hint') + '</p><ul class="rticks">' + ticks + '</ul>' +
+      '<div class="panel left" id="rlCheck" tabindex="-1"><h2>✅ ' + t('rl.h.check') + '</h2><p class="small">' + t('rl.check.hint') + '</p><ul class="rticks">' + ticks + '</ul>' +
       '<p class="rprog" role="status">' + t('rl.progress', { n: done }) + (done === 3 ? ' · ' + t('rl.all') : done > 0 ? ' · ' + t('rl.some') : '') + '</p>' +
       '<div class="row"><button class="ghost" data-act="r-reset">' + t('rl.reset') + '</button></div></div>' +
       '<div class="panel left"><h2>📚 ' + t('rl.h.book') + '</h2><p>' + t('rl.book.intro') + '</p>' +
-      '<div class="bookfeat"><p class="btitle">' + t('rl.bk.title') + '</p><p class="small">' + t('rl.bk.by') + '</p><p>' + t('rl.bk.what') + '</p><p class="small">' + t('rl.bk.ask') + '</p></div>' +
+      '<div class="bookfeat"><span class="rtag">' + t('rl.bk.tip') + '</span><p class="btitle">' + t('rl.bk.title') + '</p><p class="small">' + t('rl.bk.by') + '</p><p>' + t('rl.bk.what') + '</p>' +
+      '<p class="small">' + t('rl.bk.ask') + '</p><p class="small">👨‍👩‍👧 ' + t('rl.bk.help') + '</p></div>' +
       '<h3>' + t('rl.h.share') + '</h3>' + book + '</div>' +
       '<div class="row"><button class="ghost" data-act="open2">' + t('clubs.back') + '</button>' +
       '<button class="btn" data-act="go2">' + t('btn.go') + '</button></div></section>';
@@ -3061,6 +3096,7 @@ h1, h2, h3, .brand, .big, .btn, .chip, .tile .tt {
     else if (a === 'open3') goto('about3');
     else if (a === 'rule') { goto('rule'); window.scrollTo(0, 0); }
     else if (a === 'r-tick') { S.rule.done[el.dataset.id] = !S.rule.done[el.dataset.id]; redrawKeepFocus('[data-act="r-tick"][data-id="' + el.dataset.id + '"]'); }
+    else if (a === 'r-go') { var ck = document.getElementById('rlCheck'); if (ck) { ck.scrollIntoView({ behavior: 'smooth', block: 'start' }); ck.focus({ preventScroll: true }); } }
     else if (a === 'r-reset') { S.rule.done = {}; redrawKeepFocus('[data-act="r-reset"]'); }
     else if (a === 'r-make') {
       var bt = document.getElementById('bkTitle'), bl = document.getElementById('bkLine');

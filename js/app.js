@@ -155,14 +155,18 @@
   var RULE_ITEMS = [{ id: '8', n: 8, em: '😴', c: 'c8' }, { id: '9', n: 9, em: '💬', c: 'c9' }, { id: '10', n: 10, em: '📖', c: 'c10' }];
   function renderRule() {
     var R = S.rule, done = RULE_ITEMS.filter(function (x) { return R.done[x.id]; }).length;
-    var cards = RULE_ITEMS.map(function (x) {
-      return '<article class="rcard r' + x.n + '"><div class="rnum" aria-hidden="true">' + x.n + '</div><div><h3><span aria-hidden="true">' + x.em + '</span> ' + t('rl.' + x.c + '.name') +
-        ' <span class="small">(' + x.n + ' ' + t('rl.unit' + x.n) + ')</span></h3><p>' + t('rl.' + x.c + '.do') + '</p><p class="small">' + t('rl.' + x.c + '.harm') + '</p></div></article>';
+    var cards = RULE_ITEMS.map(function (x, i) {
+      return '<article class="rcard r' + x.n + '"><div class="rnum" aria-hidden="true">' + x.n + '</div><div class="rbody"><span class="rtag">' + t('rl.mission', { n: i + 1 }) + '</span>' +
+        '<h3><span aria-hidden="true">' + x.em + '</span> ' + t('rl.' + x.c + '.name') + ' <span class="runit">' + x.n + ' ' + t('rl.unit' + x.n) + '</span></h3>' +
+        '<p>' + t('rl.' + x.c + '.do') + '</p><p class="small">' + t('rl.' + x.c + '.harm') + '</p></div></article>';
     }).join('');
     var ticks = RULE_ITEMS.map(function (x) {
       var on = !!R.done[x.id];
-      return '<li><button class="rtick' + (on ? ' on' : '') + '" data-act="r-tick" data-id="' + x.id + '" aria-pressed="' + on + '">' +
-        '<span class="box" aria-hidden="true">' + (on ? '✓' : '') + '</span><span>' + t('rl.k' + x.n) + '</span></button></li>';
+      return '<li><button class="rtick r' + x.n + (on ? ' on' : '') + '" data-act="r-tick" data-id="' + x.id + '" aria-pressed="' + on + '">' +
+        '<span class="box" aria-hidden="true">' + (on ? '✓' : '') + '</span><span class="rtx"><b>' + x.em + ' ' + x.n + '</b> ' + t('rl.k' + x.n) + '</span></button></li>';
+    }).join('');
+    var whys = [['🎯', 'rl.w1'], ['🆓', 'rl.w2'], ['✅', 'rl.w3'], ['🤝', 'rl.w4'], ['🎒', 'rl.w5']].map(function (w) {
+      return '<li class="wtile"><span class="wem" aria-hidden="true">' + w[0] + '</span><span>' + t(w[1]) + '</span></li>';
     }).join('');
     var book = R.card
       ? '<div class="bookcard"><p class="small">' + t('rl.card') + '</p><p class="btitle">' + esc(R.card.title) + '</p>' + (R.card.line ? '<p>“' + esc(R.card.line) + '”</p>' : '') +
@@ -172,17 +176,19 @@
         '<label class="flabel" for="bkLine">' + t('rl.l.line') + '</label><input id="bkLine" class="finput" type="text" maxlength="140" autocomplete="off" value="' + esc(R.line) + '">' +
         (R.need ? '<p class="small" role="alert">' + t('rl.need') + '</p>' : '') +
         '<div class="row"><button class="btn" data-act="r-make">' + t('rl.make') + '</button></div>';
-    return '<section class="page wide rule"><div class="hero" aria-hidden="true">😴💬📖</div><h1>' + t('rl.title') + '</h1><p class="lead">' + t('rl.lead') + '</p>' +
-      '<p class="small">' + t('rl.origin') + '</p>' +
-      '<h2 class="rh">' + t('rl.h.three') + '</h2><div class="rcards">' + cards + '</div>' +
-      '<div class="panel left"><h2>' + t('rl.h.table') + '</h2><ul class="clist"><li>' + ['t', 'a', 'b', 'l', 'e'].map(function (k) { return t('rl.tb.' + k); }).join('</li><li>') + '</li></ul></div>' +
-      '<div class="panel left safecard"><h2>✨ ' + t('rl.h.why') + '</h2><ul class="clist">' + olistItems(['rl.w1', 'rl.w2', 'rl.w3', 'rl.w4', 'rl.w5']) + '</ul><p class="small">' + t('rl.caution') + '</p></div>' +
+    return '<section class="page wide rule">' +
+      '<div class="rhero"><div class="hero" aria-hidden="true">😴 💬 📖</div><h1>' + t('rl.hero') + '</h1><p class="lead">' + t('rl.lead') + '</p>' +
+      '<button class="big" data-act="r-go">' + t('rl.start') + '</button></div>' +
+      '<div class="rcards">' + cards + '</div>' +
+      '<div class="panel left"><h2>💬 ' + t('rl.h.table') + '</h2><ul class="clist">' + olistItems(['rl.tb.t', 'rl.tb.a', 'rl.tb.b', 'rl.tb.l', 'rl.tb.e']) + '</ul></div>' +
+      '<div class="panel left safecard"><h2>✨ ' + t('rl.h.why') + '</h2><ul class="wgrid">' + whys + '</ul><p class="small">' + t('rl.caution') + '</p></div>' +
       '<div class="goalcard"><h2>🙌 ' + t('rl.h.join') + '</h2><p>' + t('rl.join') + '</p></div>' +
-      '<div class="panel left"><h2>✅ ' + t('rl.h.check') + '</h2><p class="small">' + t('rl.check.hint') + '</p><ul class="rticks">' + ticks + '</ul>' +
+      '<div class="panel left" id="rlCheck" tabindex="-1"><h2>✅ ' + t('rl.h.check') + '</h2><p class="small">' + t('rl.check.hint') + '</p><ul class="rticks">' + ticks + '</ul>' +
       '<p class="rprog" role="status">' + t('rl.progress', { n: done }) + (done === 3 ? ' · ' + t('rl.all') : done > 0 ? ' · ' + t('rl.some') : '') + '</p>' +
       '<div class="row"><button class="ghost" data-act="r-reset">' + t('rl.reset') + '</button></div></div>' +
       '<div class="panel left"><h2>📚 ' + t('rl.h.book') + '</h2><p>' + t('rl.book.intro') + '</p>' +
-      '<div class="bookfeat"><p class="btitle">' + t('rl.bk.title') + '</p><p class="small">' + t('rl.bk.by') + '</p><p>' + t('rl.bk.what') + '</p><p class="small">' + t('rl.bk.ask') + '</p></div>' +
+      '<div class="bookfeat"><span class="rtag">' + t('rl.bk.tip') + '</span><p class="btitle">' + t('rl.bk.title') + '</p><p class="small">' + t('rl.bk.by') + '</p><p>' + t('rl.bk.what') + '</p>' +
+      '<p class="small">' + t('rl.bk.ask') + '</p><p class="small">👨‍👩‍👧 ' + t('rl.bk.help') + '</p></div>' +
       '<h3>' + t('rl.h.share') + '</h3>' + book + '</div>' +
       '<div class="row"><button class="ghost" data-act="open2">' + t('clubs.back') + '</button>' +
       '<button class="btn" data-act="go2">' + t('btn.go') + '</button></div></section>';
@@ -554,6 +560,7 @@
     else if (a === 'open3') goto('about3');
     else if (a === 'rule') { goto('rule'); window.scrollTo(0, 0); }
     else if (a === 'r-tick') { S.rule.done[el.dataset.id] = !S.rule.done[el.dataset.id]; redrawKeepFocus('[data-act="r-tick"][data-id="' + el.dataset.id + '"]'); }
+    else if (a === 'r-go') { var ck = document.getElementById('rlCheck'); if (ck) { ck.scrollIntoView({ behavior: 'smooth', block: 'start' }); ck.focus({ preventScroll: true }); } }
     else if (a === 'r-reset') { S.rule.done = {}; redrawKeepFocus('[data-act="r-reset"]'); }
     else if (a === 'r-make') {
       var bt = document.getElementById('bkTitle'), bl = document.getElementById('bkLine');
