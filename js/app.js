@@ -385,9 +385,8 @@
   function renderSide(mix) {
     var n = S.game.actionCount, ch = S.screen === 'challenge', c = M.CONFIG.challenge;
     return '<aside class="side">' +
-      (ch ? '<div class="panel goal"><h2>🎯 ' + t('ch.title') + '</h2><p>' + t('ch.story') + '</p>' +
-            '<h3>' + t('ch.how.title') + '</h3><ol class="how"><li>' + t('ch.how1') + '</li><li>' + t('ch.how2', { n: c.actionLimit }) + '</li><li>' + t('ch.how3') + '</li></ol>' +
-            '<h3>' + t('ch.win.title') + '</h3><ul class="win"><li>' + t('ch.win1', { a: chNums().a }) + '</li><li>' + t('ch.win2', { k: c.minTopics, m: chNums().m }) + '</li></ul></div>' : '') +
+      (ch ? '<div class="panel goal"><h2>' + t('ch.title') + '</h2><p>' +
+            t('ch.goal', { n: c.actionLimit, a: chNums().a, k: c.minTopics, m: chNums().m }) + '</p></div>' : '') +
       '<div class="panel"><h2>' + t('meter.title') + '</h2>' + renderMeter(mix) + '</div>' +
       '<p class="counter">' + (ch ? t('ch.counter', { n: n, max: c.actionLimit }) : t('counter', { n: n })) + '</p>' +
       (ch && n > 0 ? '<button class="btn" data-act="check">' + t('ch.check') + '</button>' : '') +

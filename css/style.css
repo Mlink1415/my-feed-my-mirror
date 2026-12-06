@@ -357,10 +357,5 @@ h1, h2, h3, .brand, .big, .btn, .chip, .tile .tt {
 .mtable .dotc { display: inline-block; width: .8rem; height: .8rem; border-radius: 50%; margin-right: .5rem; vertical-align: middle; }
 .mtable + .small { text-align: center; color: var(--muted); font-size: .85rem; margin: 0 0 1rem; }
 
-/* Rewrite Challenge: short, numbered mission for the side panel */
-.goal h3 { font-size: .9rem; margin: .7rem 0 .25rem; color: var(--accent); }
-.goal ol.how, .goal ul.win { margin: 0; padding-left: 1.2rem; font-size: .9rem; }
-.goal ul.win { list-style: none; padding-left: 0; font-weight: 700; }
-.goal li { margin-bottom: .3rem; }
 .rchecks { list-style: none; padding: 0; margin: 0 0 1rem; font-weight: 700; }
 .rchecks li { margin-bottom: .3rem; }
