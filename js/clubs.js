@@ -23,6 +23,11 @@
         { id: 'lang', e: '🗣️', name: { en: 'Languages & communication', 'zh-TW': '語言與溝通' },
           clubs: { en: ['Minds Speak (English communication)', 'Second foreign language'], 'zh-TW': ['Minds Speak（英語溝通）', '第二外語'] } }
       ],
+      quick: [
+        { en: 'Ask a parent or guardian to open the registration post on the school’s website or fanpage.', 'zh-TW': '請爸爸媽媽或監護人打開學校網站或粉絲專頁上的報名公告。' },
+        { en: 'They fill in the online form below for your club, in the short registration window.', 'zh-TW': '在短短的報名時間內，為你的社團填寫下面的線上表單。' },
+        { en: 'They pay the fee as the school says (the account numbers are in the school’s post).', 'zh-TW': '依學校的說明繳費（帳號在學校的公告裡）。' }
+      ],
       more: { en: 'And more: the school may add or change clubs each course.', 'zh-TW': '還有其他社團：學校每一期可能會增加或調整。' },
       campuses: [
         { id: 'c1', name: { en: 'Campus 1', 'zh-TW': '第 1 校區' }, where: { en: '48 Luu Huu Phuoc, Nam Tu Liem, Ha Noi', 'zh-TW': '河內，南從廉，Luu Huu Phuoc 街 48 號' },
@@ -63,10 +68,47 @@
                 'zh-TW': '資料來源：Doan Thi Diem 國中公告「才藝與外語社團第 1 期（2026–2027 學年）報名」。學校網站：thcs-doanthidiem.edu.vn/posts/hoat-dong-ngoai-khoa' }
     },
     {
-      id: 'taren', ready: false, e: '🏫',
+      id: 'taren', ready: true, e: '🏫',
       name: { en: 'Taren Junior High School (Kaohsiung)', 'zh-TW': 'Taren Junior High School（高雄）' },
-      soon: { en: 'Coming soon. Our Taiwan team will add the clubs of Taren: which clubs there are, when they meet and how to join.',
-              'zh-TW': '即將推出。我們的台灣團隊會補上 Taren 的社團：有哪些社團、什麼時候活動、怎麼加入。' }
+      course: { en: 'School clubs · every Friday', 'zh-TW': '學校社團 · 每週五' },
+      intro: { en: 'Seven clubs at school. Every club has a goal. For example, the goal of the Science Experiment Club is to learn science through hands-on experiments.',
+               'zh-TW': '學校有七個社團。每個社團都有目標。例如科學實驗社的目標，是透過動手做實驗來學科學。' },
+      groups: [
+        { id: 'sport', e: '⚽', name: { en: 'Sports', 'zh-TW': '運動' },
+          clubs: { en: ['Ball Sports Club', 'Weightlifting Club'], 'zh-TW': ['球類運動社', '舉重社'] } },
+        { id: 'stem', e: '🧪', name: { en: 'Science', 'zh-TW': '科學' },
+          clubs: { en: ['Science Experiment Club'], 'zh-TW': ['科學實驗社'] } },
+        { id: 'art', e: '💃', name: { en: 'Dance', 'zh-TW': '舞蹈' },
+          clubs: { en: ['Dance Club'], 'zh-TW': ['舞蹈社'] } },
+        { id: 'games', e: '🎲', name: { en: 'Board games', 'zh-TW': '桌遊' },
+          clubs: { en: ['Board Game Club'], 'zh-TW': ['桌遊社'] } },
+        { id: 'culture', e: '🌏', name: { en: 'Culture & community', 'zh-TW': '文化與社群' },
+          clubs: { en: ['Vietnamese Culture Club', 'Scout Club'], 'zh-TW': ['越南文化社', '童軍社'] } }
+      ],
+      campuses: [
+        { id: 'taren', name: { en: 'Taren', 'zh-TW': 'Taren' }, where: { en: 'Different clubs meet in different places.', 'zh-TW': '不同的社團在不同的地點活動。' } }
+      ],
+      slots: [
+        { e: '🌆', name: { en: 'Friday clubs', 'zh-TW': '週五社團' }, when: { en: '16:05–17:00', 'zh-TW': '16:05–17:00' } }
+      ],
+      quick: [
+        { en: 'Go to the Student Affairs Office and say which club you want to join.', 'zh-TW': '到學務處，說出你想參加的社團。' },
+        { en: 'Clubs meet on Fridays, 16:05–17:00.', 'zh-TW': '社團每週五 16:05–17:00 活動。' },
+        { en: 'Each club meets in its own place: ask where yours meets.', 'zh-TW': '每個社團在自己的地點活動：請問你的社團在哪裡。' }
+      ],
+      how: [
+        { en: 'Look at the clubs and choose what you love.', 'zh-TW': '看看有哪些社團，選出你喜歡的。' },
+        { en: 'Register through the Student Affairs Office.', 'zh-TW': '透過學務處報名。' },
+        { en: 'Go on Friday, 16:05–17:00, to the place of your club.', 'zh-TW': '週五 16:05–17:00，到你社團的地點。' }
+      ],
+      know: [
+        { en: 'Different clubs meet in different places, so ask where yours meets.', 'zh-TW': '不同社團的地點不一樣，請問清楚你的社團在哪裡。' },
+        { en: 'Only the Science Experiment Club’s goal is written here so far. The others will be added.', 'zh-TW': '目前這裡只寫了科學實驗社的目標，其他社團的目標之後會補上。' }
+      ],
+      trial: { en: 'Information from our Taiwan team. Clubs, days and places can change: always check with the Student Affairs Office.',
+               'zh-TW': '這是我們台灣團隊提供的資訊。社團、日期和地點可能會改變，請務必向學務處確認。' },
+      source: { en: 'Source: club information from our Taiwan team (Taren Junior High School). Please check with the Student Affairs Office.',
+                'zh-TW': '資料來源：我們台灣團隊提供的社團資訊（Taren Junior High School）。請向學務處確認。' }
     }
   ];
 

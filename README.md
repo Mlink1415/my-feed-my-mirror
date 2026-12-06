@@ -54,7 +54,7 @@ python3 tools/build_offline.py && python3 tests/run_browser_audit.py --offline  
 The app opens on a **Home** screen with three cards and an **About Beyonda & how to use** button:
 
 1. **E-learning Game: My Feed, My Mirror** (Learn · Play): learn how algorithms work and how we use social media so we do not get nudged without noticing. Described below.
-2. **Reconnect `<8-9-10 Community>`** (was Hobby Recommendation): pick up to 3 of 4 club groups (sports, science & technology, arts, languages) and your campus; get 3 matches: the Unplug & Connect Club first, then real clubs of Doan Thi Diem, with how to register at your campus (forms and club-teacher phone numbers from the school's public post). **School clubs** shows the whole list. Taren: coming soon. The post does not say which club meets on which day, so matching is by interest, not by time. Trial content (Course 1, 2026–2027): check the school each course.
+2. **Reconnect `<8-9-10 Community>`** (was Hobby Recommendation): pick your school (Taren, or Doan Thi Diem Campus 1 or 2), then up to 3 interests; get 3 matches: the Unplug & Connect Club first (an idea of the Taren team), then real clubs of your school, with how to register. **School clubs** shows each school's whole list. Doan Thi Diem: 16 clubs, forms and club-teacher phone numbers from the school's public post (Course 1, 2026–2027). Taren: 7 clubs, Friday 16:05–17:00, register through the Student Affairs Office (information from the Taiwan team). Matching is by interest, not by day (we do not have each club's day). Check each school every course.
 3. **AI Buddy** (Ask · Learn): a STEM question helper (robots, science, coding, algorithms) with pre-written answers. It is not a real AI. 
 
 ## The screens of My Feed, My Mirror

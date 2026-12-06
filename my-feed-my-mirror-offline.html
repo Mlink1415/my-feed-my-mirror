@@ -348,6 +348,7 @@ h1, h2, h3, .brand, .big, .btn, .chip, .tile .tt {
 .cgroup { background: #fff; border: 2px solid var(--line, #e3dcf5); border-radius: 14px; padding: .5rem .8rem; } .cgroup h3 { margin: .1rem 0; font-size: 1.05rem; }
 .clubs .src { font-size: .85rem; color: #5b5675; } .clubs h3 { margin: .6rem 0 .1rem; }
 @media (max-width: 560px) { .cgroups { grid-template-columns: 1fr; } }
+.pickgrid.three-picks { grid-template-columns: repeat(3, minmax(0, 14rem)); justify-content: center; } @media (max-width: 700px) { .pickgrid.three-picks { grid-template-columns: 1fr; } }
 
 </style>
 </head>
@@ -539,12 +540,12 @@ h1, h2, h3, .brand, .big, .btn, .chip, .tile .tt {
       'clubs.back': 'Back',
       'hobby.lead': 'Why look up from the screen? Your next good friend may be one corner away.',
       'hobby.goal': 'Help new students see which clubs their school has, when they meet and how to join, so free time becomes real fun with real friends.',
-      'hobby.l1': 'Pick what you love: sports, science & technology, arts, languages.',
-      'hobby.l2': 'Pick your campus: Campus 1 or Campus 2.',
-      'hobby.l3': 'Get 3 matches: the Unplug & Connect Club first, then real clubs of the school, and how to register.',
+      'hobby.l1': 'Pick your school: Taren, or Doan Thi Diem (Campus 1 or 2).',
+      'hobby.l2': 'Pick what you love: sports, science, arts, games, languages, culture.',
+      'hobby.l3': 'Get 3 matches: the Unplug & Connect Club first, then real clubs of your school, and how to register.',
       'hobby.safe.title': '🌱 Not every group is risky',
       'hobby.safe': 'Many school groups exist to learn, create and play together. A healthy group has: a teacher or trusted adult in charge · clear, kind rules · a real goal (learning, sport, art, science) · no pressure to share personal info or photos · you can leave anytime.',
-      'hobby.note': 'The matches come from the clubs in the school’s own post (Doan Thi Diem). You join in person, with a teacher. Nothing is saved.',
+      'hobby.note': 'The matches come from the clubs of each school (Taren and Doan Thi Diem). You join in person, with a teacher. Nothing is saved.',
       'buddy2.lead': 'Got a “why” or “how” question? That is where every scientist starts.',
       'buddy2.goal': 'Answer STEM questions in a simple, friendly way, and point you to a real activity to try.',
       'buddy2.l1': 'Ask about robotics, science, coding or algorithms.',
@@ -553,12 +554,12 @@ h1, h2, h3, .brand, .big, .btn, .chip, .tile .tt {
       'buddy2.safe.title': '🛡️ Safe by design',
       'buddy2.safe': 'Buddy gives ideas, not therapy. If something personal worries you, talk to a trusted adult at school. For ASEP, Buddy uses pre-written answers. It is not a real AI.',
       'hb.step': 'Step {n} of 3',
-      'hb.q1': 'What do you love?',
-      'hb.q1.hint': 'Pick 1 to 3. The first one you pick comes first.',
+      'hb.q1': 'Where do you study?',
+      'hb.q1.hint': 'Pick your school. For Doan Thi Diem, pick your campus.',
       'hb.count': '{n} / 3 picked',
       'hb.max': 'That is 3! Tap one again to change it.',
-      'hb.q2': 'Which campus are you at?',
-      'hb.q2.hint': 'Each campus has its own registration forms and teachers to call.',
+      'hb.q2': 'What do you love?',
+      'hb.q2.hint': 'Pick 1 to 3. The first one you pick comes first.',
       'hb.next': 'Next →',
       'hb.see': 'See my 3 matches ✨',
       'hb.back': '← Back',
@@ -570,11 +571,9 @@ h1, h2, h3, .brand, .big, .btn, .chip, .tile .tt {
       'hb.chosen': '✓ You chose this',
       'hb.joined.title': 'Great choice: {name}! 🎉',
       'hb.joined.body': 'You join in person, with a teacher. Tell your homeroom teacher or the club’s teacher advisor that you want to try it. Nothing is saved in this app.',
-      'hb.sample': 'Real clubs from the school’s post (Course 1, 2026–2027); the Unplug & Connect Club is our own. Clubs, days and numbers change every course: check with the school.',
-      'hb.reg.title': 'How to register at {campus}',
-      'hb.reg.1': 'Ask a parent or guardian to open the registration post on the school’s website or fanpage.',
-      'hb.reg.2': 'They fill in the online form below for your club, in the short registration window.',
-      'hb.reg.3': 'They pay the fee as the school says (the account numbers are in the school’s post).',
+      'hb.sample': 'Real clubs from each school’s own information (Doan Thi Diem: Course 1, 2026–2027). The Unplug & Connect Club is our team’s idea. Clubs, days and numbers change: check with your school.',
+      'hb.why.other': 'Another club at your school.',
+      'hb.reg.title': 'How to register: {campus}',
       'hb.reg.all': 'See all school clubs and steps',
       'hb.again': 'Start again',
       'hb.reflect': '💬 After you go: reflect with AI Buddy',
@@ -801,12 +800,12 @@ h1, h2, h3, .brand, .big, .btn, .chip, .tile .tt {
       'clubs.back': '返回',
       'hobby.lead': '何不抬起頭，離開螢幕一下？你的下一個好朋友，也許就在不遠的角落。',
       'hobby.goal': '幫新同學看到學校有哪些社團、什麼時候活動、怎麼加入，讓空閒時間變成和真朋友一起的真實樂趣。',
-      'hobby.l1': '選出你喜歡的：運動、科學與科技、藝術、語言。',
-      'hobby.l2': '選出你的校區：第 1 校區或第 2 校區。',
-      'hobby.l3': '得到 3 個推薦：先是「Unplug & Connect」社團，再來是學校的真實社團，還有怎麼報名。',
+      'hobby.l1': '選你的學校：Taren，或 Doan Thi Diem（第 1 或第 2 校區）。',
+      'hobby.l2': '選出你喜歡的：運動、科學、藝術、桌遊、語言、文化。',
+      'hobby.l3': '得到 3 個推薦：先是「Unplug & Connect」社團，再來是你學校的真實社團，還有怎麼報名。',
       'hobby.safe.title': '🌱 不是每個團體都有風險',
       'hobby.safe': '學校裡有很多團體，是為了一起學習、創作和玩樂。一個健康的團體會有：老師或可信任的大人負責 · 清楚又友善的規則 · 真正的目標（學習、運動、藝術、科學）· 不會逼你分享個人資料或照片 · 你隨時可以離開。',
-      'hobby.note': '推薦來自學校自己公告裡的社團（Doan Thi Diem）。你會在老師陪同下，親自到現場參加。不會儲存任何東西。',
+      'hobby.note': '推薦來自各校的社團（Taren 和 Doan Thi Diem）。你會在老師陪同下，親自到現場參加。不會儲存任何東西。',
       'buddy2.lead': '有「為什麼」或「怎麼做」的問題嗎？每位科學家都是從這裡開始的。',
       'buddy2.goal': '用簡單、友善的方式回答 STEM 問題，並帶你找到一個可以實際試試的活動。',
       'buddy2.l1': '問問機器人、科學、程式設計或演算法。',
@@ -815,12 +814,12 @@ h1, h2, h3, .brand, .big, .btn, .chip, .tile .tt {
       'buddy2.safe.title': '🛡️ 安全的設計',
       'buddy2.safe': '小夥伴提供的是點子，不是心理治療。如果有私人的事讓你擔心，請找學校裡可信任的大人談談。在 ASEP 展示中，小夥伴用的是事先寫好的回答，它不是真正的 AI。',
       'hb.step': '第 {n} 步，共 3 步',
-      'hb.q1': '你喜歡什麼？',
-      'hb.q1.hint': '選 1 到 3 個。你最先選的會排在最前面。',
+      'hb.q1': '你在哪裡上學？',
+      'hb.q1.hint': '選你的學校。Doan Thi Diem 請選你的校區。',
       'hb.count': '已選 {n} / 3',
       'hb.max': '已經選滿 3 個了！再點一次可以取消。',
-      'hb.q2': '你在哪個校區？',
-      'hb.q2.hint': '每個校區都有自己的報名表單和可以聯絡的老師。',
+      'hb.q2': '你喜歡什麼？',
+      'hb.q2.hint': '選 1 到 3 個。你最先選的會排在最前面。',
       'hb.next': '下一步 →',
       'hb.see': '看看我的 3 個推薦 ✨',
       'hb.back': '← 上一步',
@@ -832,11 +831,9 @@ h1, h2, h3, .brand, .big, .btn, .chip, .tile .tt {
       'hb.chosen': '✓ 你選了這個',
       'hb.joined.title': '好選擇：{name}！🎉',
       'hb.joined.body': '你會在老師陪同下親自參加。告訴導師或社團指導老師你想試試看。這個應用程式不會儲存任何東西。',
-      'hb.sample': '這些是學校公告裡的真實社團（第 1 期，2026–2027）；「Unplug & Connect」社團是我們自己的。社團、日期和電話每一期都會改變，請向學校確認。',
-      'hb.reg.title': '怎麼在{campus}報名',
-      'hb.reg.1': '請爸爸媽媽或監護人打開學校網站或粉絲專頁上的報名公告。',
-      'hb.reg.2': '在短短的報名時間內，為你的社團填寫下面的線上表單。',
-      'hb.reg.3': '依學校的說明繳費（帳號在學校的公告裡）。',
+      'hb.sample': '這些是各校自己提供的真實社團資訊（Doan Thi Diem：第 1 期，2026–2027）。「Unplug & Connect」社團是我們團隊的點子。社團、日期和電話會改變，請向你的學校確認。',
+      'hb.why.other': '你學校的另一個社團。',
+      'hb.reg.title': '怎麼報名：{campus}',
       'hb.reg.all': '看所有學校社團與報名步驟',
       'hb.again': '重新選擇',
       'hb.reflect': '💬 參加之後：和 AI 小夥伴一起回顧',
@@ -1351,7 +1348,7 @@ h1, h2, h3, .brand, .big, .btn, .chip, .tile .tt {
 // Pure data and functions (no DOM, no network, nothing saved), so Node can test it.
 // The real clubs below are the club names in the school's own public post (Doan Thi Diem, Course 1, 2026-2027).
 // The post does not say which club meets on which day, so we do NOT match by day: we match by interest, and the
-// student picks a campus (the registration forms and contacts are different for each campus).
+// student picks the place (Taren, or a campus of Doan Thi Diem): clubs, registration and contacts differ.
 // zh-TW draft: must be checked by our Taiwanese teammates
 (function (root) {
   'use strict';
@@ -1364,12 +1361,16 @@ h1, h2, h3, .brand, .big, .btn, .chip, .tile .tt {
     { id: 'sports',    e: '⚽', name: { en: 'Sports',               'zh-TW': '運動' } },
     { id: 'science',   e: '🤖', name: { en: 'Science & technology', 'zh-TW': '科學與科技' } },
     { id: 'art',       e: '🎨', name: { en: 'Arts & creativity',    'zh-TW': '藝術與創作' } },
-    { id: 'languages', e: '🗣️', name: { en: 'Languages',            'zh-TW': '語言' } }
+    { id: 'languages', e: '🗣️', name: { en: 'Languages',            'zh-TW': '語言' } },
+    { id: 'games',     e: '🎲', name: { en: 'Board games',          'zh-TW': '桌遊' } },
+    { id: 'culture',   e: '🌏', name: { en: 'Culture & community',  'zh-TW': '文化與社群' } }
   ];
 
-  var CAMPUSES = [
-    { id: 'c1', e: '🏫', name: { en: 'Campus 1', 'zh-TW': '第 1 校區' } },
-    { id: 'c2', e: '🏫', name: { en: 'Campus 2', 'zh-TW': '第 2 校區' } }
+  // Where the student studies: Taren, or one of the two campuses of Doan Thi Diem.
+  var PLACES = [
+    { id: 'taren', e: '🏫', school: 'taren', name: { en: 'Taren Junior High School', 'zh-TW': 'Taren Junior High School（高雄）' } },
+    { id: 'c1',    e: '🏫', school: 'dtd',   name: { en: 'Doan Thi Diem · Campus 1', 'zh-TW': 'Doan Thi Diem · 第 1 校區' } },
+    { id: 'c2',    e: '🏫', school: 'dtd',   name: { en: 'Doan Thi Diem · Campus 2', 'zh-TW': 'Doan Thi Diem · 第 2 校區' } }
   ];
 
   var WHEN = { en: 'Saturday morning or an afternoon, with the club teacher. The school’s post gives the day of each club.',
@@ -1378,20 +1379,28 @@ h1, h2, h3, .brand, .big, .btn, .chip, .tile .tt {
     sports:    { en: 'A sports club of the school. Ask the club teacher what you will practise.', 'zh-TW': '學校的運動社團。可以問社團老師會練習什麼。' },
     science:   { en: 'A science and technology club of the school. Ask the club teacher what you will build or try.', 'zh-TW': '學校的科學與科技社團。可以問社團老師會做什麼、試什麼。' },
     art:       { en: 'An arts and creativity club of the school. Ask the club teacher what you will make.', 'zh-TW': '學校的藝術與創作社團。可以問社團老師會做什麼作品。' },
-    languages: { en: 'A language club of the school, to practise talking with confidence.', 'zh-TW': '學校的語言社團，練習有自信地開口說。' }
+    languages: { en: 'A language club of the school, to practise talking with confidence.', 'zh-TW': '學校的語言社團，練習有自信地開口說。' },
+    games:     { en: 'A board game club of the school: play and think together with friends.', 'zh-TW': '學校的桌遊社：和朋友一起玩、一起動腦。' },
+    culture:   { en: 'A culture and community club of the school. Ask the club teacher what you will do.', 'zh-TW': '學校的文化與社群社團。可以問社團老師會做什麼。' }
   };
+  var WHEN_TAREN = { en: 'Fridays, 16:05–17:00. Different clubs meet in different places: ask where yours meets.',
+                     'zh-TW': '每週五 16:05–17:00。不同社團在不同地點活動：請問你的社團在哪裡。' };
   function real(id, e, interest, en, zh) {
     return { id: id, e: e, interests: [interest], campuses: ['c1', 'c2'], name: { en: en, 'zh-TW': zh }, what: WHAT[interest], when: WHEN };
+  }
+  // Taren clubs: the list, day, time and "different places" come from the Taiwan team. Only the Science Experiment goal was given.
+  function taren(id, e, interest, en, zh, what) {
+    return { id: id, e: e, interests: [interest], campuses: ['taren'], name: { en: en, 'zh-TW': zh }, what: what || WHAT[interest], when: WHEN_TAREN };
   }
 
   // The club is first in the list and is always recommended first. The STEM corner lives inside the club (never matched on its own).
   var ACTIVITIES = [
-    { id: 'club', e: '🎲🎵', interests: [], campuses: ['c1', 'c2'],
+    { id: 'club', e: '🎲🎵', interests: [], campuses: ['c1', 'c2', 'taren'],
       name: { en: 'Unplug & Connect Club', 'zh-TW': '「Unplug & Connect」社團' },
       what: { en: 'Our own weekly, student-led club: games, music and a short STEM corner. Phones away, and a welcome buddy for everyone.',
               'zh-TW': '我們自己的每週社團，由學生帶領：遊戲、音樂和簡短的 STEM 角落。手機收起來，每個人都有迎新小夥伴。' },
       when: { en: 'Once a week, with a teacher advisor.', 'zh-TW': '每週一次，由指導老師陪同。' } },
-    { id: 'stemcorner', e: '🔬', interests: [], campuses: ['c1', 'c2'],
+    { id: 'stemcorner', e: '🔬', interests: [], campuses: ['c1', 'c2', 'taren'],
       name: { en: 'STEM corner', 'zh-TW': 'STEM 角落' },
       what: { en: 'A corner inside our club: try My Feed, My Mirror and small science experiments with friends.', 'zh-TW': '我們社團裡的一個角落：和朋友一起玩「我的動態，我的鏡子」，做一些小小的科學實驗。' },
       when: { en: 'During the club, with the teacher advisor.', 'zh-TW': '社團時間，由指導老師陪同。' } },
@@ -1410,11 +1419,19 @@ h1, h2, h3, .brand, .big, .btn, .chip, .tile .tt {
     real('diy', '🛠️', 'art', 'DIY workshop', 'DIY 工坊'),
     real('chefs', '🍳', 'art', 'Young Chefs', '小小廚師'),
     real('mindsspeak', '🗣️', 'languages', 'Minds Speak (English communication)', 'Minds Speak（英語溝通）'),
-    real('language2', '🌏', 'languages', 'Second foreign language', '第二外語')
+    real('language2', '🌏', 'languages', 'Second foreign language', '第二外語'),
+    taren('t-ball', '⚽', 'sports', 'Ball Sports Club', '球類運動社'),
+    taren('t-weights', '🏋️', 'sports', 'Weightlifting Club', '舉重社'),
+    taren('t-science', '🧪', 'science', 'Science Experiment Club', '科學實驗社',
+          { en: 'The goal: learn science through hands-on experiments.', 'zh-TW': '社團目標：透過動手做實驗來學科學。' }),
+    taren('t-dance', '💃', 'art', 'Dance Club', '舞蹈社'),
+    taren('t-board', '🎲', 'games', 'Board Game Club', '桌遊社'),
+    taren('t-culture', '🏮', 'culture', 'Vietnamese Culture Club', '越南文化社'),
+    taren('t-scout', '⛺', 'culture', 'Scout Club', '童軍社')
   ];
 
   function ids(list) { var o = {}; list.forEach(function (x) { o[x.id] = true; }); return o; }
-  var KNOWN = { interests: ids(INTERESTS), campuses: ids(CAMPUSES) };
+  var KNOWN = { interests: ids(INTERESTS), campuses: ids(PLACES) };
 
   // Keep only known ids, no repeats, in the order the student picked them.
   function clean(list, known) {
@@ -1430,14 +1447,23 @@ h1, h2, h3, .brand, .big, .btn, .chip, .tile .tt {
 
   function result(activity, I, pinned) { return { activity: activity, pinned: pinned, interests: shared(activity.interests, I) }; }
 
-  // recommend(['sports', 'languages']) -> 3 results: the club, then real school clubs, taking turns between the
-  // interests in the order the student picked them. Same choice, same answer.
-  function recommend(interests) {
+  // Interests that have at least one real club at this place (so every button the student sees can match).
+  function interestsAt(place) {
+    return INTERESTS.filter(function (i) {
+      return ACTIVITIES.some(function (a) { return a.interests.indexOf(i.id) !== -1 && a.campuses.indexOf(place) !== -1; });
+    }).map(function (i) { return i.id; });
+  }
+
+  // recommend(['sports', 'languages'], 'c1') -> 3 results: the club, then real clubs of that place, taking turns between
+  // the interests in the order the student picked them. If a group runs out, other clubs of the place fill up. Same choice, same answer.
+  function recommend(interests, place) {
+    var known = KNOWN.campuses[place] ? place : null;
+    var here = ACTIVITIES.filter(function (a) { return !known || a.campuses.indexOf(known) !== -1; });
     var I = clean(interests, KNOWN.interests).slice(0, MAX_INTERESTS);
     if (!I.length) I = INTERESTS.map(function (x) { return x.id; });   // nothing chosen: take turns over all
-    var picks = [result(ACTIVITIES[0], I, true)], used = {};
-    used[ACTIVITIES[0].id] = true;
-    var pools = I.map(function (i) { return ACTIVITIES.filter(function (a) { return a.interests.indexOf(i) !== -1; }); });
+    var picks = [result(here[0], I, true)], used = {};
+    used[here[0].id] = true;
+    var pools = I.map(function (i) { return here.filter(function (a) { return a.interests.indexOf(i) !== -1; }); });
     for (var round = 0; picks.length < 3 && round < 20; round++) {
       pools.forEach(function (pool) {
         if (picks.length >= 3) return;
@@ -1445,11 +1471,15 @@ h1, h2, h3, .brand, .big, .btn, .chip, .tile .tt {
         if (next) { used[next.id] = true; picks.push(result(next, I, false)); }
       });
     }
+    // not enough clubs in the chosen groups at this place: fill with other clubs there
+    here.filter(function (a) { return !used[a.id] && a.interests.length; }).forEach(function (a) {
+      if (picks.length < 3) { used[a.id] = true; picks.push(result(a, I, false)); }
+    });
     return picks;
   }
 
   var api = { IS_SAMPLE_LIST: IS_SAMPLE_LIST, MAX_INTERESTS: MAX_INTERESTS, CLUB_ID: CLUB_ID,
-              INTERESTS: INTERESTS, CAMPUSES: CAMPUSES, ACTIVITIES: ACTIVITIES, recommend: recommend };
+              INTERESTS: INTERESTS, PLACES: PLACES, ACTIVITIES: ACTIVITIES, interestsAt: interestsAt, recommend: recommend };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.BEYONDA_HOBBY = api;
 })(typeof window !== 'undefined' ? window : this);
@@ -1481,6 +1511,11 @@ h1, h2, h3, .brand, .big, .btn, .chip, .tile .tt {
           clubs: { en: ['Painting', 'Fashion design', 'Modern dance', 'DIY workshop', 'Young Chefs'], 'zh-TW': ['繪畫', '服裝設計', '現代舞', 'DIY 工坊', '小小廚師'] } },
         { id: 'lang', e: '🗣️', name: { en: 'Languages & communication', 'zh-TW': '語言與溝通' },
           clubs: { en: ['Minds Speak (English communication)', 'Second foreign language'], 'zh-TW': ['Minds Speak（英語溝通）', '第二外語'] } }
+      ],
+      quick: [
+        { en: 'Ask a parent or guardian to open the registration post on the school’s website or fanpage.', 'zh-TW': '請爸爸媽媽或監護人打開學校網站或粉絲專頁上的報名公告。' },
+        { en: 'They fill in the online form below for your club, in the short registration window.', 'zh-TW': '在短短的報名時間內，為你的社團填寫下面的線上表單。' },
+        { en: 'They pay the fee as the school says (the account numbers are in the school’s post).', 'zh-TW': '依學校的說明繳費（帳號在學校的公告裡）。' }
       ],
       more: { en: 'And more: the school may add or change clubs each course.', 'zh-TW': '還有其他社團：學校每一期可能會增加或調整。' },
       campuses: [
@@ -1522,10 +1557,47 @@ h1, h2, h3, .brand, .big, .btn, .chip, .tile .tt {
                 'zh-TW': '資料來源：Doan Thi Diem 國中公告「才藝與外語社團第 1 期（2026–2027 學年）報名」。學校網站：thcs-doanthidiem.edu.vn/posts/hoat-dong-ngoai-khoa' }
     },
     {
-      id: 'taren', ready: false, e: '🏫',
+      id: 'taren', ready: true, e: '🏫',
       name: { en: 'Taren Junior High School (Kaohsiung)', 'zh-TW': 'Taren Junior High School（高雄）' },
-      soon: { en: 'Coming soon. Our Taiwan team will add the clubs of Taren: which clubs there are, when they meet and how to join.',
-              'zh-TW': '即將推出。我們的台灣團隊會補上 Taren 的社團：有哪些社團、什麼時候活動、怎麼加入。' }
+      course: { en: 'School clubs · every Friday', 'zh-TW': '學校社團 · 每週五' },
+      intro: { en: 'Seven clubs at school. Every club has a goal. For example, the goal of the Science Experiment Club is to learn science through hands-on experiments.',
+               'zh-TW': '學校有七個社團。每個社團都有目標。例如科學實驗社的目標，是透過動手做實驗來學科學。' },
+      groups: [
+        { id: 'sport', e: '⚽', name: { en: 'Sports', 'zh-TW': '運動' },
+          clubs: { en: ['Ball Sports Club', 'Weightlifting Club'], 'zh-TW': ['球類運動社', '舉重社'] } },
+        { id: 'stem', e: '🧪', name: { en: 'Science', 'zh-TW': '科學' },
+          clubs: { en: ['Science Experiment Club'], 'zh-TW': ['科學實驗社'] } },
+        { id: 'art', e: '💃', name: { en: 'Dance', 'zh-TW': '舞蹈' },
+          clubs: { en: ['Dance Club'], 'zh-TW': ['舞蹈社'] } },
+        { id: 'games', e: '🎲', name: { en: 'Board games', 'zh-TW': '桌遊' },
+          clubs: { en: ['Board Game Club'], 'zh-TW': ['桌遊社'] } },
+        { id: 'culture', e: '🌏', name: { en: 'Culture & community', 'zh-TW': '文化與社群' },
+          clubs: { en: ['Vietnamese Culture Club', 'Scout Club'], 'zh-TW': ['越南文化社', '童軍社'] } }
+      ],
+      campuses: [
+        { id: 'taren', name: { en: 'Taren', 'zh-TW': 'Taren' }, where: { en: 'Different clubs meet in different places.', 'zh-TW': '不同的社團在不同的地點活動。' } }
+      ],
+      slots: [
+        { e: '🌆', name: { en: 'Friday clubs', 'zh-TW': '週五社團' }, when: { en: '16:05–17:00', 'zh-TW': '16:05–17:00' } }
+      ],
+      quick: [
+        { en: 'Go to the Student Affairs Office and say which club you want to join.', 'zh-TW': '到學務處，說出你想參加的社團。' },
+        { en: 'Clubs meet on Fridays, 16:05–17:00.', 'zh-TW': '社團每週五 16:05–17:00 活動。' },
+        { en: 'Each club meets in its own place: ask where yours meets.', 'zh-TW': '每個社團在自己的地點活動：請問你的社團在哪裡。' }
+      ],
+      how: [
+        { en: 'Look at the clubs and choose what you love.', 'zh-TW': '看看有哪些社團，選出你喜歡的。' },
+        { en: 'Register through the Student Affairs Office.', 'zh-TW': '透過學務處報名。' },
+        { en: 'Go on Friday, 16:05–17:00, to the place of your club.', 'zh-TW': '週五 16:05–17:00，到你社團的地點。' }
+      ],
+      know: [
+        { en: 'Different clubs meet in different places, so ask where yours meets.', 'zh-TW': '不同社團的地點不一樣，請問清楚你的社團在哪裡。' },
+        { en: 'Only the Science Experiment Club’s goal is written here so far. The others will be added.', 'zh-TW': '目前這裡只寫了科學實驗社的目標，其他社團的目標之後會補上。' }
+      ],
+      trial: { en: 'Information from our Taiwan team. Clubs, days and places can change: always check with the Student Affairs Office.',
+               'zh-TW': '這是我們台灣團隊提供的資訊。社團、日期和地點可能會改變，請務必向學務處確認。' },
+      source: { en: 'Source: club information from our Taiwan team (Taren Junior High School). Please check with the Student Affairs Office.',
+                'zh-TW': '資料來源：我們台灣團隊提供的社團資訊（Taren Junior High School）。請向學務處確認。' }
     }
   ];
 
@@ -1988,16 +2060,18 @@ h1, h2, h3, .brand, .big, .btn, .chip, .tile .tt {
       '<button class="btn" data-act="go' + n + '">' + t('btn.go') + '</button></div></section>';
   }
 
-  // Registration help for ONE campus of Doan Thi Diem (forms to fill in and teachers to call). Data in clubs.js.
-  function campusBox(id) {
-    var c = CL.SCHOOLS[0].campuses.filter(function (x) { return x.id === id; })[0];
-    if (!c) return '';
-    return '<div class="panel left regbox" id="regbox"><h2>📝 ' + t('hb.reg.title', { campus: L(c.name) }) + '</h2>' +
-      '<p class="small">📍 ' + L(c.where) + '</p><ol class="how"><li>' + t('hb.reg.1') + '</li><li>' + t('hb.reg.2') + '</li><li>' + t('hb.reg.3') + '</li></ol>' +
-      '<p class="small">' + t('clubs.forms.hint') + '</p><ul class="clist">' + c.forms[S.lang].map(function (f) { return '<li>' + f + '</li>'; }).join('') + '</ul>' +
-      '<p class="small"><b>☎️ ' + t('clubs.call') + '</b></p><ul class="clist">' +
-      c.contacts.map(function (k) { return '<li>' + L(k.who) + ': <b>' + k.phone + '</b></li>'; }).join('') + '</ul>' +
-      '<button class="ghost" data-act="clubs">' + t('hb.reg.all') + '</button></div>';
+  // Registration help for the place the student chose (Taren, or one campus of Doan Thi Diem). Data in clubs.js.
+  function placeBox(id) {
+    var pl = HB.PLACES.filter(function (x) { return x.id === id; })[0];
+    if (!pl) return '';
+    var sc = CL.SCHOOLS.filter(function (x) { return x.id === pl.school; })[0];
+    var c = sc.campuses.filter(function (x) { return x.id === id; })[0] || sc.campuses[0];
+    return '<div class="panel left regbox" id="regbox"><h2>📝 ' + t('hb.reg.title', { campus: L(pl.name) }) + '</h2>' +
+      '<p class="small">📍 ' + L(c.where) + '</p><ol class="how">' + sc.quick.map(function (x) { return '<li>' + L(x) + '</li>'; }).join('') + '</ol>' +
+      (c.forms ? '<p class="small">' + t('clubs.forms.hint') + '</p><ul class="clist">' + c.forms[S.lang].map(function (f) { return '<li>' + f + '</li>'; }).join('') + '</ul>' : '') +
+      (c.contacts ? '<p class="small"><b>☎️ ' + t('clubs.call') + '</b></p><ul class="clist">' +
+        c.contacts.map(function (k) { return '<li>' + L(k.who) + ': <b>' + k.phone + '</b></li>'; }).join('') + '</ul>' : '') +
+      '<button class="ghost" data-act="c-open" data-id="' + sc.id + '">' + t('hb.reg.all') + '</button></div>';
   }
 
   // ---- Reconnect: School clubs directory (data in clubs.js) ----
@@ -2014,20 +2088,20 @@ h1, h2, h3, .brand, .big, .btn, .chip, .tile .tt {
         '<div class="panel left"><h2>' + t('clubs.groups') + '</h2><div class="cgroups">' + sc.groups.map(function (g) {
           return '<div class="cgroup"><h3><span aria-hidden="true">' + g.e + '</span> ' + L(g.name) + '</h3><ul class="clist">' +
             g.clubs[S.lang].map(function (c) { return '<li>' + c + '</li>'; }).join('') + '</ul></div>';
-        }).join('') + '</div><p class="small">' + L(sc.more) + '</p></div>' +
+        }).join('') + '</div>' + (sc.more ? '<p class="small">' + L(sc.more) + '</p>' : '') + '</div>' +
         '<div class="panel left"><h2>🗓️ ' + t('clubs.when') + '</h2><ul class="clist">' + sc.slots.map(function (x) {
           return '<li><span aria-hidden="true">' + x.e + '</span> <b>' + L(x.name) + '</b>: ' + L(x.when) + '</li>'; }).join('') + '</ul>' +
         '<h3>📍 ' + t('clubs.where') + '</h3><ul class="clist">' + sc.campuses.map(function (c) {
           return '<li><b>' + L(c.name) + '</b>: ' + L(c.where) + '</li>'; }).join('') + '</ul></div>' +
         '<div class="panel left"><h2>✅ ' + t('clubs.how') + '</h2><ol class="how">' + sc.how.map(function (x) { return '<li>' + L(x) + '</li>'; }).join('') + '</ol></div>' +
-        '<div class="panel left"><h2>📝 ' + t('clubs.forms') + '</h2><div class="cgroups">' + sc.campuses.map(function (c) {
+        (sc.campuses[0].forms ? '<div class="panel left"><h2>📝 ' + t('clubs.forms') + '</h2><div class="cgroups">' + sc.campuses.map(function (c) {
           return '<div class="cgroup"><h3>' + L(c.name) + '</h3><p class="small">' + t('clubs.forms.hint') + '</p><ul class="clist">' +
             c.forms[S.lang].map(function (f) { return '<li>' + f + '</li>'; }).join('') + '</ul>' +
             '<p class="small"><b>☎️ ' + t('clubs.call') + '</b></p><ul class="clist">' +
             c.contacts.map(function (k) { return '<li>' + L(k.who) + ': <b>' + k.phone + '</b></li>'; }).join('') + '</ul></div>';
-        }).join('') + '</div></div>' +
+        }).join('') + '</div></div>' : '') +
         '<div class="panel left safecard"><h2>💡 ' + t('clubs.know') + '</h2><ul class="clist">' + sc.know.map(function (x) { return '<li>' + L(x) + '</li>'; }).join('') + '</ul></div>' +
-        '<p class="src">' + L(sc.source) + '</p><p class="disclaimer">' + t('clubs.trial') + '</p>';
+        '<p class="src">' + L(sc.source) + '</p><p class="disclaimer">' + (sc.trial ? L(sc.trial) : t('clubs.trial')) + '</p>';
     }
     return html + '<div class="row"><button class="ghost" data-act="open2">' + t('clubs.back') + '</button>' +
       '<button class="btn" data-act="go2">' + t('btn.go') + '</button></div></section>';
@@ -2051,21 +2125,21 @@ h1, h2, h3, .brand, .big, .btn, .chip, .tile .tt {
   function renderHobby() {
     var h = S.hobby, html = '<section class="page wide hobby">' + hobbyHeader(h.step);
     if (h.step === 1) {
-      var full = h.interests.length >= HB.MAX_INTERESTS;
-      html += '<h1>' + t('hb.q1') + '</h1><p class="small">' + t('hb.q1.hint') + '</p><div class="pickgrid">' +
-        HB.INTERESTS.map(function (x) {
+      html += '<h1>' + t('hb.q1') + '</h1><p class="small">' + t('hb.q1.hint') + '</p><div class="pickgrid three-picks">' +
+        HB.PLACES.map(function (x) { return pickButton('h-campus', x, h.campus === x.id, 0, false); }).join('') + '</div>' +
+        '<div class="row"><button class="ghost" data-act="h-back">' + t('hb.back') + '</button>' +
+        '<button class="btn" data-act="h-next"' + (h.campus ? '' : ' disabled') + '>' + t('hb.next') + '</button></div>';
+    } else if (h.step === 2) {
+      var full = h.interests.length >= HB.MAX_INTERESTS, here = HB.interestsAt(h.campus);
+      html += '<h1>' + t('hb.q2') + '</h1><p class="small">' + t('hb.q2.hint') + '</p><div class="pickgrid">' +
+        HB.INTERESTS.filter(function (x) { return here.indexOf(x.id) !== -1; }).map(function (x) {
           var pos = h.interests.indexOf(x.id);
           return pickButton('h-int', x, pos !== -1, pos + 1, pos === -1 && full);
         }).join('') + '</div><p class="hcount" aria-live="polite">' + (full ? t('hb.max') : t('hb.count', { n: h.interests.length })) + '</p>' +
         '<div class="row"><button class="ghost" data-act="h-back">' + t('hb.back') + '</button>' +
-        '<button class="btn" data-act="h-next"' + (h.interests.length ? '' : ' disabled') + '>' + t('hb.next') + '</button></div>';
-    } else if (h.step === 2) {
-      html += '<h1>' + t('hb.q2') + '</h1><p class="small">' + t('hb.q2.hint') + '</p><div class="pickgrid two-picks">' +
-        HB.CAMPUSES.map(function (x) { return pickButton('h-campus', x, h.campus === x.id, 0, false); }).join('') + '</div>' +
-        '<div class="row"><button class="ghost" data-act="h-back">' + t('hb.back') + '</button>' +
-        '<button class="btn" data-act="h-see"' + (h.campus ? '' : ' disabled') + '>' + t('hb.see') + '</button></div>';
+        '<button class="btn" data-act="h-see"' + (h.interests.length ? '' : ' disabled') + '>' + t('hb.see') + '</button></div>';
     } else {
-      var res = HB.recommend(h.interests), joined = null;
+      var res = HB.recommend(h.interests, h.campus), joined = null;
       html += '<h1>' + t('hb.q3') + '</h1>';
       res.forEach(function (r) { if (r.activity.id === h.joined) joined = r.activity; });
       if (joined) {
@@ -2074,13 +2148,13 @@ h1, h2, h3, .brand, .big, .btn, .chip, .tile .tt {
       }
       html += '<div class="matches">' + res.map(function (r) {
         var a = r.activity, chosen = a.id === h.joined;
-        var why = r.pinned ? t('hb.why.club') : t('hb.why.match', { what: r.interests.map(nameOf(HB.INTERESTS)).join(', ') });
+        var why = r.pinned ? t('hb.why.club') : (r.interests.length ? t('hb.why.match', { what: r.interests.map(nameOf(HB.INTERESTS)).join(', ') }) : t('hb.why.other'));
         return '<article class="match' + (r.pinned ? ' pinned' : '') + '">' + (r.pinned ? '<span class="pinbadge">' + t('hb.pinned') + '</span>' : '') +
           '<span class="me" aria-hidden="true">' + a.e + '</span><h2>' + L(a.name) + '</h2><p>' + L(a.what) + '</p>' +
           '<p>🗓️ ' + L(a.when) + '</p><p class="why">' + why + '</p>' +
           '<button class="btn" data-act="h-join" data-id="' + a.id + '" aria-pressed="' + chosen + '">' + (chosen ? t('hb.chosen') : t('hb.join')) + '</button></article>';
       }).join('') + '</div>' +
-      campusBox(h.campus) + '<p class="disclaimer">' + t('hb.sample') + '</p>' +
+      placeBox(h.campus) + '<p class="disclaimer">' + t('hb.sample') + '</p>' +
       '<div class="row"><button class="ghost" data-act="h-back">' + t('hb.back') + '</button>' +
       '<button class="ghost" data-act="h-again">' + t('hb.again') + '</button></div>';
     }
@@ -2448,6 +2522,7 @@ h1, h2, h3, .brand, .big, .btn, .chip, .tile .tt {
     else if (a === 'go1') goto('start');
     else if (a === 'open2') goto('about2');
     else if (a === 'clubs') goto('clubs');
+    else if (a === 'c-open') { clubSchool = el.dataset.id; goto('clubs'); }
     else if (a === 'c-school') { clubSchool = el.dataset.id; redrawKeepFocus('[data-act="c-school"][data-id="' + clubSchool + '"]'); }
     else if (a === 'open3') goto('about3');
     else if (a === 'guide') goto('guide');
@@ -2459,9 +2534,9 @@ h1, h2, h3, .brand, .big, .btn, .chip, .tile .tt {
     else if (a === 'b-q') { S.buddy.q = el.dataset.id; redrawKeepFocus('[data-act="b-q"][data-id="' + el.dataset.id + '"]'); }
     else if (a === 'b-felt') { S.buddy.felt = el.dataset.id; redrawKeepFocus('[data-act="b-felt"][data-id="' + el.dataset.id + '"]'); }
     else if (a === 'h-int') { toggle(S.hobby.interests, el.dataset.id, HB.MAX_INTERESTS); redrawKeepFocus('[data-act="h-int"][data-id="' + el.dataset.id + '"]'); }
-    else if (a === 'h-campus') { S.hobby.campus = el.dataset.id; redrawKeepFocus('[data-act="h-campus"][data-id="' + el.dataset.id + '"]'); }
-    else if (a === 'h-next') { if (S.hobby.interests.length) { S.hobby.step = 2; goto('hobby'); } }
-    else if (a === 'h-see') { if (S.hobby.campus) { S.hobby.step = 3; S.hobby.joined = null; goto('hobby'); } }
+    else if (a === 'h-campus') { if (S.hobby.campus !== el.dataset.id) S.hobby.interests = []; S.hobby.campus = el.dataset.id; redrawKeepFocus('[data-act="h-campus"][data-id="' + el.dataset.id + '"]'); }
+    else if (a === 'h-next') { if (S.hobby.campus) { S.hobby.step = 2; goto('hobby'); } }
+    else if (a === 'h-see') { if (S.hobby.interests.length) { S.hobby.step = 3; S.hobby.joined = null; goto('hobby'); } }
     else if (a === 'h-back') { if (S.hobby.step > 1) { S.hobby.step -= 1; goto('hobby'); } else goto('about2'); }
     else if (a === 'h-join') { S.hobby.joined = el.dataset.id; redrawKeepFocus('#joined'); }
     else if (a === 'learn') { S.card = 0; goto('learn'); }

@@ -7,11 +7,23 @@ function test(name, fn) { fn(); passed++; console.log('ok  - ' + name); }
 const cjk = s => /[一-鿿]/.test(s);
 const both = (o, label) => LANGS.forEach(l => assert.ok(o && typeof o[l] === 'string' && o[l].trim(), label + ' ' + l));
 const ready = C.SCHOOLS.filter(s => s.ready);
+const D = C.SCHOOLS[0];
 
-test('two schools: Doan Thi Diem (ready) and Taren (coming soon)', () => {
+test('two schools, both with real clubs: Doan Thi Diem and Taren', () => {
   assert.deepStrictEqual(C.SCHOOLS.map(s => s.id), ['dtd', 'taren']);
-  assert.deepStrictEqual(C.SCHOOLS.map(s => s.ready), [true, false]);
-  both(C.SCHOOLS[1].soon, 'taren soon');
+  assert.deepStrictEqual(C.SCHOOLS.map(s => s.ready), [true, true]);
+});
+
+test('Taren: the 7 clubs, Friday 16:05-17:00, register through the Student Affairs Office, different places', () => {
+  const t = C.SCHOOLS[1], all = JSON.stringify(t);
+  assert.deepStrictEqual([].concat(...t.groups.map(g => g.clubs.en)).sort(),
+    ['Ball Sports Club', 'Board Game Club', 'Dance Club', 'Science Experiment Club', 'Scout Club', 'Vietnamese Culture Club', 'Weightlifting Club']);
+  assert.deepStrictEqual([].concat(...t.groups.map(g => g.clubs['zh-TW'])).length, 7);
+  assert.ok(/16:05–17:00/.test(all) && /Student Affairs Office/.test(all) && /different places/i.test(all));
+  assert.ok(/learn science through hands-on experiments/.test(all));
+  [t.name, t.course, t.intro, t.source, t.trial, ...t.how, ...t.know, ...t.quick].forEach((o, i) => { both(o, 'taren text ' + i); assert.ok(cjk(o['zh-TW']) || /^[\d:–]+$/.test(o['zh-TW']), 'zh ' + i); });
+  assert.strictEqual(t.how.length, 3); assert.strictEqual(t.quick.length, 3);
+  assert.ok(!t.campuses[0].contacts && !t.campuses[0].forms, 'no invented phone numbers or forms for Taren');
 });
 
 test('Doan Thi Diem: 4 groups with clubs, same number of clubs in EN and zh-TW', () => {

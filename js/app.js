@@ -112,16 +112,18 @@
       '<button class="btn" data-act="go' + n + '">' + t('btn.go') + '</button></div></section>';
   }
 
-  // Registration help for ONE campus of Doan Thi Diem (forms to fill in and teachers to call). Data in clubs.js.
-  function campusBox(id) {
-    var c = CL.SCHOOLS[0].campuses.filter(function (x) { return x.id === id; })[0];
-    if (!c) return '';
-    return '<div class="panel left regbox" id="regbox"><h2>📝 ' + t('hb.reg.title', { campus: L(c.name) }) + '</h2>' +
-      '<p class="small">📍 ' + L(c.where) + '</p><ol class="how"><li>' + t('hb.reg.1') + '</li><li>' + t('hb.reg.2') + '</li><li>' + t('hb.reg.3') + '</li></ol>' +
-      '<p class="small">' + t('clubs.forms.hint') + '</p><ul class="clist">' + c.forms[S.lang].map(function (f) { return '<li>' + f + '</li>'; }).join('') + '</ul>' +
-      '<p class="small"><b>☎️ ' + t('clubs.call') + '</b></p><ul class="clist">' +
-      c.contacts.map(function (k) { return '<li>' + L(k.who) + ': <b>' + k.phone + '</b></li>'; }).join('') + '</ul>' +
-      '<button class="ghost" data-act="clubs">' + t('hb.reg.all') + '</button></div>';
+  // Registration help for the place the student chose (Taren, or one campus of Doan Thi Diem). Data in clubs.js.
+  function placeBox(id) {
+    var pl = HB.PLACES.filter(function (x) { return x.id === id; })[0];
+    if (!pl) return '';
+    var sc = CL.SCHOOLS.filter(function (x) { return x.id === pl.school; })[0];
+    var c = sc.campuses.filter(function (x) { return x.id === id; })[0] || sc.campuses[0];
+    return '<div class="panel left regbox" id="regbox"><h2>📝 ' + t('hb.reg.title', { campus: L(pl.name) }) + '</h2>' +
+      '<p class="small">📍 ' + L(c.where) + '</p><ol class="how">' + sc.quick.map(function (x) { return '<li>' + L(x) + '</li>'; }).join('') + '</ol>' +
+      (c.forms ? '<p class="small">' + t('clubs.forms.hint') + '</p><ul class="clist">' + c.forms[S.lang].map(function (f) { return '<li>' + f + '</li>'; }).join('') + '</ul>' : '') +
+      (c.contacts ? '<p class="small"><b>☎️ ' + t('clubs.call') + '</b></p><ul class="clist">' +
+        c.contacts.map(function (k) { return '<li>' + L(k.who) + ': <b>' + k.phone + '</b></li>'; }).join('') + '</ul>' : '') +
+      '<button class="ghost" data-act="c-open" data-id="' + sc.id + '">' + t('hb.reg.all') + '</button></div>';
   }
 
   // ---- Reconnect: School clubs directory (data in clubs.js) ----
@@ -138,20 +140,20 @@
         '<div class="panel left"><h2>' + t('clubs.groups') + '</h2><div class="cgroups">' + sc.groups.map(function (g) {
           return '<div class="cgroup"><h3><span aria-hidden="true">' + g.e + '</span> ' + L(g.name) + '</h3><ul class="clist">' +
             g.clubs[S.lang].map(function (c) { return '<li>' + c + '</li>'; }).join('') + '</ul></div>';
-        }).join('') + '</div><p class="small">' + L(sc.more) + '</p></div>' +
+        }).join('') + '</div>' + (sc.more ? '<p class="small">' + L(sc.more) + '</p>' : '') + '</div>' +
         '<div class="panel left"><h2>🗓️ ' + t('clubs.when') + '</h2><ul class="clist">' + sc.slots.map(function (x) {
           return '<li><span aria-hidden="true">' + x.e + '</span> <b>' + L(x.name) + '</b>: ' + L(x.when) + '</li>'; }).join('') + '</ul>' +
         '<h3>📍 ' + t('clubs.where') + '</h3><ul class="clist">' + sc.campuses.map(function (c) {
           return '<li><b>' + L(c.name) + '</b>: ' + L(c.where) + '</li>'; }).join('') + '</ul></div>' +
         '<div class="panel left"><h2>✅ ' + t('clubs.how') + '</h2><ol class="how">' + sc.how.map(function (x) { return '<li>' + L(x) + '</li>'; }).join('') + '</ol></div>' +
-        '<div class="panel left"><h2>📝 ' + t('clubs.forms') + '</h2><div class="cgroups">' + sc.campuses.map(function (c) {
+        (sc.campuses[0].forms ? '<div class="panel left"><h2>📝 ' + t('clubs.forms') + '</h2><div class="cgroups">' + sc.campuses.map(function (c) {
           return '<div class="cgroup"><h3>' + L(c.name) + '</h3><p class="small">' + t('clubs.forms.hint') + '</p><ul class="clist">' +
             c.forms[S.lang].map(function (f) { return '<li>' + f + '</li>'; }).join('') + '</ul>' +
             '<p class="small"><b>☎️ ' + t('clubs.call') + '</b></p><ul class="clist">' +
             c.contacts.map(function (k) { return '<li>' + L(k.who) + ': <b>' + k.phone + '</b></li>'; }).join('') + '</ul></div>';
-        }).join('') + '</div></div>' +
+        }).join('') + '</div></div>' : '') +
         '<div class="panel left safecard"><h2>💡 ' + t('clubs.know') + '</h2><ul class="clist">' + sc.know.map(function (x) { return '<li>' + L(x) + '</li>'; }).join('') + '</ul></div>' +
-        '<p class="src">' + L(sc.source) + '</p><p class="disclaimer">' + t('clubs.trial') + '</p>';
+        '<p class="src">' + L(sc.source) + '</p><p class="disclaimer">' + (sc.trial ? L(sc.trial) : t('clubs.trial')) + '</p>';
     }
     return html + '<div class="row"><button class="ghost" data-act="open2">' + t('clubs.back') + '</button>' +
       '<button class="btn" data-act="go2">' + t('btn.go') + '</button></div></section>';
@@ -175,21 +177,21 @@
   function renderHobby() {
     var h = S.hobby, html = '<section class="page wide hobby">' + hobbyHeader(h.step);
     if (h.step === 1) {
-      var full = h.interests.length >= HB.MAX_INTERESTS;
-      html += '<h1>' + t('hb.q1') + '</h1><p class="small">' + t('hb.q1.hint') + '</p><div class="pickgrid">' +
-        HB.INTERESTS.map(function (x) {
+      html += '<h1>' + t('hb.q1') + '</h1><p class="small">' + t('hb.q1.hint') + '</p><div class="pickgrid three-picks">' +
+        HB.PLACES.map(function (x) { return pickButton('h-campus', x, h.campus === x.id, 0, false); }).join('') + '</div>' +
+        '<div class="row"><button class="ghost" data-act="h-back">' + t('hb.back') + '</button>' +
+        '<button class="btn" data-act="h-next"' + (h.campus ? '' : ' disabled') + '>' + t('hb.next') + '</button></div>';
+    } else if (h.step === 2) {
+      var full = h.interests.length >= HB.MAX_INTERESTS, here = HB.interestsAt(h.campus);
+      html += '<h1>' + t('hb.q2') + '</h1><p class="small">' + t('hb.q2.hint') + '</p><div class="pickgrid">' +
+        HB.INTERESTS.filter(function (x) { return here.indexOf(x.id) !== -1; }).map(function (x) {
           var pos = h.interests.indexOf(x.id);
           return pickButton('h-int', x, pos !== -1, pos + 1, pos === -1 && full);
         }).join('') + '</div><p class="hcount" aria-live="polite">' + (full ? t('hb.max') : t('hb.count', { n: h.interests.length })) + '</p>' +
         '<div class="row"><button class="ghost" data-act="h-back">' + t('hb.back') + '</button>' +
-        '<button class="btn" data-act="h-next"' + (h.interests.length ? '' : ' disabled') + '>' + t('hb.next') + '</button></div>';
-    } else if (h.step === 2) {
-      html += '<h1>' + t('hb.q2') + '</h1><p class="small">' + t('hb.q2.hint') + '</p><div class="pickgrid two-picks">' +
-        HB.CAMPUSES.map(function (x) { return pickButton('h-campus', x, h.campus === x.id, 0, false); }).join('') + '</div>' +
-        '<div class="row"><button class="ghost" data-act="h-back">' + t('hb.back') + '</button>' +
-        '<button class="btn" data-act="h-see"' + (h.campus ? '' : ' disabled') + '>' + t('hb.see') + '</button></div>';
+        '<button class="btn" data-act="h-see"' + (h.interests.length ? '' : ' disabled') + '>' + t('hb.see') + '</button></div>';
     } else {
-      var res = HB.recommend(h.interests), joined = null;
+      var res = HB.recommend(h.interests, h.campus), joined = null;
       html += '<h1>' + t('hb.q3') + '</h1>';
       res.forEach(function (r) { if (r.activity.id === h.joined) joined = r.activity; });
       if (joined) {
@@ -198,13 +200,13 @@
       }
       html += '<div class="matches">' + res.map(function (r) {
         var a = r.activity, chosen = a.id === h.joined;
-        var why = r.pinned ? t('hb.why.club') : t('hb.why.match', { what: r.interests.map(nameOf(HB.INTERESTS)).join(', ') });
+        var why = r.pinned ? t('hb.why.club') : (r.interests.length ? t('hb.why.match', { what: r.interests.map(nameOf(HB.INTERESTS)).join(', ') }) : t('hb.why.other'));
         return '<article class="match' + (r.pinned ? ' pinned' : '') + '">' + (r.pinned ? '<span class="pinbadge">' + t('hb.pinned') + '</span>' : '') +
           '<span class="me" aria-hidden="true">' + a.e + '</span><h2>' + L(a.name) + '</h2><p>' + L(a.what) + '</p>' +
           '<p>🗓️ ' + L(a.when) + '</p><p class="why">' + why + '</p>' +
           '<button class="btn" data-act="h-join" data-id="' + a.id + '" aria-pressed="' + chosen + '">' + (chosen ? t('hb.chosen') : t('hb.join')) + '</button></article>';
       }).join('') + '</div>' +
-      campusBox(h.campus) + '<p class="disclaimer">' + t('hb.sample') + '</p>' +
+      placeBox(h.campus) + '<p class="disclaimer">' + t('hb.sample') + '</p>' +
       '<div class="row"><button class="ghost" data-act="h-back">' + t('hb.back') + '</button>' +
       '<button class="ghost" data-act="h-again">' + t('hb.again') + '</button></div>';
     }
@@ -572,6 +574,7 @@
     else if (a === 'go1') goto('start');
     else if (a === 'open2') goto('about2');
     else if (a === 'clubs') goto('clubs');
+    else if (a === 'c-open') { clubSchool = el.dataset.id; goto('clubs'); }
     else if (a === 'c-school') { clubSchool = el.dataset.id; redrawKeepFocus('[data-act="c-school"][data-id="' + clubSchool + '"]'); }
     else if (a === 'open3') goto('about3');
     else if (a === 'guide') goto('guide');
@@ -583,9 +586,9 @@
     else if (a === 'b-q') { S.buddy.q = el.dataset.id; redrawKeepFocus('[data-act="b-q"][data-id="' + el.dataset.id + '"]'); }
     else if (a === 'b-felt') { S.buddy.felt = el.dataset.id; redrawKeepFocus('[data-act="b-felt"][data-id="' + el.dataset.id + '"]'); }
     else if (a === 'h-int') { toggle(S.hobby.interests, el.dataset.id, HB.MAX_INTERESTS); redrawKeepFocus('[data-act="h-int"][data-id="' + el.dataset.id + '"]'); }
-    else if (a === 'h-campus') { S.hobby.campus = el.dataset.id; redrawKeepFocus('[data-act="h-campus"][data-id="' + el.dataset.id + '"]'); }
-    else if (a === 'h-next') { if (S.hobby.interests.length) { S.hobby.step = 2; goto('hobby'); } }
-    else if (a === 'h-see') { if (S.hobby.campus) { S.hobby.step = 3; S.hobby.joined = null; goto('hobby'); } }
+    else if (a === 'h-campus') { if (S.hobby.campus !== el.dataset.id) S.hobby.interests = []; S.hobby.campus = el.dataset.id; redrawKeepFocus('[data-act="h-campus"][data-id="' + el.dataset.id + '"]'); }
+    else if (a === 'h-next') { if (S.hobby.campus) { S.hobby.step = 2; goto('hobby'); } }
+    else if (a === 'h-see') { if (S.hobby.interests.length) { S.hobby.step = 3; S.hobby.joined = null; goto('hobby'); } }
     else if (a === 'h-back') { if (S.hobby.step > 1) { S.hobby.step -= 1; goto('hobby'); } else goto('about2'); }
     else if (a === 'h-join') { S.hobby.joined = el.dataset.id; redrawKeepFocus('#joined'); }
     else if (a === 'learn') { S.card = 0; goto('learn'); }
