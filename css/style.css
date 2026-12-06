@@ -69,8 +69,6 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outlin
 .panel h2 { font-size: 1rem; margin: 0 0 .6rem; }
 .mrow { display: grid; grid-template-columns: 1fr 3rem; gap: .1rem .5rem; margin-bottom: .55rem; font-size: .85rem; font-weight: 700; }
 .mpct { text-align: right; }
-.mrow.wide { grid-template-columns: 1fr 5.5rem; }
-.mrow.ismax { color: var(--accent); }
 .panel .small { font-size: .85rem; color: var(--muted); margin: 0 0 .7rem; }
 .mcompare { border-radius: 14px; padding: .7rem .9rem; margin: 0 0 1rem; font-weight: 600; background: #eef3ff; border: 2px solid var(--line); }
 .mcompare.diff { background: #fff4d6; border-color: #f0c55b; }
@@ -347,3 +345,14 @@ h1, h2, h3, .brand, .big, .btn, .chip, .tile .tt {
 .clubs .src { font-size: .85rem; color: #5b5675; } .clubs h3 { margin: .6rem 0 .1rem; }
 @media (max-width: 560px) { .cgroups { grid-template-columns: 1fr; } }
 .pickgrid.three-picks { grid-template-columns: repeat(3, minmax(0, 14rem)); justify-content: center; } @media (max-width: 700px) { .pickgrid.three-picks { grid-template-columns: 1fr; } }
+
+/* Mirror Check table (Grade 6 friendly): big answers, one small table, the best number in each column is highlighted */
+.mirror-grid .mirror-frame { margin-bottom: 0; text-align: center; }
+.mtable { border-collapse: collapse; margin: 0 auto 1rem; width: min(100%, 40rem); background: var(--card); border: 2px solid var(--line); border-radius: 14px; overflow: hidden; }
+.mtable th, .mtable td { padding: .55rem .7rem; border-bottom: 1px solid var(--line); text-align: center; font-size: .95rem; }
+.mtable thead th { background: #f1edff; font-size: .85rem; }
+.mtable tbody th { text-align: left; font-weight: 700; }
+.mtable td { font-size: 1.15rem; font-weight: 800; }
+.mtable td.best { background: #fff1c2; }
+.mtable .dotc { display: inline-block; width: .8rem; height: .8rem; border-radius: 50%; margin-right: .5rem; vertical-align: middle; }
+.mtable + .small { text-align: center; color: var(--muted); font-size: .85rem; margin: 0 0 1rem; }

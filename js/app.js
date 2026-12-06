@@ -388,33 +388,31 @@
       '<p class="disclaimer">' + t('disclaimer') + '</p></aside>';
   }
 
-  // Mirror Check shows TWO different things side by side, so they are never mixed up:
-  // (1) what the player DID (points per topic) and (2) what the feed SHOWED (share of the last 10 posts).
+  // Mirror Check for Grade 6: two plain answers, one sentence that says same / different, and one small table.
+  //   "You chose most" = the topic with the most points (what the player DID);
+  //   "The feed showed you most" = the topic with the most posts among the last 10 shown.
   function renderMirror() {
     var g = S.game, mix = M.mix(g), top = M.mirror(g), known = g.scores[top] > 0;
-    var maxPts = Math.max.apply(null, M.TOPICS.map(function (id) { return g.scores[id]; }));
-    var did = M.TOPICS.map(function (id) {
-      var pts = Math.round(g.scores[id]), w = maxPts > 0 ? Math.round(Math.max(0, g.scores[id]) / maxPts * 100) : 0;
-      return '<div class="mrow wide' + (known && id === top ? ' ismax' : '') + '"><span>' + (known && id === top ? '⭐ ' : '') + topicName(id) + '</span>' +
-        '<span class="mpct">' + t('mirror.pts', { n: (pts > 0 ? '+' : '') + pts }) + '</span>' +
-        '<div class="track"><div class="fill tp-' + id + '" style="width:' + w + '%"></div></div></div>';
-    }).join('');
-    var shown = M.TOPICS.map(function (id) {
-      var pct = Math.round(mix[id]);
-      return '<div class="mrow wide"><span>' + topicName(id) + '</span><span class="mpct">' + pct + '%</span>' +
-        '<div class="track"><div class="fill tp-' + id + '" style="width:' + pct + '%"></div></div></div>';
-    }).join('');
     var maxMix = Math.max.apply(null, M.TOPICS.map(function (id) { return mix[id]; }));
     var topShown = M.TOPICS.filter(function (id) { return mix[id] === maxMix; });
-    var compare = !known ? '' : topShown.indexOf(top) !== -1
-      ? '<p class="mcompare same">' + t('mirror.same') + '</p>'
+    var even = topShown.length >= 3;
+    var maxPts = Math.max.apply(null, M.TOPICS.map(function (id) { return g.scores[id]; }));
+    var verdict = !known ? '' : even ? '<p class="mcompare same">' + t('mirror.evenv') + '</p>'
+      : topShown.indexOf(top) !== -1 ? '<p class="mcompare same">' + t('mirror.same') + '</p>'
       : '<p class="mcompare diff">' + t('mirror.diff', { a: topicName(top), b: topicName(topShown[0]) }) + '</p>';
+    var rows = M.TOPICS.map(function (id) {
+      var pts = Math.round(g.scores[id]), n = Math.round(mix[id] / 10);
+      return '<tr><th scope="row"><span class="dotc tp-' + id + '" aria-hidden="true"></span>' + topicName(id) + '</th>' +
+        '<td class="' + (known && g.scores[id] === maxPts ? 'best' : '') + '">' + (pts > 0 ? '+' : '') + pts + '</td>' +
+        '<td class="' + (mix[id] === maxMix ? 'best' : '') + '">' + n + '</td></tr>';
+    }).join('');
     return '<section class="page wide"><h1>' + t('mirror.title') + '</h1>' +
       '<div class="mirror-grid">' +
-      '<div class="panel"><h2>' + t('mirror.did.title') + '</h2><p class="small">' + t('mirror.did.sub') + '</p>' + did + '</div>' +
-      '<div class="panel"><h2>' + t('mirror.shown.title') + '</h2><p class="small">' + t('mirror.shown.sub') + '</p>' + shown + '</div></div>' +
-      '<div class="mirror-frame' + (known ? ' tint-' + top : '') + '"><p>' + (known ? t('mirror.care') : t('mirror.unknown')) + '</p>' +
-      (known ? '<p class="mirror-topic">' + topicName(top) + '</p>' : '') + '</div>' + compare +
+      '<div class="mirror-frame' + (known ? ' tint-' + top : '') + '"><p>' + t('mirror.a.title') + '</p><p class="mirror-topic">' + (known ? topicName(top) : t('mirror.unknown')) + '</p></div>' +
+      '<div class="mirror-frame"><p>' + t('mirror.b.title') + '</p><p class="mirror-topic">' + (even ? t('mirror.even') : topicName(topShown[0])) + '</p></div></div>' +
+      verdict +
+      '<table class="mtable"><thead><tr><th scope="col">' + t('mirror.table.topic') + '</th><th scope="col">' + t('mirror.table.did') + '</th><th scope="col">' + t('mirror.table.shown') + '</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+      '<p class="small">' + t('mirror.legend') + '</p>' +
       '<p class="question">' + t('mirror.question') + '</p>' +
       '<ul class="qs"><li>' + t('mirror.q1') + '</li><li>' + t('mirror.q2') + '</li></ul>' +
       '<div class="row"><button class="btn" data-act="challenge">' + t('btn.challenge') + '</button>' +
