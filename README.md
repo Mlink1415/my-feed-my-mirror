@@ -44,7 +44,7 @@ python3 tools/build_offline.py && python3 tests/run_browser_audit.py --offline  
 - No login, no accounts, no names, no analytics, no cookies.
 - Nothing is saved: no `localStorage`, `sessionStorage` or IndexedDB. All state is in memory.
 - No network requests: no `fetch`, no CDN, no external fonts or images.
-- Every post is **fictional**. No photos of people, no real names, creators or brands. Pictures are emoji, except 25 AI-made pictures (pets, food, rooms, science, selfies, clubs) kept inside `js/photos.js`; their "Behind the post" says they were made by AI.
+- Every post is **fictional**. No photos of people, no real names, creators or brands. Pictures are emoji, except 25 AI-made pictures (pets, food, rooms, science, selfies, clubs) kept inside `js/photos.js`; their "Behind the post" says they were made by AI. The Start screen says the same: the people and pictures are fictional, made by AI, not real people and not copied from anyone.
 - Appearance posts stay gentle: no body size or weight, diets or insults.
 
 **Review of the current version (screenshots, checks, open points):** `review/index.html`, online at https://mlink1415.github.io/my-feed-my-mirror/review/
