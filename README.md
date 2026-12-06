@@ -32,6 +32,7 @@ To run the tests (needs Node.js, nothing else to install):
 node tests/algorithm.test.js
 node tests/hobby.test.js
 node tests/buddy.test.js
+node tests/quiz.test.js
 node tests/i18n.test.js
 python3 tests/run_browser_audit.py             # robot clicks every screen (needs Google Chrome)
 python3 tools/build_offline.py && python3 tests/run_browser_audit.py --offline   # the one-file copy, no network
@@ -57,8 +58,9 @@ The app opens on a **Home** screen with three cards and an **About Beyonda & how
 
 ## The screens of My Feed, My Mirror
 
-1. **Start**: Learn first / Play.
+1. **Start**: Learn first / Quiz time / Play.
 2. **Learn**: 6 cards on how real recommendation systems work. Each card shows its source.
+2b. **Quiz time**: 12 multiple-choice questions in 4 topics (What is an algorithm? · How does it work? · Why is it hard to put the phone down? · Good, not so good, and what can we do?). After **Check**, every answer has a reason and a source page. No timer, no streak, no ranking, nothing saved. The questions are simplified by students from the JRC report below (CC BY 4.0).
 3. **Feed**: one post at a time. Buttons 👀 Keep watching, ❤️ Like, 🔁 Share, ⏭️ Skip, 🚫 Not interested. A live **feed mix meter**. Links to **Why am I seeing this?** and **Behind the post**.
 4. **Mirror Check** (after 10 actions): what the feed thinks you care about most.
 5. **Rewrite Challenge**: start from a drifted feed and rebalance it in 12 actions. The result code (for example `WIN-7` or `TRY-12`) is shown so a facilitator can write it on paper. Nothing is stored.
@@ -90,11 +92,13 @@ js/content.js         the 40 fictional posts, EN + zh-TW
 js/algorithm.js       the teaching model (no DOM; also runs in Node)
 js/hobby.js           Hobby Recommendation: interests, free times, SAMPLE activities, matching rules (no DOM)
 js/buddy.js           AI Buddy: STEM questions with pre-written answers, reflection choices (no DOM)
+js/quiz.js            Quiz time: the 12 questions, reasons, sources and rules (no DOM)
 tools/build_offline.py  builds my-feed-my-mirror-offline.html (+ .zip): everything in one file
 js/app.js             screens, buttons, drawing
-tests/*.test.js (algorithm, hobby, buddy, i18n), browser-audit.html (+ run_browser_audit.py [--offline])
+tests/*.test.js (algorithm, hobby, buddy, quiz, i18n), browser-audit.html (+ run_browser_audit.py [--offline])
 RULES.md              "Our algorithm rules" (under 250 words)
 CONTENT-REVIEW.md     checklist for a teacher to review every post
+QUIZ-DRAFT.md         the 12 Quiz time questions with sources and page numbers, for review
 ```
 
 ## Content notes
@@ -111,6 +115,8 @@ The Learn screen states only these facts. Platform descriptions are what the com
 - TikTok Newsroom, "How TikTok recommends videos #ForYou" (June 2020): https://newsroom.tiktok.com/how-tiktok-recommends-videos-for-you?lang=en
 - YouTube Help, "How YouTube recommendations work": https://support.google.com/youtube/answer/16089387?hl=en
 - Taiwan Ministry of Education, K-12 Education Administration news, 26 Oct 2026, 「走進學生生活日常 深耕媒體素養教育」: https://www.moe.gov.tw/News_Content.aspx?n=9E7AC85F1954DDA8&s=460ADCA7F6C10978&sms=169B8E91BB75571F
+
+- European Commission, Joint Research Centre, "Addictive online design" (Publications Office of the European Union, 2026), JRC148512, doi:10.2760/9900781, licence CC BY 4.0. Used for Quiz time (simplified by students): https://data.europa.eu/doi/10.2760/9900781
 
 The links above are plain text for teachers to check. The app itself never opens or loads them.
 

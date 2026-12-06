@@ -475,6 +475,7 @@ h1, h2, h3, .brand, .big, .btn, .chip, .tile .tt {
       'quiz.step': 'Question {n} of {total}',
       'quiz.topic': 'Topic {n} of 4',
       'quiz.begin': 'Start these questions',
+      'quiz.exit': 'Back',
       'quiz.pick': 'Pick an answer, then press Check.',
       'quiz.check': 'Check',
       'quiz.next': 'Next question',
@@ -714,6 +715,7 @@ h1, h2, h3, .brand, .big, .btn, .chip, .tile .tt {
       'quiz.step': '第 {n} 題，共 {total} 題',
       'quiz.topic': '主題 {n} / 4',
       'quiz.begin': '開始這幾題',
+      'quiz.exit': '返回',
       'quiz.pick': '選一個答案，再按「檢查」。',
       'quiz.check': '檢查',
       'quiz.next': '下一題',
@@ -2048,7 +2050,7 @@ h1, h2, h3, .brand, .big, .btn, .chip, .tile .tt {
     if (step.type === 'intro') {
       return '<section class="page wide quiz"><p class="step">' + t('btn.quiz') + ' · ' + t('quiz.topic', { n: tn }) + '</p>' + dots +
         '<div class="hero" aria-hidden="true">' + topic.e + '</div><h1>' + L(topic.name) + '</h1><p class="lead">' + L(topic.intro) + '</p>' +
-        '<div class="row"><button class="ghost" data-act="q-exit">' + t('btn.back') + '</button>' +
+        '<div class="row"><button class="ghost" data-act="q-exit">' + t('quiz.exit') + '</button>' +
         '<button class="btn" data-act="q-begin">' + t('quiz.begin') + ' →</button></div></section>';
     }
 
@@ -2072,7 +2074,7 @@ h1, h2, h3, .brand, .big, .btn, .chip, .tile .tt {
     return '<section class="page wide quiz"><p class="step">' + t('btn.quiz') + ' · ' + t('quiz.step', { n: answered + 1, total: total }) + '</p>' + dots +
       '<div class="qcard"><p class="qtopic"><span aria-hidden="true">' + topic.e + '</span> ' + L(topic.name) + '</p><h1 class="qtext">' + L(q.q) + '</h1>' +
       '<div class="qopts">' + opts + '</div>' + (z.checked ? '' : '<p class="small qhint">' + t('quiz.pick') + '</p>') + fb + '</div>' +
-      '<div class="row"><button class="ghost" data-act="q-exit">' + t('btn.back') + '</button>' + action + '</div></section>';
+      '<div class="row"><button class="ghost" data-act="q-exit">' + t('quiz.exit') + '</button>' + action + '</div></section>';
   }
 
   function renderQuizResult() {

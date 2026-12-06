@@ -281,7 +281,7 @@
     if (step.type === 'intro') {
       return '<section class="page wide quiz"><p class="step">' + t('btn.quiz') + ' · ' + t('quiz.topic', { n: tn }) + '</p>' + dots +
         '<div class="hero" aria-hidden="true">' + topic.e + '</div><h1>' + L(topic.name) + '</h1><p class="lead">' + L(topic.intro) + '</p>' +
-        '<div class="row"><button class="ghost" data-act="q-exit">' + t('btn.back') + '</button>' +
+        '<div class="row"><button class="ghost" data-act="q-exit">' + t('quiz.exit') + '</button>' +
         '<button class="btn" data-act="q-begin">' + t('quiz.begin') + ' →</button></div></section>';
     }
 
@@ -305,7 +305,7 @@
     return '<section class="page wide quiz"><p class="step">' + t('btn.quiz') + ' · ' + t('quiz.step', { n: answered + 1, total: total }) + '</p>' + dots +
       '<div class="qcard"><p class="qtopic"><span aria-hidden="true">' + topic.e + '</span> ' + L(topic.name) + '</p><h1 class="qtext">' + L(q.q) + '</h1>' +
       '<div class="qopts">' + opts + '</div>' + (z.checked ? '' : '<p class="small qhint">' + t('quiz.pick') + '</p>') + fb + '</div>' +
-      '<div class="row"><button class="ghost" data-act="q-exit">' + t('btn.back') + '</button>' + action + '</div></section>';
+      '<div class="row"><button class="ghost" data-act="q-exit">' + t('quiz.exit') + '</button>' + action + '</div></section>';
   }
 
   function renderQuizResult() {
