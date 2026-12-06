@@ -336,3 +336,8 @@ h1, h2, h3, .brand, .big, .btn, .chip, .tile .tt {
 @media (max-width: 520px) { .qtext { font-size: 1.2rem; } .qcard { padding: 1rem; } }
 /* Start screen has 3 buttons now (Learn first, Quiz time, Play): keep them on one row when there is room */
 .start .row .big { padding: 0 1.5rem; margin-top: 1.5rem; }
+/* Reconnect: school clubs */
+.cgroups { display: grid; grid-template-columns: repeat(2, 1fr); gap: .6rem; }
+.cgroup { background: #fff; border: 2px solid var(--line, #e3dcf5); border-radius: 14px; padding: .5rem .8rem; } .cgroup h3 { margin: .1rem 0; font-size: 1.05rem; }
+.clubs .src { font-size: .85rem; color: #5b5675; } .clubs h3 { margin: .6rem 0 .1rem; }
+@media (max-width: 560px) { .cgroups { grid-template-columns: 1fr; } }

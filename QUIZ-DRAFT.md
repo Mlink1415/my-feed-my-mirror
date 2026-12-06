@@ -143,7 +143,7 @@ Trạng thái: **NHÁP, chưa có trong app, chưa có code.** Tiếng Trung (zh
 - B. A second social app on your phone.
 - C. Longer screen time at weekends.
 
-**Why:** The report says this is a *potential* protective factor, not a guarantee. This is the idea behind Beyonda: Hobby Recommendation and the Unplug & Connect Club help you find something real to do.
+**Why:** The report says this is a *potential* protective factor, not a guarantee. This is the idea behind Beyonda: Reconnect and the Unplug & Connect Club help you find something real to do.
 **Source:** JRC 2026, §7.2.2.2, pp.51–52.
 
 ---

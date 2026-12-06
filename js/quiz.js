@@ -175,8 +175,8 @@
         { en: 'A second social app on your phone.', 'zh-TW': '手機裡再多一個社群應用程式。' },
         { en: 'Longer screen time at weekends.', 'zh-TW': '週末更長的螢幕時間。' }],
       correct: 0,
-      why: { en: 'The report says this is a potential protective factor, not a guarantee. This is the idea behind Beyonda: Hobby Recommendation and the Unplug & Connect Club help you find something real to do.',
-             'zh-TW': '報告說這是「可能的」保護因素，不是保證。這正是 Beyonda 的想法：興趣推薦和 Unplug & Connect 社團，幫你找到真正可以做的事。' },
+      why: { en: 'The report says this is a potential protective factor, not a guarantee. This is the idea behind Beyonda: Reconnect and the Unplug & Connect Club help you find something real to do.',
+             'zh-TW': '報告說這是「可能的」保護因素，不是保證。這正是 Beyonda 的想法：Reconnect 和 Unplug & Connect 社團，幫你找到真正可以做的事。' },
       src: { en: 'JRC 2026, §7.2.2.2, pp.51–52.', 'zh-TW': 'JRC 2026，§7.2.2.2，第 51–52 頁。' } }
   ];
 

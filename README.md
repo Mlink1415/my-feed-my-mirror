@@ -33,6 +33,7 @@ node tests/algorithm.test.js
 node tests/hobby.test.js
 node tests/buddy.test.js
 node tests/quiz.test.js
+node tests/clubs.test.js
 node tests/i18n.test.js
 python3 tests/run_browser_audit.py             # robot clicks every screen (needs Google Chrome)
 python3 tools/build_offline.py && python3 tests/run_browser_audit.py --offline   # the one-file copy, no network
@@ -53,7 +54,7 @@ python3 tools/build_offline.py && python3 tests/run_browser_audit.py --offline  
 The app opens on a **Home** screen with three cards and an **About Beyonda & how to use** button:
 
 1. **E-learning Game: My Feed, My Mirror** (Learn · Play): learn how algorithms work and how we use social media so we do not get nudged without noticing. Described below.
-2. **Hobby Recommendation** (Explore · Join): pick what you love and your free time, get 3 matching school corners or clubs. The first is always the Unplug & Connect Club. 
+2. **Reconnect `<8-9-10 Community>`** (was Hobby Recommendation): pick what you love and your free time, get 3 matching sample activities (the first is always the Unplug & Connect Club), and open **School clubs** to see the real clubs of Doan Thi Diem (groups, when they meet, how to join). Taren: coming soon. Trial content from the school's public post; no phone numbers or bank accounts are copied.
 3. **AI Buddy** (Ask · Learn): a STEM question helper (robots, science, coding, algorithms) with pre-written answers. It is not a real AI. 
 
 ## The screens of My Feed, My Mirror
@@ -91,7 +92,8 @@ js/i18n.js            every word the app shows, EN + zh-TW
 js/content.js         the 40 fictional posts, EN + zh-TW
 js/photos.js          the 9 AI-made pictures, inside the file (works offline)
 js/algorithm.js       the teaching model (no DOM; also runs in Node)
-js/hobby.js           Hobby Recommendation: interests, free times, SAMPLE activities, matching rules (no DOM)
+js/clubs.js           Reconnect, School clubs: Doan Thi Diem (trial content), Taren (coming soon) (no DOM)
+js/hobby.js           Reconnect matching: interests, free times, SAMPLE activities, matching rules (no DOM)
 js/buddy.js           AI Buddy: STEM questions with pre-written answers, reflection choices (no DOM)
 js/quiz.js            Quiz time: the 12 questions, reasons, sources and rules (no DOM)
 tools/build_offline.py  builds my-feed-my-mirror-offline.html (+ .zip): everything in one file

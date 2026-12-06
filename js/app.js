@@ -2,12 +2,12 @@
 (function () {
   'use strict';
 
-  var M = window.MFMM, POSTS = window.MFMM_CONTENT.POSTS, I = window.MFMM_I18N, HB = window.BEYONDA_HOBBY, BD = window.BEYONDA_BUDDY, QZ = window.BEYONDA_QUIZ, PH = window.MFMM_PHOTOS || {};
+  var M = window.MFMM, POSTS = window.MFMM_CONTENT.POSTS, I = window.MFMM_I18N, HB = window.BEYONDA_HOBBY, BD = window.BEYONDA_BUDDY, CL = window.BEYONDA_CLUBS, QZ = window.BEYONDA_QUIZ, PH = window.MFMM_PHOTOS || {};
   var ACTIONS = [['watch', '👀'], ['like', '❤️'], ['share', '🔁'], ['skip', '⏭️'], ['notInterested', '🚫']];
   var $app = document.getElementById('app'), $top = document.getElementById('topbar');
 
   // Everything the app remembers lives here, in memory only. Reload = fresh start.
-  // screen is one of: home, guide, about1, about2, about3, hobby, buddy, start, learn, quiz, feed, mirror, challenge, result, end
+  // screen is one of: home, guide, about1, about2, about3, hobby, clubs, buddy, start, learn, quiz, feed, mirror, challenge, result, end
   var S = { lang: 'en', screen: 'home', game: null, current: null, prevMix: null, result: null, card: 0,
             buddy: freshBuddy(),              // AI Buddy: ask or reflect, the topic, the question and the feeling picked
             hobby: freshHobby(),              // Hobby Recommendation: step 1-3, what was picked, what was joined
@@ -38,6 +38,7 @@
     var s = (I[S.lang] && I[S.lang][key]) || I.en[key] || key;
     return s.replace(/\{(\w+)\}/g, function (m, k) { return p && k in p ? p[k] : m; });
   }
+  var clubSchool = 'dtd';
   function freshHobby() { return { step: 1, interests: [], times: [], joined: null }; }
   function freshQuiz() { return { step: 0, picked: null, checked: false, right: 0 }; }
   function freshBuddy() { return { mode: 'ask', topic: 'robotics', q: null, felt: null }; }
@@ -63,7 +64,7 @@
   // ---- drawing ----
   function brandName() {
     if (S.screen === 'home') return t('brand.home');
-    var name = { guide: 'guide.title', about2: 'home.f2.title', about3: 'home.f3.title', hobby: 'home.f2.title',
+    var name = { guide: 'guide.title', about2: 'home.f2.title', about3: 'home.f3.title', hobby: 'home.f2.title', clubs: 'clubs.title',
                  buddy: 'home.f3.title' }[S.screen] || 'app';
     return t('brand.home') + ' · ' + t(name);   // e.g. "Beyonda · My Feed, My Mirror"
   }
@@ -107,7 +108,35 @@
       '<div class="panel left safecard"><h2>' + t(k + 'safe.title') + '</h2><p>' + t(k + 'safe') + '</p></div>' +
       (n === 2 ? '<p class="disclaimer">' + t('hobby.note') + '</p>' : '') +
       '<div class="row"><button class="ghost" data-act="home">' + t('btn.back') + '</button>' +
+      (n === 2 ? '<button class="ghost" data-act="clubs">' + t('btn.clubs') + '</button>' : '') +
       '<button class="btn" data-act="go' + n + '">' + t('btn.go') + '</button></div></section>';
+  }
+
+  // ---- Reconnect: School clubs directory (data in clubs.js) ----
+  function renderClubs() {
+    var sc = CL.SCHOOLS.filter(function (x) { return x.id === clubSchool; })[0];
+    var html = '<section class="page wide clubs"><div class="hero" aria-hidden="true">🏫</div><h1>' + t('clubs.title') + '</h1><p class="lead">' + t('clubs.lead') + '</p>' +
+      '<p class="small">' + t('clubs.pick') + '</p><div class="samples modes">' + CL.SCHOOLS.map(function (x) {
+        return '<button class="chip' + (x.id === clubSchool ? ' on' : '') + '" data-act="c-school" data-id="' + x.id + '" aria-pressed="' + (x.id === clubSchool) + '">' + x.e + ' ' + L(x.name) + '</button>';
+      }).join('') + '</div>';
+    if (!sc.ready) {
+      html += '<div class="panel left"><h2>⏳ ' + t('clubs.soon.title') + '</h2><p>' + L(sc.soon) + '</p></div>';
+    } else {
+      html += '<div class="goalcard"><h2>' + L(sc.name) + '</h2><p><b>' + L(sc.course) + '</b></p><p>' + L(sc.intro) + '</p></div>' +
+        '<div class="panel left"><h2>' + t('clubs.groups') + '</h2><div class="cgroups">' + sc.groups.map(function (g) {
+          return '<div class="cgroup"><h3><span aria-hidden="true">' + g.e + '</span> ' + L(g.name) + '</h3><ul class="clist">' +
+            g.clubs[S.lang].map(function (c) { return '<li>' + c + '</li>'; }).join('') + '</ul></div>';
+        }).join('') + '</div><p class="small">' + L(sc.more) + '</p></div>' +
+        '<div class="panel left"><h2>🗓️ ' + t('clubs.when') + '</h2><ul class="clist">' + sc.slots.map(function (x) {
+          return '<li><span aria-hidden="true">' + x.e + '</span> <b>' + L(x.name) + '</b>: ' + L(x.when) + '</li>'; }).join('') + '</ul>' +
+        '<h3>📍 ' + t('clubs.where') + '</h3><ul class="clist">' + sc.campuses.map(function (c) {
+          return '<li><b>' + L(c.name) + '</b>: ' + L(c.where) + '</li>'; }).join('') + '</ul></div>' +
+        '<div class="panel left"><h2>✅ ' + t('clubs.how') + '</h2><ol class="how">' + sc.how.map(function (x) { return '<li>' + L(x) + '</li>'; }).join('') + '</ol></div>' +
+        '<div class="panel left safecard"><h2>💡 ' + t('clubs.know') + '</h2><ul class="clist">' + sc.know.map(function (x) { return '<li>' + L(x) + '</li>'; }).join('') + '</ul></div>' +
+        '<p class="src">' + L(sc.source) + '</p><p class="disclaimer">' + t('clubs.trial') + '</p>';
+    }
+    return html + '<div class="row"><button class="ghost" data-act="open2">' + t('clubs.back') + '</button>' +
+      '<button class="btn" data-act="go2">' + t('btn.go') + '</button></div></section>';
   }
 
   // ---- Hobby Recommendation: 3 small screens. The matching rules live in hobby.js (tested on their own). ----
@@ -441,7 +470,7 @@
     } else {
       $app.innerHTML = { home: renderHome, guide: renderGuide, about1: renderAbout1, buddy: renderBuddy,
                          about2: function () { return renderFeatureIntro(2); }, about3: function () { return renderFeatureIntro(3); },
-                         hobby: renderHobby,
+                         hobby: renderHobby, clubs: renderClubs,
                          start: renderStart, learn: renderLearn, quiz: renderQuiz,
                          mirror: renderMirror, result: renderResult, end: renderEnd }[S.screen]();
     }
@@ -525,6 +554,8 @@
     else if (a === 'open1') goto('about1');
     else if (a === 'go1') goto('start');
     else if (a === 'open2') goto('about2');
+    else if (a === 'clubs') goto('clubs');
+    else if (a === 'c-school') { clubSchool = el.dataset.id; redrawKeepFocus('[data-act="c-school"][data-id="' + clubSchool + '"]'); }
     else if (a === 'open3') goto('about3');
     else if (a === 'guide') goto('guide');
     else if (a === 'go2' || a === 'h-again') { S.hobby = freshHobby(); goto('hobby'); }

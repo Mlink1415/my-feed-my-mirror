@@ -15,6 +15,7 @@
 <script src="../js/photos.js"></script>
 <script src="../js/algorithm.js"></script>
 <script src="../js/hobby.js"></script>
+<script src="../js/clubs.js"></script>
 <script src="../js/buddy.js"></script>
 <script src="../js/quiz.js"></script>
 <script src="../js/app.js"></script>
@@ -30,7 +31,7 @@ function txt() { return q('#topbar').innerText + ' ' + q('#app').innerText; }
 function snap(name) {
   var t = txt();
   var leaks = (t.match(/\b[a-z]{1,8}\.[a-z0-9]{1,10}(\.[a-z0-9]{1,10}){0,2}\b/g) || []).filter(function (w) {
-    return !/^(www|e\.g|i\.e|index|my-feed|pp?\.\d|jrc\.ec\.europa\.eu|https?:)/.test(w) && !/\.(html|js|css)$/.test(w) && !/^\d/.test(w);
+    return !/^(www|e\.g|i\.e|index|my-feed|pp?\.\d|jrc\.ec\.europa\.eu|https?:|thcs-doanthidiem|edu\.vn)/.test(w) && !/\.(html|js|css)$/.test(w) && !/^\d/.test(w);
   });
   ok(leaks.length === 0, 'no raw i18n keys on "' + name + '" ' + (leaks.length ? JSON.stringify(leaks) : ''));
   ok(!/undefined|NaN|\[object/.test(t), 'no undefined/NaN on "' + name + '"');
@@ -194,6 +195,18 @@ c('[data-lang=' + other + ']'); ok(document.querySelectorAll('.match').length ==
 c('[data-lang=' + LANG + ']');
 c('[data-act=h-again]'); ok(picked('h-int').length === 0 && /1/.test(q('.step').textContent), 'hobby: Start again clears everything');
 c('[data-act=h-back]'); ok(!!q('.goalcard'), 'hobby 1: Back returns to the intro');
+// ---------- Reconnect: School clubs ----------
+c('[data-act=clubs]'); snap('clubs');
+ok(/School clubs|學校社團/.test(q('h1').textContent) && document.activeElement === q('h1'), 'clubs: opens from the intro, focus on the title');
+ok(document.querySelectorAll('.cgroup').length === 4 && /Football|足球/.test(q('.clubs').textContent) && /Young Chefs|小小廚師/.test(q('.clubs').textContent), 'clubs: 4 groups of real clubs');
+ok(/8:00–9:30/.test(q('.clubs').textContent) && /16:30–18:00/.test(q('.clubs').textContent), 'clubs: schedule is shown');
+ok(document.querySelectorAll('.clubs ol.how li').length === 5 && /parent|爸爸媽媽/.test(q('.clubs ol.how').textContent), 'clubs: 5 how-to-join steps, a parent does the form');
+ok(!/forms\.gle|\b0\d{3}[ .]?\d{3}/.test(q('.clubs').textContent) && !q('.clubs a'), 'clubs: no links, no phone numbers on the page');
+ok(!!q('.clubs .disclaimer') && /thcs-doanthidiem/.test(q('.clubs .src').textContent), 'clubs: source and "trial content" note');
+c('[data-act=c-school][data-id=taren]'); ok(!q('.cgroup') && /Taren/.test(q('.clubs').textContent) && document.activeElement === q('[data-act=c-school][data-id=taren]'), 'clubs: Taren shows "coming soon", focus stays');
+c('[data-act=c-school][data-id=dtd]'); c('[data-lang=' + other + ']'); ok(document.querySelectorAll('.cgroup').length === 4, 'clubs: language switch keeps the school');
+c('[data-lang=' + LANG + ']'); c('[data-act=open2]'); ok(!!q('.goalcard') && !q('.clubs'), 'clubs: Back returns to the intro');
+ok(/Reconnect/.test(q('h1').textContent), 'Reconnect: the feature title is the new name');
 c('[data-act=home]');
 
 // ---------- About Beyonda & how to use ----------
