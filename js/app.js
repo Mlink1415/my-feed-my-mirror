@@ -2,15 +2,16 @@
 (function () {
   'use strict';
 
-  var M = window.MFMM, POSTS = window.MFMM_CONTENT.POSTS, I = window.MFMM_I18N, HB = window.BEYONDA_HOBBY, BD = window.BEYONDA_BUDDY;
+  var M = window.MFMM, POSTS = window.MFMM_CONTENT.POSTS, I = window.MFMM_I18N, HB = window.BEYONDA_HOBBY, BD = window.BEYONDA_BUDDY, QZ = window.BEYONDA_QUIZ;
   var ACTIONS = [['watch', '👀'], ['like', '❤️'], ['share', '🔁'], ['skip', '⏭️'], ['notInterested', '🚫']];
   var $app = document.getElementById('app'), $top = document.getElementById('topbar');
 
   // Everything the app remembers lives here, in memory only. Reload = fresh start.
-  // screen is one of: home, guide, about1, about2, about3, hobby, buddy, start, learn, feed, mirror, challenge, result, end
+  // screen is one of: home, guide, about1, about2, about3, hobby, buddy, start, learn, quiz, feed, mirror, challenge, result, end
   var S = { lang: 'en', screen: 'home', game: null, current: null, prevMix: null, result: null, card: 0,
             buddy: freshBuddy(),              // AI Buddy: ask or reflect, the topic, the question and the feeling picked
             hobby: freshHobby(),              // Hobby Recommendation: step 1-3, what was picked, what was joined
+            quiz: freshQuiz(),                // Quiz time: which step, the pick, if it was checked, how many were right
             open: {} };                       // which How-to-use boxes are open
 
   // The Learn cards. Facts come ONLY from the sources below (names stay in English).
@@ -37,6 +38,7 @@
     return s.replace(/\{(\w+)\}/g, function (m, k) { return p && k in p ? p[k] : m; });
   }
   function freshHobby() { return { step: 1, interests: [], times: [], joined: null }; }
+  function freshQuiz() { return { step: 0, picked: null, checked: false, right: 0 }; }
   function freshBuddy() { return { mode: 'ask', topic: 'robotics', q: null, felt: null }; }
 
   // L(text) picks the right language from a { en, 'zh-TW' } pair (for bilingual data files).
@@ -220,7 +222,7 @@
 
   // "About Beyonda & how to use": the loop, then each feature with its steps.
   function renderGuide() {
-    var feats = [[1, '📱🪞', ['about1.how1', 'about1.how2', 'about1.how3']],
+    var feats = [[1, '📱🪞', ['about1.how1', 'about1.howq', 'about1.how2', 'about1.how3']],
                  [2, '🎨⚽', ['hobby.l1', 'hobby.l2', 'hobby.l3']],
                  [3, '🤖🔬', ['buddy2.l1', 'buddy2.l2', 'buddy2.l3']]];
     return '<section class="page wide guidepage"><div class="hero" aria-hidden="true">📖</div><h1>' + t('guide.title') + '</h1>' +
@@ -253,7 +255,7 @@
       '<div class="panel left refs"><h2>' + t('about1.refs.title') + '</h2><p>' + t('about1.refs.intro') + '</p><ul class="clist">' +
       ['ig', 'tt', 'yt', 'moe'].map(function (id) { return '<li><b>' + SRC[id] + '</b>: ' + t('about1.refs.' + id) + '</li>'; }).join('') +
       '</ul><p class="small">' + t('about1.refs.note') + '</p></div>' +
-      '<div class="guide">' + dtl('about1:how', t('ui.how'), olist(['about1.how1', 'about1.how2', 'about1.how3'])) + '</div>' +
+      '<div class="guide">' + dtl('about1:how', t('ui.how'), olist(['about1.how1', 'about1.howq', 'about1.how2', 'about1.how3'])) + '</div>' +
       '<div class="row"><button class="ghost" data-act="home">' + t('btn.back') + '</button>' +
       '<button class="btn" data-act="go1">' + t('btn.go') + '</button></div></section>';
   }
@@ -262,7 +264,60 @@
     return '<section class="start"><div class="hero" aria-hidden="true">📱🪞</div><h1>' + t('app') + '</h1>' +
       '<p class="sub">' + t('subtitle') + '</p><p>' + t('start.line1') + '</p><p>' + t('start.line2') + '</p>' +
       '<div class="row"><button class="big alt" data-act="learn">' + t('btn.learn') + '</button>' +
+      '<button class="big alt" data-act="quiz">🧠 ' + t('btn.quiz') + '</button>' +
       '<button class="big" data-act="play">' + t('btn.play') + '</button></div></section>';
+  }
+
+  // ---- Quiz time: 12 questions in 4 topics. The question bank and its rules live in quiz.js (tested on their own). ----
+  function renderQuiz() {
+    var z = S.quiz, step = QZ.STEPS[z.step];
+    if (!step) return renderQuizResult();
+    var total = QZ.QUESTIONS.length, answered = QZ.STEPS.slice(0, z.step).filter(function (x) { return x.type === 'q'; }).length;
+    var topic = QZ.TOPICS.filter(function (x) { return x.id === (step.topic || QZ.find(step.id).topic); })[0];
+    var tn = QZ.TOPICS.indexOf(topic) + 1;
+    var dots = '<div class="dots" aria-hidden="true">' + QZ.QUESTIONS.map(function (x, i) {
+      return '<span class="dot' + (i < answered || (step.type === 'q' && i === answered) ? ' on' : '') + '"></span>'; }).join('') + '</div>';
+
+    if (step.type === 'intro') {
+      return '<section class="page wide quiz"><p class="step">' + t('btn.quiz') + ' · ' + t('quiz.topic', { n: tn }) + '</p>' + dots +
+        '<div class="hero" aria-hidden="true">' + topic.e + '</div><h1>' + L(topic.name) + '</h1><p class="lead">' + L(topic.intro) + '</p>' +
+        '<div class="row"><button class="ghost" data-act="q-exit">' + t('btn.back') + '</button>' +
+        '<button class="btn" data-act="q-begin">' + t('quiz.begin') + ' →</button></div></section>';
+    }
+
+    var q = QZ.find(step.id), res = z.checked ? QZ.check(q.id, z.picked) : null;
+    var opts = q.options.map(function (o, i) {
+      var cls = 'qopt' + (z.checked ? (i === q.correct ? ' good' : i === z.picked ? ' miss' : '') : (i === z.picked ? ' on' : ''));
+      return '<button class="' + cls + '" data-act="q-pick" data-i="' + i + '" aria-pressed="' + (i === z.picked) + '"' + (z.checked ? ' disabled' : '') + '>' +
+        '<span class="ql" aria-hidden="true">' + 'ABC'.charAt(i) + '</span><span class="qt">' + L(o) + '</span>' +
+        (z.checked && i === q.correct ? '<span class="qm" aria-hidden="true">✓</span>' : '') + '</button>';
+    }).join('');
+    var fb = '';
+    if (res) {
+      fb = '<div class="qfb ' + (res.ok ? 'ok' : 'almost') + '" id="qfb" tabindex="-1" role="status"><h2>' + t(res.ok ? 'quiz.right' : 'quiz.almost') + '</h2>' +
+        (res.ok ? '' : '<p><b>' + t('quiz.best', { a: L(q.options[q.correct]) }) + '</b></p>') +
+        '<p>' + L(q.why) + '</p><p class="qsrc">' + t('source.label') + ' ' + L(q.src) + '</p></div>';
+    }
+    var last = z.step === QZ.STEPS.length - 1;
+    var action = z.checked
+      ? '<button class="btn" data-act="q-next">' + t(last ? 'quiz.seeres' : 'quiz.next') + ' →</button>'
+      : '<button class="btn" data-act="q-check"' + (z.picked === null ? ' disabled' : '') + '>' + t('quiz.check') + '</button>';
+    return '<section class="page wide quiz"><p class="step">' + t('btn.quiz') + ' · ' + t('quiz.step', { n: answered + 1, total: total }) + '</p>' + dots +
+      '<div class="qcard"><p class="qtopic"><span aria-hidden="true">' + topic.e + '</span> ' + L(topic.name) + '</p><h1 class="qtext">' + L(q.q) + '</h1>' +
+      '<div class="qopts">' + opts + '</div>' + (z.checked ? '' : '<p class="small qhint">' + t('quiz.pick') + '</p>') + fb + '</div>' +
+      '<div class="row"><button class="ghost" data-act="q-exit">' + t('btn.back') + '</button>' + action + '</div></section>';
+  }
+
+  function renderQuizResult() {
+    var z = S.quiz, total = QZ.QUESTIONS.length;
+    return '<section class="page wide quiz"><div class="hero" aria-hidden="true">🧠</div><h1>' + t('quiz.res.title') + '</h1>' +
+      '<p class="qscore" aria-live="polite">' + t('quiz.res.score', { n: z.right, total: total }) + '</p>' +
+      '<p class="lead">' + t('quiz.res.' + QZ.verdict(z.right, total)) + '</p><p class="small">' + t('quiz.res.nojudge') + '</p>' +
+      '<div class="panel left srccard"><h2>' + t('quiz.src.title') + '</h2><p>' + t('quiz.src.body') + '</p><p class="small">' + t('quiz.src.note') + '</p></div>' +
+      '<div class="talkbox helpcard"><h3>' + t('bd.help.title') + '</h3><p>' + t('bd.help.body') + '</p><p><b>' + t('bd.help.lines') + '</b></p></div>' +
+      '<div class="row"><button class="ghost" data-act="q-again">' + t('quiz.again') + '</button>' +
+      '<button class="btn" data-act="play">' + t('quiz.toplay') + '</button>' +
+      '<button class="btn" data-act="go2">' + t('end.find') + '</button></div></section>';
   }
 
   function renderLearn() {
@@ -386,7 +441,7 @@
       $app.innerHTML = { home: renderHome, guide: renderGuide, about1: renderAbout1, buddy: renderBuddy,
                          about2: function () { return renderFeatureIntro(2); }, about3: function () { return renderFeatureIntro(3); },
                          hobby: renderHobby,
-                         start: renderStart, learn: renderLearn,
+                         start: renderStart, learn: renderLearn, quiz: renderQuiz,
                          mirror: renderMirror, result: renderResult, end: renderEnd }[S.screen]();
     }
     requestAnimationFrame(function () {   // let the bars slide to their new size
@@ -485,6 +540,14 @@
     else if (a === 'h-back') { if (S.hobby.step > 1) { S.hobby.step -= 1; goto('hobby'); } else goto('about2'); }
     else if (a === 'h-join') { S.hobby.joined = el.dataset.id; redrawKeepFocus('#joined'); }
     else if (a === 'learn') { S.card = 0; goto('learn'); }
+    else if (a === 'quiz' || a === 'q-again') { S.quiz = freshQuiz(); goto('quiz'); window.scrollTo(0, 0); }
+    else if (a === 'q-begin' || a === 'q-next') { S.quiz.step += 1; S.quiz.picked = null; S.quiz.checked = false; goto('quiz'); window.scrollTo(0, 0); }
+    else if (a === 'q-pick') { if (!S.quiz.checked) { S.quiz.picked = +el.dataset.i; redrawKeepFocus('[data-act="q-pick"][data-i="' + el.dataset.i + '"]'); } }
+    else if (a === 'q-check') {
+      var st = QZ.STEPS[S.quiz.step], r = st && st.type === 'q' && S.quiz.picked !== null && !S.quiz.checked ? QZ.check(st.id, S.quiz.picked) : null;
+      if (r) { S.quiz.checked = true; if (r.ok) S.quiz.right += 1; render(); $app.querySelector('#qfb').focus({ preventScroll: true }); }
+    }
+    else if (a === 'q-exit') goto('start');
     else if (a === 'next') learnMove(1);
     else if (a === 'back') learnMove(-1);
     else if (a === 'toplay') startGame();
