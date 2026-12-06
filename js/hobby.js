@@ -1,104 +1,71 @@
-// hobby.js: the "brain" of Hobby Recommendation (Beyonda, Module 2).
+// hobby.js: the "brain" of Reconnect's matching (Beyonda, Module 2).
 // Pure data and functions (no DOM, no network, nothing saved), so Node can test it.
-// SAMPLE LIST: these activities are examples for the ASEP demo. A teacher must approve the real list for each school.
+// The real clubs below are the club names in the school's own public post (Doan Thi Diem, Course 1, 2026-2027).
+// The post does not say which club meets on which day, so we do NOT match by day: we match by interest, and the
+// student picks a campus (the registration forms and contacts are different for each campus).
 // zh-TW draft: must be checked by our Taiwanese teammates
 (function (root) {
   'use strict';
 
-  var IS_SAMPLE_LIST = true;
+  var IS_SAMPLE_LIST = false;
   var MAX_INTERESTS = 3;
   var CLUB_ID = 'club';
 
   var INTERESTS = [
-    { id: 'sports',     e: '⚽', name: { en: 'Sports',      'zh-TW': '運動' } },
-    { id: 'reading',    e: '📚', name: { en: 'Reading',     'zh-TW': '閱讀' } },
-    { id: 'artMusic',   e: '🎨', name: { en: 'Art & music', 'zh-TW': '藝術與音樂' } },
-    { id: 'science',    e: '🔬', name: { en: 'Science',     'zh-TW': '科學' } },
-    { id: 'boardGames', e: '🎲', name: { en: 'Board games', 'zh-TW': '桌遊' } }
+    { id: 'sports',    e: '⚽', name: { en: 'Sports',               'zh-TW': '運動' } },
+    { id: 'science',   e: '🤖', name: { en: 'Science & technology', 'zh-TW': '科學與科技' } },
+    { id: 'art',       e: '🎨', name: { en: 'Arts & creativity',    'zh-TW': '藝術與創作' } },
+    { id: 'languages', e: '🗣️', name: { en: 'Languages',            'zh-TW': '語言' } }
   ];
 
-  var TIMES = [
-    { id: 'lunch', e: '🍱', name: { en: 'Lunch break',  'zh-TW': '午休' } },
-    { id: 'after', e: '🏫', name: { en: 'After school', 'zh-TW': '放學後' } }
+  var CAMPUSES = [
+    { id: 'c1', e: '🏫', name: { en: 'Campus 1', 'zh-TW': '第 1 校區' } },
+    { id: 'c2', e: '🏫', name: { en: 'Campus 2', 'zh-TW': '第 2 校區' } }
   ];
 
-  // The club is first in the list and is always recommended first.
+  var WHEN = { en: 'Saturday morning or an afternoon, with the club teacher. The school’s post gives the day of each club.',
+               'zh-TW': '週六早上或某個下午，由社團老師陪同。學校的公告會寫每個社團的日子。' };
+  var WHAT = {
+    sports:    { en: 'A sports club of the school. Ask the club teacher what you will practise.', 'zh-TW': '學校的運動社團。可以問社團老師會練習什麼。' },
+    science:   { en: 'A science and technology club of the school. Ask the club teacher what you will build or try.', 'zh-TW': '學校的科學與科技社團。可以問社團老師會做什麼、試什麼。' },
+    art:       { en: 'An arts and creativity club of the school. Ask the club teacher what you will make.', 'zh-TW': '學校的藝術與創作社團。可以問社團老師會做什麼作品。' },
+    languages: { en: 'A language club of the school, to practise talking with confidence.', 'zh-TW': '學校的語言社團，練習有自信地開口說。' }
+  };
+  function real(id, e, interest, en, zh) {
+    return { id: id, e: e, interests: [interest], campuses: ['c1', 'c2'], name: { en: en, 'zh-TW': zh }, what: WHAT[interest], when: WHEN };
+  }
+
+  // The club is first in the list and is always recommended first. The STEM corner lives inside the club (never matched on its own).
   var ACTIVITIES = [
-    { id: 'club', e: '🎲🎵', interests: ['boardGames', 'artMusic'], times: ['lunch', 'after'],
+    { id: 'club', e: '🎲🎵', interests: [], campuses: ['c1', 'c2'],
       name: { en: 'Unplug & Connect Club', 'zh-TW': '「Unplug & Connect」社團' },
-      what: { en: 'Weekly, student-led board games and music. Phones away, a welcome buddy, and a short STEM corner.',
-              'zh-TW': '每週一次、由學生帶領的桌遊與音樂社團。手機收起來，有迎新小夥伴，還有簡短的 STEM 角落。' },
-      when: { en: 'Once a week, at lunch break or after school, with a teacher advisor.',
-              'zh-TW': '每週一次，午休或放學後，由指導老師陪同。' } },
-    { id: 'ballgames', e: '⚽', interests: ['sports'], times: ['lunch'],
-      name: { en: 'Lunchtime ball games', 'zh-TW': '午休球類遊戲' },
-      what: { en: 'Friendly football, volleyball or badminton. Everyone can join a team.', 'zh-TW': '友善的足球、排球或羽毛球，每個人都可以加入隊伍。' },
-      when: { en: 'Lunch break, on the school field, with a PE teacher.', 'zh-TW': '午休時間，在學校操場，由體育老師陪同。' } },
-    { id: 'teamsport', e: '🏀', interests: ['sports'], times: ['after'],
-      name: { en: 'After-school sports practice', 'zh-TW': '放學後運動練習' },
-      what: { en: 'Practise basketball or other team sports and learn to play together.', 'zh-TW': '練習籃球或其他團隊運動，學習一起合作。' },
-      when: { en: 'After school, with a coach or PE teacher.', 'zh-TW': '放學後，由教練或體育老師陪同。' } },
-    { id: 'library', e: '📚', interests: ['reading'], times: ['lunch'],
-      name: { en: 'Library reading corner', 'zh-TW': '圖書館閱讀角' },
-      what: { en: 'A quiet corner to read, share a favourite book or find a new one.', 'zh-TW': '一個安靜的角落，可以看書、分享喜歡的書，或找一本新書。' },
-      when: { en: 'Lunch break, in the school library, with the librarian.', 'zh-TW': '午休時間，在學校圖書館，由圖書館老師陪同。' } },
-    { id: 'bookclub', e: '📖', interests: ['reading'], times: ['after'],
-      name: { en: 'Book club', 'zh-TW': '讀書會' },
-      what: { en: 'Read the same story and talk about it together.', 'zh-TW': '一起讀同一個故事，再一起聊聊。' },
-      when: { en: 'After school, once a week, with a teacher.', 'zh-TW': '放學後，每週一次，由老師陪同。' } },
-    { id: 'artcorner', e: '🎨', interests: ['artMusic'], times: ['lunch'],
-      name: { en: 'Art & craft corner', 'zh-TW': '美術手作角' },
-      what: { en: 'Draw, paint or make something with your hands.', 'zh-TW': '畫畫、塗色，或親手做一個作品。' },
-      when: { en: 'Lunch break, in the art room, with an art teacher.', 'zh-TW': '午休時間，在美術教室，由美術老師陪同。' } },
-    { id: 'music', e: '🎤', interests: ['artMusic'], times: ['after'],
-      name: { en: 'Choir or school band', 'zh-TW': '合唱團或學校樂團' },
-      what: { en: 'Sing or play an instrument with others.', 'zh-TW': '和大家一起唱歌或演奏樂器。' },
-      when: { en: 'After school, with a music teacher.', 'zh-TW': '放學後，由音樂老師陪同。' } },
-    { id: 'stemcorner', e: '🔬', interests: ['science'], times: ['lunch'],
+      what: { en: 'Our own weekly, student-led club: games, music and a short STEM corner. Phones away, and a welcome buddy for everyone.',
+              'zh-TW': '我們自己的每週社團，由學生帶領：遊戲、音樂和簡短的 STEM 角落。手機收起來，每個人都有迎新小夥伴。' },
+      when: { en: 'Once a week, with a teacher advisor.', 'zh-TW': '每週一次，由指導老師陪同。' } },
+    { id: 'stemcorner', e: '🔬', interests: [], campuses: ['c1', 'c2'],
       name: { en: 'STEM corner', 'zh-TW': 'STEM 角落' },
-      what: { en: 'Try My Feed, My Mirror and small science experiments with friends.', 'zh-TW': '和朋友一起玩「我的動態，我的鏡子」，做一些小小的科學實驗。' },
-      when: { en: 'Lunch break, in the club or the science room, with a teacher.', 'zh-TW': '午休時間，在社團或自然教室，由老師陪同。' } },
-    { id: 'robotics', e: '🤖', interests: ['science'], times: ['after'],
-      name: { en: 'Science & robotics club', 'zh-TW': '科學與機器人社' },
-      what: { en: 'Build, code and test simple robots and science projects.', 'zh-TW': '一起動手做、寫程式，測試簡單的機器人和科學專題。' },
-      when: { en: 'After school, with a science or IT teacher.', 'zh-TW': '放學後，由自然或資訊老師陪同。' } },
-    { id: 'chess', e: '♟️', interests: ['boardGames'], times: ['lunch'],
-      name: { en: 'Chess & strategy table', 'zh-TW': '棋類與策略遊戲桌' },
-      what: { en: 'Play chess, Chinese chess or strategy games and learn new moves.', 'zh-TW': '下西洋棋、象棋或玩策略遊戲，學習新的下法。' },
-      when: { en: 'Lunch break, in a common space, with a teacher nearby.', 'zh-TW': '午休時間，在公共空間，旁邊有老師。' } },
-    { id: 'puzzles', e: '🧩', interests: ['boardGames', 'science'], times: ['after'],
-      name: { en: 'Puzzle & logic games', 'zh-TW': '拼圖與邏輯遊戲' },
-      what: { en: 'Solve puzzles and logic games as a team.', 'zh-TW': '和隊友一起解拼圖和邏輯遊戲。' },
-      when: { en: 'After school, with a teacher.', 'zh-TW': '放學後，由老師陪同。' } },
-    // Activities that mix two interests, so every interest has at least 2 choices at every time.
-    { id: 'dance', e: '💃', interests: ['sports', 'artMusic'], times: ['lunch'],
-      name: { en: 'Dance & jump rope', 'zh-TW': '舞蹈與跳繩' },
-      what: { en: 'Move to music, learn simple dances or jump rope with friends.', 'zh-TW': '跟著音樂動一動，學簡單的舞步，或和朋友一起跳繩。' },
-      when: { en: 'Lunch break, in the gym, with a PE teacher.', 'zh-TW': '午休時間，在體育館，由體育老師陪同。' } },
-    { id: 'comics', e: '✏️', interests: ['reading', 'artMusic'], times: ['lunch'],
-      name: { en: 'Comic reading & drawing', 'zh-TW': '漫畫閱讀與繪畫' },
-      what: { en: 'Read comics and try drawing your own short comic.', 'zh-TW': '看漫畫，也試著畫一篇自己的短篇漫畫。' },
-      when: { en: 'Lunch break, in the library, with a teacher.', 'zh-TW': '午休時間，在圖書館，由老師陪同。' } },
-    { id: 'quiz', e: '❓', interests: ['science', 'boardGames'], times: ['lunch'],
-      name: { en: 'Science quiz & puzzle table', 'zh-TW': '科學問答與益智桌' },
-      what: { en: 'Answer fun science questions and play quiz games in small teams.', 'zh-TW': '以小組方式回答有趣的科學問題，玩問答遊戲。' },
-      when: { en: 'Lunch break, in the science room, with a teacher.', 'zh-TW': '午休時間，在自然教室，由老師陪同。' } },
-    { id: 'garden', e: '🌱', interests: ['science', 'sports'], times: ['after'],
-      name: { en: 'Gardening & nature club', 'zh-TW': '園藝與自然社' },
-      what: { en: 'Plant, water and watch things grow, and explore nature outdoors.', 'zh-TW': '種植、澆水，觀察植物長大，也到戶外探索大自然。' },
-      when: { en: 'After school, in the school garden, with a teacher.', 'zh-TW': '放學後，在學校花園，由老師陪同。' } },
-    { id: 'writing', e: '📰', interests: ['reading', 'artMusic'], times: ['after'],
-      name: { en: 'Story writing & class newsletter', 'zh-TW': '故事寫作與班級小報' },
-      what: { en: 'Write stories, poems or news for a class newsletter.', 'zh-TW': '寫故事、短詩，或為班級小報寫新聞。' },
-      when: { en: 'After school, with a language teacher.', 'zh-TW': '放學後，由語文老師陪同。' } },
-    { id: 'gamedesign', e: '🛠️', interests: ['boardGames', 'artMusic'], times: ['after'],
-      name: { en: 'Make your own board game', 'zh-TW': '自己設計桌遊' },
-      what: { en: 'Invent rules, draw a board and test your game with friends.', 'zh-TW': '自己發明規則、畫出遊戲板，再和朋友一起試玩。' },
-      when: { en: 'After school, with a teacher.', 'zh-TW': '放學後，由老師陪同。' } }
+      what: { en: 'A corner inside our club: try My Feed, My Mirror and small science experiments with friends.', 'zh-TW': '我們社團裡的一個角落：和朋友一起玩「我的動態，我的鏡子」，做一些小小的科學實驗。' },
+      when: { en: 'During the club, with the teacher advisor.', 'zh-TW': '社團時間，由指導老師陪同。' } },
+    real('football', '⚽', 'sports', 'Football', '足球'),
+    real('basketball', '🏀', 'sports', 'Basketball', '籃球'),
+    real('badminton', '🏸', 'sports', 'Badminton', '羽毛球'),
+    real('pickleball', '🏓', 'sports', 'Pickleball', '匹克球'),
+    real('taekwondo', '🥋', 'sports', 'Taekwondo', '跆拳道'),
+    real('robotics', '🤖', 'science', 'Robotics', '機器人'),
+    real('programming', '💻', 'science', 'Programming', '程式設計'),
+    real('stem', '🧩', 'science', 'STEM', 'STEM'),
+    real('science', '🧪', 'science', 'Science', '科學'),
+    real('painting', '🎨', 'art', 'Painting', '繪畫'),
+    real('fashion', '👗', 'art', 'Fashion design', '服裝設計'),
+    real('dance', '💃', 'art', 'Modern dance', '現代舞'),
+    real('diy', '🛠️', 'art', 'DIY workshop', 'DIY 工坊'),
+    real('chefs', '🍳', 'art', 'Young Chefs', '小小廚師'),
+    real('mindsspeak', '🗣️', 'languages', 'Minds Speak (English communication)', 'Minds Speak（英語溝通）'),
+    real('language2', '🌏', 'languages', 'Second foreign language', '第二外語')
   ];
 
   function ids(list) { var o = {}; list.forEach(function (x) { o[x.id] = true; }); return o; }
-  var KNOWN = { interests: ids(INTERESTS), times: ids(TIMES) };
+  var KNOWN = { interests: ids(INTERESTS), campuses: ids(CAMPUSES) };
 
   // Keep only known ids, no repeats, in the order the student picked them.
   function clean(list, known) {
@@ -112,40 +79,28 @@
 
   function shared(a, list) { return a.filter(function (x) { return list.indexOf(x) !== -1; }); }
 
-  function result(activity, I, T, pinned) {
-    return { activity: activity, pinned: pinned, interests: shared(activity.interests, I), times: shared(activity.times, T) };
-  }
+  function result(activity, I, pinned) { return { activity: activity, pinned: pinned, interests: shared(activity.interests, I) }; }
 
-  // recommend(['reading', 'sports'], ['lunch']) -> 3 results: the club, then one activity for each
-  // interest (in the order picked), then the best remaining match. Same choice, same answer.
-  function recommend(interests, times) {
+  // recommend(['sports', 'languages']) -> 3 results: the club, then real school clubs, taking turns between the
+  // interests in the order the student picked them. Same choice, same answer.
+  function recommend(interests) {
     var I = clean(interests, KNOWN.interests).slice(0, MAX_INTERESTS);
-    var T = clean(times, KNOWN.times);
-    if (!T.length) T = TIMES.map(function (t) { return t.id; });   // no time chosen: any time is fine
-
-    var club = ACTIVITIES[0];
-    var picks = [result(club, I, T, true)], used = {};
-    used[club.id] = true;
-    var atTime = ACTIVITIES.filter(function (a) { return !used[a.id] && shared(a.times, T).length; });
-
-    // 1) one activity for each chosen interest, in the order the student picked them
-    I.forEach(function (i) {
-      if (picks.length >= 3) return;
-      var match = atTime.filter(function (a) { return !used[a.id] && a.interests.indexOf(i) !== -1; })[0];
-      if (match) { used[match.id] = true; picks.push(result(match, I, T, false)); }
-    });
-
-    // 2) fill up to 3: most shared interests first, then the order of the list
-    var rest = atTime.filter(function (a) { return !used[a.id]; })
-      .map(function (a, n) { return { a: a, score: shared(a.interests, I).length, n: n }; })
-      .sort(function (x, y) { return y.score - x.score || x.n - y.n; });
-    for (var k = 0; picks.length < 3 && k < rest.length; k++) picks.push(result(rest[k].a, I, T, false));
-
+    if (!I.length) I = INTERESTS.map(function (x) { return x.id; });   // nothing chosen: take turns over all
+    var picks = [result(ACTIVITIES[0], I, true)], used = {};
+    used[ACTIVITIES[0].id] = true;
+    var pools = I.map(function (i) { return ACTIVITIES.filter(function (a) { return a.interests.indexOf(i) !== -1; }); });
+    for (var round = 0; picks.length < 3 && round < 20; round++) {
+      pools.forEach(function (pool) {
+        if (picks.length >= 3) return;
+        var next = pool.filter(function (a) { return !used[a.id]; })[0];
+        if (next) { used[next.id] = true; picks.push(result(next, I, false)); }
+      });
+    }
     return picks;
   }
 
   var api = { IS_SAMPLE_LIST: IS_SAMPLE_LIST, MAX_INTERESTS: MAX_INTERESTS, CLUB_ID: CLUB_ID,
-              INTERESTS: INTERESTS, TIMES: TIMES, ACTIVITIES: ACTIVITIES, recommend: recommend };
+              INTERESTS: INTERESTS, CAMPUSES: CAMPUSES, ACTIVITIES: ACTIVITIES, recommend: recommend };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.BEYONDA_HOBBY = api;
 })(typeof window !== 'undefined' ? window : this);
