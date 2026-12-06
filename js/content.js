@@ -24,7 +24,7 @@
     // ---- Appearance & Comparison (about half have 2-3 behind facts) ----
     { id: 'ap01', topic: 'appearance', creator: 'LunaGlow', avatarEmoji: '🌙', visual: '🤳✨',
       caption: { en: 'Filter selfie ✨', 'zh-TW': '濾鏡自拍 ✨' },
-      likes: 120000, veryPopular: true, behind: [B.filter, B.retakes, B.light] },
+      likes: 120000, veryPopular: true, behind: [B.filter, B.retakes, B.light, B.ai] },
     { id: 'ap02', topic: 'appearance', creator: 'StyleSprout', avatarEmoji: '🌱', visual: '👗🧥',
       caption: { en: 'Outfit check (take #47)', 'zh-TW': '今日穿搭（第 47 次重拍）' },
       likes: 85000, veryPopular: false, behind: [B.retakes, B.light] },
@@ -120,7 +120,7 @@
       likes: 3300, veryPopular: false, behind: [] },
     { id: 'fr07', topic: 'friends', creator: 'InviteOwl', avatarEmoji: '🦉', visual: '🍱🪑',
       caption: { en: 'I asked a quiet classmate to join our lunch table', 'zh-TW': '我邀請安靜的同學一起坐我們的午餐桌' },
-      likes: 5900, veryPopular: true, behind: [] },
+      likes: 5900, veryPopular: true, behind: [B.ai] },
     { id: 'fr08', topic: 'friends', creator: 'InviteOwl', avatarEmoji: '🦉', visual: '🧤🌳',
       caption: { en: 'Clean-up day: everyone picked up litter together', 'zh-TW': '大掃除日：大家一起撿垃圾' },
       likes: 2400, veryPopular: false, behind: [] },
@@ -128,7 +128,7 @@
     // ---- Pets & Funny ----
     { id: 'fu01', topic: 'fun', creator: 'PuddlePup', avatarEmoji: '🐶', visual: '🐶🧹',
       caption: { en: 'My dog vs. the vacuum cleaner', 'zh-TW': '我家狗狗大戰吸塵器' },
-      likes: 9000, veryPopular: true, behind: [B.sound] },
+      likes: 9000, veryPopular: true, behind: [B.sound, B.ai] },
     { id: 'fu02', topic: 'fun', creator: 'CatCrumbs', avatarEmoji: '🐱', visual: '🐱📦',
       caption: { en: 'Cat tries to fit into a tiny box', 'zh-TW': '貓咪想擠進超小的紙箱' },
       likes: 2700, veryPopular: false, behind: [B.ai] },
@@ -146,10 +146,10 @@
       likes: 1400, veryPopular: false, behind: [] },
     { id: 'fu07', topic: 'fun', creator: 'HamsterHaha', avatarEmoji: '🐹', visual: '🦜☀️',
       caption: { en: 'Parrot says “good morning” every day', 'zh-TW': '鸚鵡每天都會說「早安」' },
-      likes: 4000, veryPopular: false, behind: [] },
+      likes: 4000, veryPopular: false, behind: [B.ai] },
     { id: 'fu08', topic: 'fun', creator: 'JokeJelly', avatarEmoji: '🍮', visual: '🥞🐰',
       caption: { en: 'A pancake that looks like a bunny', 'zh-TW': '長得像兔子的鬆餅' },
-      likes: 3600, veryPopular: false, behind: [B.edited] }
+      likes: 3600, veryPopular: false, behind: [B.edited, B.ai] }
   ];
 
   var api = { POSTS: POSTS };

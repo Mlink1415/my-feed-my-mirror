@@ -43,7 +43,7 @@ python3 tools/build_offline.py && python3 tests/run_browser_audit.py --offline  
 - No login, no accounts, no names, no analytics, no cookies.
 - Nothing is saved: no `localStorage`, `sessionStorage` or IndexedDB. All state is in memory.
 - No network requests: no `fetch`, no CDN, no external fonts or images.
-- Every post is **fictional**. No photos of people, no real names, creators or brands. Pictures are emoji, except 4 AI-made pictures (cat, puppy, hamster, paper-plane test) kept inside `js/photos.js`; their "Behind the post" says they were made by AI.
+- Every post is **fictional**. No photos of people, no real names, creators or brands. Pictures are emoji, except 9 AI-made pictures (pets, a parrot, a bunny pancake, a paper-plane test, a filter selfie, a lunch table) kept inside `js/photos.js`; their "Behind the post" says they were made by AI.
 - Appearance posts stay gentle: no body size or weight, diets or insults.
 
 **Review of the current version (screenshots, checks, open points):** `review/index.html`, online at https://mlink1415.github.io/my-feed-my-mirror/review/
@@ -89,7 +89,7 @@ index.html            the page
 css/style.css         looks
 js/i18n.js            every word the app shows, EN + zh-TW
 js/content.js         the 40 fictional posts, EN + zh-TW
-js/photos.js          the 4 AI-made pictures, inside the file (works offline)
+js/photos.js          the 9 AI-made pictures, inside the file (works offline)
 js/algorithm.js       the teaching model (no DOM; also runs in Node)
 js/hobby.js           Hobby Recommendation: interests, free times, SAMPLE activities, matching rules (no DOM)
 js/buddy.js           AI Buddy: STEM questions with pre-written answers, reflection choices (no DOM)
