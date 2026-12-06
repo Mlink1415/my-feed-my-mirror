@@ -23,7 +23,7 @@ Double-click `index.html`. That is all. It works offline, with Wi-Fi turned off.
 - **Guides:** `HUONG-DAN.html` (Vietnamese) and `GUIDE-EN-zh-TW.html` (English + Traditional Chinese, with appendices for checking the zh-TW text).
 
 - Add `?presenter=1` to the address (for example `index.html?presenter=1`) for bigger text and slower animations when screen-recording.
-- Switch language with the **EN | 繁中** button at the top.
+- Switch language with the **EN | VI | 繁中** button at the top. Vietnamese (VI) covers My Feed, My Mirror (Home, intro, Learn, Quiz time, Feed, Mirror Check, Rewrite Challenge) and the "About Beyonda" page. Reconnect and AI Buddy still show English in VI. A missing Vietnamese text always falls back to English. The Vietnamese text is a draft and must be read by a Vietnamese teacher.
 - **Restart** goes back to the start screen. Reloading the page also resets everything.
 
 To run the tests (needs Node.js, nothing else to install):
@@ -35,6 +35,7 @@ node tests/buddy.test.js
 node tests/quiz.test.js
 node tests/clubs.test.js
 node tests/i18n.test.js
+node tests/vi.test.js
 python3 tests/run_browser_audit.py             # robot clicks every screen (needs Google Chrome)
 python3 tools/build_offline.py && python3 tests/run_browser_audit.py --offline   # the one-file copy, no network
 ```
@@ -96,6 +97,7 @@ js/clubs.js           Reconnect, School clubs: Doan Thi Diem (trial content), Ta
 js/hobby.js           Reconnect matching: interests, campuses, the 16 real clubs, rules (no DOM)
 # interests, free times, SAMPLE activities, matching rules (no DOM)
 js/buddy.js           AI Buddy: STEM questions with pre-written answers, reflection choices (no DOM)
+js/vi.js              Vietnamese for My Feed, My Mirror (added next to EN and zh-TW when the page loads)
 js/quiz.js            Quiz time: the 12 questions, reasons, sources and rules (no DOM)
 tools/build_offline.py  builds my-feed-my-mirror-offline.html (+ .zip): everything in one file
 js/app.js             screens, buttons, drawing

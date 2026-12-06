@@ -73,9 +73,9 @@
       '<span class="brandblock"><span class="brand">' + brandName() + '</span>' +
       (S.screen === 'home' ? '<span class="theme">' + t('brand.theme') + '</span>' : '') + '</span></div><div class="tools">' +
       '<div class="seg" role="group" aria-label="' + t('lang.label') + '">' +
-      ['en', 'zh-TW'].map(function (l) {
+      ['en', 'vi', 'zh-TW'].map(function (l) {
         return '<button data-act="lang" data-lang="' + l + '" aria-pressed="' + (S.lang === l) + '">' +
-               (l === 'en' ? 'EN' : '繁中') + '</button>';
+               (l === 'en' ? 'EN' : l === 'vi' ? 'VI' : '繁中') + '</button>';
       }).join('') + '</div><button class="ghost" data-act="restart">' + t('btn.restart') + '</button></div>';
   }
 
@@ -125,7 +125,7 @@
     html += '<div class="goalcard"><h2>' + L(sc.name) + '</h2><p><b>' + L(sc.course) + '</b></p><p>' + L(sc.intro) + '</p></div>' +
       '<div class="panel left"><h2>' + t('clubs.groups') + '</h2><div class="cgroups">' + sc.groups.map(function (g) {
         return '<div class="cgroup"><h3><span aria-hidden="true">' + g.e + '</span> ' + L(g.name) + '</h3><ul class="clist">' +
-          g.clubs[S.lang].map(function (c) { return '<li>' + c + '</li>'; }).join('') + '</ul></div>';
+          L(g.clubs).map(function (c) { return '<li>' + c + '</li>'; }).join('') + '</ul></div>';
       }).join('') + '</div>' + (sc.more ? '<p class="small">' + L(sc.more) + '</p>' : '') + '</div>' +
       '<div class="panel left"><h2>🗓️ ' + t('clubs.when') + '</h2><ul class="clist">' + sc.slots.map(function (x) {
         return '<li><span aria-hidden="true">' + x.e + '</span> <b>' + L(x.name) + '</b>: ' + L(x.when) + '</li>'; }).join('') + '</ul>' +
@@ -134,7 +134,7 @@
       '<div class="panel left"><h2>✅ ' + t('clubs.how') + '</h2><ol class="how">' + sc.how.map(function (x) { return '<li>' + L(x) + '</li>'; }).join('') + '</ol></div>' +
       (sc.campuses[0].forms ? '<div class="panel left"><h2>📝 ' + t('clubs.forms') + '</h2><div class="cgroups">' + sc.campuses.map(function (c) {
         return '<div class="cgroup"><h3>' + L(c.name) + '</h3><p class="small">' + t('clubs.forms.hint') + '</p><ul class="clist">' +
-          c.forms[S.lang].map(function (f) { return '<li>' + f + '</li>'; }).join('') + '</ul>' +
+          L(c.forms).map(function (f) { return '<li>' + f + '</li>'; }).join('') + '</ul>' +
           '<p class="small"><b>☎️ ' + t('clubs.call') + '</b></p><ul class="clist">' +
           c.contacts.map(function (k) { return '<li>' + L(k.who) + ': <b>' + k.phone + '</b></li>'; }).join('') + '</ul></div>';
       }).join('') + '</div></div>' : '') +
@@ -339,7 +339,7 @@
 
   function renderBehind(p) {
     var inner = p.behind.length
-      ? '<p>' + t('behind.intro') + '</p><ul>' + p.behind.map(function (b) { return '<li>' + b[S.lang] + '</li>'; }).join('') + '</ul>'
+      ? '<p>' + t('behind.intro') + '</p><ul>' + p.behind.map(function (b) { return '<li>' + L(b) + '</li>'; }).join('') + '</ul>'
       : '<p>' + t('behind.nothing') + '</p>';
     return '<h3>' + t('link.behind') + '</h3>' + inner +
            '<button class="ghost" data-act="flipback">' + t('behind.back') + '</button>';
@@ -362,7 +362,7 @@
       '<div class="face front" id="front" aria-live="polite">' +
         '<div class="head"><span class="avatar" aria-hidden="true">' + p.avatarEmoji + '</span>' + p.creator + '</div>' +
         '<div class="visual tp-' + p.topic + '" aria-hidden="true">' + (PH[p.id] ? "<img alt='' src='" + PH[p.id] + "'>" : p.visual) + '</div>' +
-        '<div class="caption">' + p.caption[S.lang] + '</div>' +
+        '<div class="caption">' + L(p.caption) + '</div>' +
         '<div class="likes">❤️ ' + t('likes', { n: formatLikes(p.likes) }) + '</div>' +
         '<div class="links"><button class="link" data-act="why">' + t('link.why') + '</button>' +
         '<button class="link" data-act="behind">' + t('link.behind') + '</button></div></div>' +

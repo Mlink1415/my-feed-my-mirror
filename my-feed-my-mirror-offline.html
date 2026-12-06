@@ -1976,6 +1976,336 @@ h1, h2, h3, .brand, .big, .btn, .chip, .tile .tt {
 
 </script>
   <script>
+// ---- js/vi.js ----
+// vi.js: Vietnamese (tiếng Việt) for "My Feed, My Mirror" (Learn, Quiz time, Feed, Mirror Check, Rewrite Challenge, Home).
+// A DRAFT by the project: it must be read by a Vietnamese teacher before the app is shown.
+// Plan A: only this part is translated. Reconnect, AI Buddy and "About Beyonda" still show English when Vietnamese is chosen
+// (a missing Vietnamese text always falls back to English, never to an empty space or an error).
+// How it works: vi.js adds a `vi` text next to the existing `en` and `zh-TW` texts when the page loads (apply()).
+// It changes no English or Chinese text. Tests: tests/vi.test.js.
+(function (root) {
+  'use strict';
+
+  // ---- screen words (keys are the same as in i18n.js) ----
+  var UI = {
+    'app': 'My Feed, My Mirror',
+    'subtitle': 'Mình là ai, ngoài những lượt thích?',
+    'start.line1': 'Không cần đăng nhập. Không lưu gì cả.',
+    'start.line2': 'Mọi thứ ở đây đều là bịa ra để học. Người, hình ảnh và bài đăng đều là tưởng tượng; hình ảnh do AI tạo ra, nên không ai là người thật và không sao chép tác phẩm của ai.',
+    'btn.play': 'Chơi',
+    'btn.restart': 'Làm lại từ đầu',
+    'lang.label': 'Ngôn ngữ',
+    'disclaimer': 'Đây là mô hình dạy học đơn giản do học sinh làm. Đây KHÔNG phải thuật toán thật của bất kỳ ứng dụng nào.',
+    'act.watch': 'Xem tiếp',
+    'act.like': 'Thích',
+    'act.share': 'Chia sẻ',
+    'act.skip': 'Bỏ qua',
+    'act.notInterested': 'Không quan tâm',
+    'link.why': 'Vì sao mình thấy bài này?',
+    'link.behind': 'Đằng sau bài đăng',
+    'likes': '{n} lượt thích',
+    'topic.appearance': 'Ngoại hình & So sánh',
+    'topic.hobbies': 'Thể thao, Âm nhạc & Nghệ thuật',
+    'topic.learning': 'Khoa học & Học tập',
+    'topic.friends': 'Bạn bè & Tử tế',
+    'topic.fun': 'Thú cưng & Vui nhộn',
+    'meter.title': 'Bảng tin của bạn gồm những gì (10 bài gần nhất)',
+    'counter': 'Số lần bạn đã chọn: {n}',
+    'behind.intro': 'Điều có thể bị giấu đằng sau bài đăng này:',
+    'behind.nothing': 'Không giấu gì cả: bài này chỉ để vui thôi 🙂',
+    'behind.back': 'Quay lại bài đăng',
+    'why.title': 'Vì sao mình thấy bài này?',
+    'why.note': 'Đây chính là những lý do mà mô hình dạy học của chúng mình đã dùng.',
+    'btn.close': 'Đóng',
+    'r.watch': 'Bạn đã xem lâu {n} bài về {topic} ({pts})',
+    'r.like': 'Bạn đã thích {n} bài về {topic} ({pts})',
+    'r.share': 'Bạn đã chia sẻ {n} bài về {topic} ({pts})',
+    'r.skip': 'Bạn đã bỏ qua {n} bài về {topic} ({pts})',
+    'r.notInterested': 'Bạn đã bấm “Không quan tâm” với {n} bài về {topic} ({pts})',
+    'r.popular': 'Bài này rất nổi tiếng ({pts})',
+    'r.explore': 'Gợi ý khám phá: bạn chưa xem nhiều về {topic}',
+    'r.div.creator': 'Luật đa dạng: một bài có điểm cao hơn bị bỏ qua vì bài trước là của cùng một người đăng.',
+    'r.div.topic': 'Luật đa dạng: một bài {topic} có điểm cao hơn bị bỏ qua vì mấy bài trước cũng là {topic}.',
+    'r.chance': 'Chưa có việc nào bạn làm chỉ đến bài này, nên nó được chọn theo độ nổi tiếng và một chút may rủi.',
+    'btn.mirror': 'Soi gương',
+    'mirror.title': 'Soi gương',
+    'mirror.care': 'Bảng tin nghĩ bạn quan tâm nhất đến:',
+    'mirror.unknown': 'Bảng tin chưa biết đâu. Chơi tiếp nhé!',
+    'mirror.question': 'Đây có phải là bạn thật, hay chỉ là thứ bạn đã dừng lại xem?',
+    'mirror.q1': 'Vì sao mình thích cái này?',
+    'mirror.q2': 'Những gì mình thấy có thật sự là tất cả không?',
+    'mirror.source': 'Các câu hỏi lấy từ một bài học về hiểu biết truyền thông của Bộ Giáo dục Đài Loan. Nguồn: tin của Cục Quản lý Giáo dục phổ thông K-12 (26/10/2026).',
+    'btn.challenge': 'Thử Thách Viết Lại',
+    'btn.keep': 'Chơi tiếp',
+    'ch.title': 'Thử Thách Viết Lại',
+    'ch.goal': 'Bảng tin của bạn đang nghiêng về ngoại hình và so sánh. Trong {n} lần chọn, hãy làm cho 10 bài tiếp theo có tối đa {a}% là Ngoại hình, và có ít nhất {k} chủ đề, mỗi chủ đề từ {m}% trở lên.',
+    'ch.counter': 'Số lần chọn: {n} / {max}',
+    'ch.check': 'Kiểm tra bảng tin ngay',
+    'res.win': 'Bạn đã viết lại bảng tin chỉ trong {n} lần chọn! 🎉',
+    'res.try': 'Chưa được. Hãy thử cố ý dùng “Không quan tâm” và các bài Khám phá.',
+    'res.code': 'Mã kết quả',
+    'res.next': '10 bài tiếp theo sẽ là:',
+    'btn.again': 'Thử lại',
+    'btn.finish': 'Kết thúc',
+    'end.line': 'Thuật toán là tấm gương của những gì mình dừng lại xem. Bạn có thể chọn mình dừng lại ở đâu.',
+    'end.teaser': 'Câu lạc bộ Unplug & Connect: đặt màn hình xuống, chơi trò chơi và âm nhạc với bạn bè thật. Ai cũng được chào đón!',
+    'end.find': '🎨 Tìm cho mình một hoạt động ngoài đời',
+    'btn.playagain': 'Chơi lại',
+    'btn.learn': 'Học trước',
+    'btn.next': 'Tiếp',
+    'btn.back': 'Quay lại',
+    'btn.toplay': 'Chơi',
+    'learn.title': 'Bảng tin chọn bài như thế nào?',
+    'learn.step': 'Thẻ {n} trên {total}',
+    'learn.note': 'Phần mô tả về các nền tảng là điều chính các công ty tự nói về mình. Có thể đã được rút gọn và có thể đã thay đổi từ lúc được đăng.',
+    'source.label': 'Nguồn:',
+    'learn.1.title': 'Tín hiệu',
+    'learn.1.body': 'Các ứng dụng nói rằng họ nhìn vào rất nhiều manh mối nhỏ, gọi là tín hiệu. Ví dụ họ nêu: bạn thích gì, chia sẻ gì, bình luận gì, bạn xem trong bao lâu, và lịch sử xem, tìm kiếm của bạn. Tín hiệu mạnh, như xem một video dài đến hết, được tính nhiều hơn tín hiệu yếu.',
+    'learn.1.ours': 'Trong trò chơi của chúng mình: Xem tiếp +{w}, Thích +{l}, Chia sẻ +{s}, Bỏ qua {k}, Không quan tâm {x}.',
+    'learn.2.title': 'Dự đoán',
+    'learn.2.body': 'Instagram nói rằng không có một thuật toán duy nhất. Bảng tin, Tin (Stories), Khám phá và Reels mỗi nơi xếp bài theo một cách riêng. Ở Bảng tin, nó chú ý nhất đến khả năng bạn sẽ dừng lại vài giây ở một bài, thích, bình luận, chia sẻ, hoặc chạm vào trang cá nhân.',
+    'learn.3.title': 'Vòng lặp',
+    'learn.3.body': 'Mỗi lần bạn dừng lại ở một bài, ứng dụng học được một tín hiệu và cho bạn xem thêm những bài giống vậy. Rồi bạn thấy nhiều bài đó hơn, và lại dừng lại. Một bài học của Bộ Giáo dục Đài Loan nói rằng thuật toán và mô hình kinh doanh có thể ảnh hưởng đến điều chúng ta thích và lựa chọn.',
+    'learn.3.ours': 'Hình vòng lặp là hình vẽ đơn giản do chính chúng mình vẽ.',
+    'loop.1': 'Bạn dừng lại ở một bài',
+    'loop.2': 'Ứng dụng học một tín hiệu',
+    'loop.3': 'Nó cho xem thêm bài giống vậy',
+    'loop.4': 'Bạn thấy nhiều bài đó hơn',
+    'loop.5': 'Bạn lại dừng lại',
+    'learn.4.title': 'Sự đa dạng có sẵn',
+    'learn.4.body': 'Instagram nói rằng họ cố không cho xem quá nhiều bài của cùng một người liên tiếp. TikTok nói rằng họ thường tránh hai video liên tiếp dùng cùng một âm thanh hoặc của cùng một người đăng. TikTok cũng nhắc đến nguy cơ “bong bóng lọc” và nói rằng họ xen vào những video khác nhau.',
+    'learn.4.ours': 'Trong trò chơi của chúng mình: đó là luật đa dạng và gợi ý khám phá.',
+    'learn.5.title': 'Những công cụ bạn có',
+    'learn.5.intro': 'Các ứng dụng nói rằng bạn có thể:',
+    'learn.5.i1': 'Bấm “Không quan tâm” (Instagram, TikTok)',
+    'learn.5.i2': 'Ẩn một người đăng hoặc một âm thanh (TikTok)',
+    'learn.5.i3': 'Tạm ẩn bài gợi ý, hoặc tắt tiếng hay bỏ theo dõi (Instagram)',
+    'learn.5.i4': 'Hỏi “Vì sao bạn thấy bài này” (Instagram)',
+    'learn.5.i5': 'Xóa các gợi ý, hoặc tạm dừng hay xóa lịch sử xem và tìm kiếm (YouTube)',
+    'learn.6.title': 'Hãy nghĩ như một thám tử truyền thông',
+    'learn.6.intro': 'Tự hỏi mình hai câu:',
+    'learn.6.habit': 'Dừng lại · Kiểm tra · Nhờ giúp đỡ',
+    'learn.6.habit.body': 'Khi gặp một tin đồn, một tin nhắn đáng ngờ hoặc một bức hình do AI tạo ra: hãy dừng lại, kiểm tra nguồn, để ý rủi ro, và nhờ một người đáng tin giúp đỡ.',
+    'btn.quiz': 'Giờ đố vui',
+    'quiz.step': 'Câu {n} trên {total}',
+    'quiz.topic': 'Chủ đề {n} trên 4',
+    'quiz.begin': 'Bắt đầu các câu hỏi này',
+    'quiz.exit': 'Quay lại',
+    'quiz.pick': 'Chọn một đáp án, rồi bấm Kiểm tra.',
+    'quiz.check': 'Kiểm tra',
+    'quiz.next': 'Câu tiếp theo',
+    'quiz.seeres': 'Xem kết quả của mình',
+    'quiz.right': 'Đúng rồi! ✅',
+    'quiz.almost': 'Gần đúng rồi! 💡 Đây là lý do.',
+    'quiz.best': 'Đáp án đúng nhất: {a}',
+    'quiz.res.title': 'Kết quả của bạn',
+    'quiz.res.score': '{n} trên {total}',
+    'quiz.res.top': 'Tuyệt vời! Bạn nhận ra rất nhiều điều về cách bảng tin hoạt động.',
+    'quiz.res.good': 'Làm tốt lắm! Bạn đã biết khá nhiều về bảng tin.',
+    'quiz.res.keep': 'Khởi đầu tốt! Hãy đọc lại các lý do hoặc mở phần Học trước, rồi thử thêm một lần nữa.',
+    'quiz.res.nojudge': 'Bài đố vui này để học. Không lưu gì cả, không xếp hạng và không bấm giờ.',
+    'quiz.src.title': '📚 Các câu hỏi lấy từ đâu',
+    'quiz.src.body': 'European Commission, Joint Research Centre, “Addictive online design” (Publications Office of the European Union, 2026), doi:10.2760/9900781. Giấy phép: CC BY 4.0. Các câu hỏi và lời giải thích do học sinh rút gọn. Chúng ngắn hơn báo cáo gốc và chưa phải là toàn bộ câu chuyện.',
+    'quiz.src.note': 'Một báo cáo chỉ cho biết những gì các nhà nghiên cứu đã tìm thấy cho đến nay. Hãy hỏi thầy cô nếu bạn muốn biết thêm.',
+    'quiz.again': 'Làm lại bài đố vui',
+    'quiz.toplay': 'Chơi trò chơi',
+    'nav.home': 'Trang chủ',
+    'ui.how': '📖 Cách dùng',
+    'home.sub': 'Vượt ra ngoài bảng tin. Bước vào thế giới của bạn ✨',
+    'home.open': 'Mở',
+    'home.f1.title': 'My Feed, My Mirror',
+    'home.f1.tag': 'Học · Chơi',
+    'home.f1.desc': 'Học cách bảng tin và thuật toán hoạt động, và cách dùng mạng xã hội để không bị dẫn dắt mà không hay biết.',
+    'home.pick': 'Chọn một tính năng để khám phá ✨',
+    'home.f1.kicker': 'Trò chơi học trực tuyến',
+    'home.f2.desc': 'Xem các câu lạc bộ thật ở Đoàn Thị Điểm và Taren, tìm câu lạc bộ hợp với điều bạn thích, và biết cách tham gia.',
+    'home.f3.tag': 'Hỏi · Học',
+    'home.f3.desc': 'Người giúp bạn giải đáp câu hỏi STEM: robot, khoa học, lập trình và thuật toán.',
+    'btn.go': 'Bắt đầu thôi!',
+    'home.guide': '📖 Giới thiệu Beyonda & cách dùng',
+    'guide.title': 'Giới thiệu Beyonda & cách dùng',
+    'guide.intro': 'Beyonda là một ứng dụng của trường, biến sở thích trên mạng thành những kết nối ngoài đời thật. Hãy tìm hiểu bảng tin hoạt động thế nào, tìm một hoạt động thật, rồi gặp bạn bè ngoài đời.',
+    'guide.loop.title': 'Beyonda hoạt động thế nào',
+    'guide.loop1': '📱 Tìm hiểu bảng tin hoạt động thế nào',
+    'guide.loop2': '🎨 Chọn một hoạt động thật',
+    'guide.loop3': '🎲 Cùng bạn bè tham gia câu lạc bộ',
+    'guide.loop4': '💬 Cùng AI Buddy nhìn lại cảm nhận của mình',
+    'guide.note': 'Một dự án của học sinh cho ASEP 2026. Không cần đăng nhập, không lưu gì cả, và dùng được khi không có mạng. Ứng dụng là cây cầu; câu lạc bộ mới là nơi đến.',
+    'about1.howq': 'Giờ đố vui: 12 câu hỏi, có lý do và nguồn (khoảng 5 phút).',
+    'about1.title': 'Trước khi bắt đầu',
+    'about1.lead': 'Vì sao nên tìm hiểu về thuật toán? Vì bảng tin nào cũng lặng lẽ chọn giúp bạn thứ sẽ xem tiếp theo.',
+    'about1.goal.title': 'Mục tiêu của chúng mình',
+    'about1.goal': 'Tìm hiểu thuật toán hoạt động thế nào, và cách chúng ta dùng mạng xã hội, để không bị dẫn dắt mà không hay biết.',
+    'about1.you': 'Bạn sẽ:',
+    'about1.l1': 'Thấy những manh mối nhỏ (lượt thích, việc xem, việc bỏ qua) làm thay đổi bài xuất hiện thế nào.',
+    'about1.l2': 'Tìm hiểu vì sao bảng tin có thể trôi lệch và lặp đi lặp lại, và điều gì có thể bị giấu đằng sau một bài đăng “hoàn hảo”.',
+    'about1.l3': 'Tập dùng các công cụ điều khiển của mình, và chọn điều mình dừng lại xem.',
+    'about1.src': 'Một bài học của Bộ Giáo dục Đài Loan nói rằng thuật toán và mô hình kinh doanh có thể ảnh hưởng đến điều chúng ta thích và lựa chọn.',
+    'about1.srcline': 'Nguồn: Bộ Giáo dục Đài Loan, tin của Cục Quản lý Giáo dục phổ thông K-12 (26/10/2026).',
+    'about1.refs.title': '📚 Tài liệu dùng để thiết kế trò chơi này',
+    'about1.refs.intro': 'Các luật của mô hình dạy học, các thẻ Học và các câu hỏi của Giờ đố vui dựa trên những nguồn sau:',
+    'about1.refs.ig': 'tín hiệu, dự đoán, không cho xem quá nhiều bài của cùng một người, và các công cụ điều khiển của người dùng',
+    'about1.refs.tt': 'tín hiệu mạnh và yếu, nguy cơ “bong bóng lọc”, và việc xen thêm sự đa dạng',
+    'about1.refs.yt': 'lịch sử xem và các công cụ để xóa hoặc tạm dừng gợi ý',
+    'about1.refs.moe': 'các câu hỏi “Vì sao mình thích cái này?” và “Những gì mình thấy có thật sự là tất cả không?”, và thói quen Dừng lại · Kiểm tra · Nhờ giúp đỡ',
+    'about1.refs.jrc': '12 câu hỏi của Giờ đố vui (do học sinh rút gọn, có ghi trang của báo cáo sau mỗi câu trả lời): bảng tin dùng dữ liệu thế nào, cuộn vô tận và tự động phát, chuỗi ngày và nỗi sợ bỏ lỡ, và điều gì có thể giúp ích',
+    'about1.refs.jrc.link': 'Đọc báo cáo (gõ địa chỉ này vào trình duyệt, nhờ người lớn đi cùng nếu bạn muốn):',
+    'about1.refs.note': 'Phần mô tả về các nền tảng là điều chính các công ty tự nói về mình. Có thể đã được rút gọn và có thể đã thay đổi. Các điểm và luật trong trò chơi là mô hình đơn giản của riêng chúng mình.',
+    'about1.how1': 'Học trước: đọc 6 thẻ ngắn (khoảng 2 phút).',
+    'about1.how2': 'Chơi: chạm 👀 ❤️ 🔁 ⏭️ 🚫 và xem bảng tin thay đổi.',
+    'about1.how3': 'Soi gương và Thử Thách Viết Lại: xem bảng tin nghĩ gì về bạn, rồi thử cân bằng lại nó.'
+  };
+
+  // ---- the 40 captions ----
+  var CAPTIONS = {
+    ap01: 'Selfie có bộ lọc ✨', ap02: 'Thử đồ (lần chụp thứ 47)', ap03: 'Cùng chuẩn bị với mình: vẻ “tự nhiên” của mình 🌸',
+    ap04: 'Một ngày tóc đẹp hoàn hảo', ap05: 'Giày mới! Ai có đôi đẹp nhất? 👟', ap06: 'Tổng hợp ảnh: góc đẹp nhất của mình 📸',
+    ap07: 'Mặc đồ đôi với bạn thân', ap08: 'Phòng mơ ước của mình sau khi sắp xếp lại ✨',
+    ho01: 'Tập trống: mình giữ đúng nhịp suốt cả bài hát!', ho02: 'Mình vẽ hoàng hôn chỉ bằng ba màu',
+    ho03: 'Học đàn ghi-ta: ba hợp âm đầu tiên của mình, G, C và D', ho04: 'Tuần này ngày nào mình cũng tập đá phạt đền',
+    ho05: 'Một chú rồng bằng đất sét, làm trong ba buổi tối', ho06: 'Hôm nay mình bơi thêm một vòng so với hôm qua',
+    ho07: 'Dàn hợp xướng của lớp đã sẵn sàng cho buổi biểu diễn của trường', ho08: 'Trò xe trượt scooter: mình thử 20 lần và chỉ thành công đúng một lần!',
+    le01: 'Quả chanh có thắp sáng được một bóng đèn nhỏ không? Cùng thử nào!', le02: 'Mẹo toán: nhẩm nhân với 11 trong đầu',
+    le03: 'Vì sao bầu trời màu xanh? Thí nghiệm với đèn pin', le04: 'Mình nhìn thấy các mặt trăng của sao Mộc bằng ống nhòm',
+    le05: 'Hôm nay học 10 từ mới của một ngôn ngữ mới', le06: 'Nhật ký giá đỗ: từ ngày 1 đến ngày 7',
+    le07: 'Máy bay bay được nhờ đâu? Thử với máy bay giấy', le08: 'Chương trình nhỏ đầu tiên của mình: máy tung xúc xắc',
+    fr01: 'Mình rủ bạn mới trong lớp vào chơi cùng ở giờ ra chơi', fr02: 'Buổi tập đội: bọn mình cổ vũ cho tất cả mọi người, kể cả khi ném trượt',
+    fr03: 'Mình chia sẻ vở ghi cho bạn bị ốm nghỉ học', fr04: 'Bọn mình cùng khiêng chiếc thùng to giúp cô giáo',
+    fr05: 'Câu lạc bộ của bọn mình làm thiệp chào mừng cho các bạn mới', fr06: 'Mình xin lỗi trước sau khi cãi nhau, và bọn mình lại cười với nhau',
+    fr07: 'Mình mời một bạn ít nói vào ngồi chung bàn ăn trưa', fr08: 'Ngày tổng vệ sinh: mọi người cùng nhặt rác',
+    fu01: 'Chú chó của mình đấu với máy hút bụi', fu02: 'Chú mèo cố chui vào một chiếc hộp bé xíu',
+    fu03: 'Chú cún cố bắt bong bóng xà phòng', fu04: 'Chú mèo đuổi theo chấm sáng suốt năm phút liền',
+    fu05: 'Chú hamster nhét 12 hạt hướng dương vào má', fu06: 'Câu đố: cái gì có nhiều phím mà không mở được cửa?',
+    fu07: 'Chú vẹt nói “chào buổi sáng” mỗi ngày', fu08: 'Chiếc bánh kếp trông giống một chú thỏ'
+  };
+
+  // ---- the "Behind the post" facts, found by their English text ----
+  var FACTS = {
+    'A beauty filter was switched on.': 'Có bật bộ lọc làm đẹp.',
+    'The picture was edited to look smoother.': 'Ảnh đã được chỉnh sửa để trông mịn màng hơn.',
+    'This is the best of many retakes.': 'Đây là tấm đẹp nhất trong rất nhiều lần chụp lại.',
+    'Good lighting and a carefully chosen angle.': 'Ánh sáng tốt và góc chụp được chọn rất kỹ.',
+    'Paid promotion: this post is an ad.': 'Quảng cáo trả tiền: bài đăng này là một quảng cáo.',
+    'The image was made by AI.': 'Hình ảnh này do AI tạo ra.',
+    'The boring waiting parts were cut out.': 'Những đoạn chờ đợi chán đã bị cắt bỏ.',
+    'A funny sound effect was added.': 'Có thêm một hiệu ứng âm thanh hài hước.',
+    'It took many tries. We only show the one that worked.': 'Phải thử rất nhiều lần. Ở đây chỉ cho xem lần thành công.'
+  };
+
+  // ---- Quiz time ----
+  var TOPICS = {
+    A: { name: 'Thuật toán là gì?',
+         intro: 'Thuật toán là một dãy các bước mà máy tính làm theo. Thuật toán của bảng tin dùng những gì bạn làm, như bạn xem gì, thích gì và bỏ qua gì, để chọn bài bạn sẽ thấy tiếp theo.' },
+    B: { name: 'Nó hoạt động thế nào?',
+         intro: 'Các ứng dụng dùng những lựa chọn thiết kế nhỏ. Một số lựa chọn lấy đi những lúc mà bình thường chúng ta sẽ tự nhiên dừng lại.' },
+    C: { name: 'Vì sao khó đặt điện thoại xuống?',
+         intro: 'Báo cáo nhắc đến những ý tưởng nổi tiếng trong tâm lý học. Đó không phải là dấu hiệu bạn yếu đuối. Đó là những công cụ mà người thiết kế sử dụng.' },
+    D: { name: 'Tốt, chưa tốt, và chúng ta có thể làm gì?',
+         intro: 'Thuật toán không phải lúc nào cũng xấu. Điều quan trọng là hiểu chúng và biết lựa chọn.' }
+  };
+
+  var QUIZ = {
+    A1: { q: 'Thuật toán của bảng tin làm gì?',
+          options: ['Nó chọn bài hoàn toàn ngẫu nhiên, như tung xúc xắc mỗi lần bạn mở ứng dụng.',
+                    'Nó dùng dữ liệu về những gì bạn làm để chọn bài bạn sẽ thấy.',
+                    'Nó cho xem mọi bài của mọi tài khoản đúng theo thứ tự lúc được đăng.'],
+          why: 'Thuật toán của bảng tin dùng dữ liệu, như bạn xem trong bao lâu và bấm vào đâu, để chọn và sắp xếp những gì bạn thấy. Nó không ngẫu nhiên. Các ứng dụng cũng nói rằng không có một thuật toán duy nhất: Bảng tin, Tin (Stories), Khám phá và Reels mỗi nơi xếp bài theo một cách riêng.',
+          src: 'JRC 2026, §2.2.4, trang 12. Instagram, “Instagram Ranking Explained” (tháng Năm 2023).' },
+    A2: { q: 'Báo cáo của JRC nói thuật toán có thể phân tích điều nào sau đây?',
+          options: ['Bạn xem trong bao lâu và bấm vào đâu.',
+                    'Bạn đang nghĩ gì khi xem, kể cả khi bạn không bao giờ nói ra.',
+                    'Điểm môn toán của bạn.'],
+          why: 'Báo cáo liệt kê: thời gian xem, cách bấm chuột, lịch sử tìm kiếm, tương tác xã hội, việc mua hàng, và vị trí cùng thời điểm sử dụng. Thuật toán làm việc từ những gì bạn làm. Trong trò chơi của chúng mình, chỉ những lần bạn chạm trong trò chơi được dùng, và không lưu gì cả.',
+          src: 'JRC 2026, §2.2.4, trang 12.' },
+    A3: { q: 'Một ứng dụng mạng xã hội dùng miễn phí. Ai trả tiền cho chủ của ứng dụng?',
+          options: ['Các học sinh dùng nó, qua một khoản phí nhỏ hàng tháng.',
+                    'Các thầy cô giáo ở trường, theo từng tháng mà học sinh dùng ứng dụng.',
+                    'Các nhà quảng cáo, họ trả tiền để thu hút sự chú ý của mọi người.'],
+          why: 'Báo cáo nói rằng khách hàng trả tiền của một nền tảng trực tuyến là các nhà quảng cáo, không phải người dùng. Báo cáo gọi các nền tảng là “những người môi giới sự chú ý”. Vì vậy nhiều ứng dụng muốn bạn ở lại lâu hơn.',
+          src: 'JRC 2026, §2.2, trang 11.' },
+    B1: { q: 'Bạn dừng lại ở ba video nấu ăn. Chẳng bao lâu bảng tin của bạn toàn video nấu ăn. Chuyện gì đang xảy ra?',
+          options: ['Ứng dụng bị lỗi và cứ gửi đi gửi lại những video giống nhau.',
+                    'Mọi người trong lớp bạn đều được xem đúng những video nấu ăn giống nhau.',
+                    'Ứng dụng đã học từ những lần bạn dừng lại và giờ cho xem thêm những video giống vậy.'],
+          why: 'Đây là vòng lặp: bạn dừng lại, ứng dụng học được một tín hiệu, cho xem thêm bài giống vậy, bạn thấy nhiều hơn và có thể lại dừng lại. Video nấu ăn có thể rất vui. Câu hỏi là bạn có còn thấy sự đa dạng hay không.',
+          src: 'Thẻ Học số 3 (hình vẽ đơn giản của chính chúng mình). JRC 2026, §2.2.4, trang 12.' },
+    B2: { q: 'Vì sao cuộn vô tận rất khó dừng lại?',
+          options: ['Không có điểm kết thúc tự nhiên nào để nhắc bạn dừng.',
+                    'Các video luôn rất ngắn nên mỗi video chỉ kéo dài vài giây.',
+                    'Điện thoại khóa màn hình sau một phút, nên bạn phải mở khóa lại.'],
+          why: 'Tờ báo có trang cuối và một tập phim truyền hình có hồi kết. Cuộn vô tận cứ tải thêm mãi, nên không có điểm dừng. Mọi người có thể dùng ứng dụng lâu hơn dự định.',
+          src: 'JRC 2026, §3.1.2, trang 17.' },
+    B3: { q: 'Báo cáo nói điều gì có thể xảy ra với tính năng tự động phát?',
+          options: ['Nó hỏi bạn trước mỗi video tiếp theo.',
+                    'Bạn có thể cảm thấy mình đang chọn, nhưng một hệ thống dự đoán quyết định video nào phát tiếp.',
+                    'Nó luôn phát video bạn thích nhất.'],
+          why: 'Tự động phát bỏ đi khoảnh khắc bạn quyết định có xem tiếp hay không. Báo cáo gọi cảm giác đang kiểm soát đó là “ảo giác kiểm soát”.',
+          src: 'JRC 2026, §3.1.4, trang 17.' },
+    C1: { q: 'Vì sao kéo để làm mới đôi khi được so sánh với máy đánh bạc?',
+          options: ['Cả hai đều phát ra âm thanh lớn và đèn nhấp nháy sáng mỗi lần dùng.',
+                    'Bạn không bao giờ biết mình sẽ nhận được gì, nên cứ thử tiếp.',
+                    'Cả hai đều tốn tiền mỗi lần dùng.'],
+          why: 'Phần thưởng đến lúc có lúc không, lúc to lúc nhỏ, khiến người ta muốn kiểm tra lại. Báo cáo gọi đó là phần thưởng theo tỷ lệ biến đổi.',
+          src: 'JRC 2026, §3.1.5, trang 17–18, và §3.3.1, trang 21.' },
+    C2: { q: 'Một ứng dụng hiện chuỗi 30 ngày liên tiếp. Vì sao bạn vẫn có thể mở nó dù đang mệt?',
+          options: ['Chuỗi ngày cho bạn thêm dung lượng lưu trữ miễn phí trên điện thoại cho mỗi tuần bạn giữ được.',
+                    'Bạn bè bị buộc phải nhắn cho bạn mỗi ngày bạn còn giữ chuỗi.',
+                    'Mất đi thứ mình đã xây dựng thì thấy khó chịu, nên mình muốn giữ nó.'],
+          why: 'Con người cảm thấy mất mát mạnh hơn so với việc được lợi cùng một mức (tâm lý ngại mất mát). Khi bạn có một chuỗi ngày, dừng lại có thể giống như thất bại.',
+          src: 'JRC 2026, §3.1.10, trang 19, và §3.3.8, trang 23.' },
+    C3: { q: 'Tin (Stories) biến mất sau một thời gian ngắn. Điều này có thể thay đổi việc chúng ta mở ứng dụng thường xuyên đến đâu?',
+          options: ['Chúng ta có thể lo bỏ lỡ điều gì đó và mở thường xuyên hơn (FOMO).',
+                    'Chúng ta mở ít hơn, vì chẳng còn gì để xem.',
+                    'Không có gì thay đổi, vì dù tin có biến mất hay không thì ai cũng mở như nhau.'],
+          why: 'FOMO nghĩa là “sợ bị bỏ lỡ”. Nếu một bài biến mất, bạn không thể xem bù sau, nên việc mở ứng dụng liên tục có thể giống như cần thiết.',
+          src: 'JRC 2026, §3.1.9, trang 18, và §3.3.7, trang 23.' },
+    D1: { q: 'Câu nào cân bằng nhất?',
+          options: ['Thuật toán luôn xấu, nên cách tốt nhất là xóa hết mọi ứng dụng ngay bây giờ.',
+                    'Thuật toán luôn tốt, vì các ứng dụng miễn phí và ai cũng thích.',
+                    'Thuật toán có thể cho ta xem điều hữu ích hoặc vui, nhưng chúng cũng được tạo ra để giữ ta xem lâu.'],
+          why: 'Báo cáo nói nội dung được cá nhân hóa “không phải lúc nào cũng xấu” và mang lại trải nghiệm tốt, nhưng thuật toán cũng tối ưu cho sự tương tác và thời gian ở lại nền tảng. Vì chính người thiết kế tạo ra các tính năng này, báo cáo nói đây không chỉ là chuyện ý chí của từng người.',
+          src: 'JRC 2026, §2.2.4, trang 12, và §3, trang 15–16.' },
+    D2: { q: 'Các nghiên cứu liên hệ việc dùng mạng xã hội rất lâu với sức khỏe tinh thần thấp hơn. Chúng ta nên hiểu điều này thế nào?',
+          options: ['Nó chứng minh mạng xã hội là nguyên nhân duy nhất của mọi vấn đề mà thanh thiếu niên gặp ngày nay, ở mọi nơi.',
+                    'Đó là một mối liên hệ, chưa phải bằng chứng đơn giản về nguyên nhân, nhưng một số nghiên cứu cho thấy có hại, nên nó quan trọng.',
+                    'Nó nghĩa là hoàn toàn không có vấn đề gì, vì các nhà khoa học chưa bao giờ tìm thấy mối liên hệ nào giữa hai điều này.'],
+          why: 'Báo cáo nói bằng chứng cho thấy một mối tương quan chứ không phải quan hệ nguyên nhân một đối một rõ ràng, nhưng một phần cho thấy có thể có quan hệ nhân quả. Báo cáo cũng nói thời gian chỉ là một thước đo: cách chúng ta dùng ứng dụng cũng quan trọng.',
+          src: 'JRC 2026, §6, trang 39.' },
+    D3: { q: 'Báo cáo nhắc đến “các lựa chọn thay thế ngoài đời thật” như một yếu tố bảo vệ có thể có cho giới trẻ. Đâu là một ví dụ?',
+          options: ['Chơi thể thao và chơi tự do với bạn bè ngoài đời nhiều hơn.',
+                    'Thêm một ứng dụng mạng xã hội thứ hai ở trên điện thoại của bạn.',
+                    'Thời gian xem màn hình dài hơn vào cuối tuần.'],
+          why: 'Báo cáo nói đây là một yếu tố bảo vệ có thể có, không phải một sự đảm bảo. Đây cũng là ý tưởng của Beyonda: Reconnect và Câu lạc bộ Unplug & Connect giúp bạn tìm một việc thật để làm.',
+          src: 'JRC 2026, §7.2.2.2, trang 51–52.' }
+  };
+
+  // Adds the Vietnamese text next to the English and Chinese text. Safe to call twice.
+  function apply(i18n, content, quiz) {
+    if (i18n) i18n.vi = UI;
+    if (content) content.POSTS.forEach(function (p) {
+      if (CAPTIONS[p.id]) p.caption.vi = CAPTIONS[p.id];
+      p.behind.forEach(function (b) { if (FACTS[b.en]) b.vi = FACTS[b.en]; });
+    });
+    if (quiz) {
+      quiz.TOPICS.forEach(function (t) { var v = TOPICS[t.id]; if (v) { t.name.vi = v.name; t.intro.vi = v.intro; } });
+      quiz.QUESTIONS.forEach(function (q) {
+        var v = QUIZ[q.id]; if (!v) return;
+        q.q.vi = v.q; q.why.vi = v.why; q.src.vi = v.src;
+        q.options.forEach(function (o, i) { o.vi = v.options[i]; });
+      });
+    }
+  }
+
+  var api = { UI: UI, CAPTIONS: CAPTIONS, FACTS: FACTS, TOPICS: TOPICS, QUIZ: QUIZ, apply: apply };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else {
+    root.MFMM_VI = api;
+    apply(root.MFMM_I18N, root.MFMM_CONTENT, root.BEYONDA_QUIZ);   // vi.js is loaded after i18n, content and quiz
+  }
+})(typeof window !== 'undefined' ? window : this);
+
+</script>
+  <script>
 // ---- js/app.js ----
 // app.js: screens, buttons and drawing. The rules themselves live in algorithm.js.
 (function () {
@@ -2052,9 +2382,9 @@ h1, h2, h3, .brand, .big, .btn, .chip, .tile .tt {
       '<span class="brandblock"><span class="brand">' + brandName() + '</span>' +
       (S.screen === 'home' ? '<span class="theme">' + t('brand.theme') + '</span>' : '') + '</span></div><div class="tools">' +
       '<div class="seg" role="group" aria-label="' + t('lang.label') + '">' +
-      ['en', 'zh-TW'].map(function (l) {
+      ['en', 'vi', 'zh-TW'].map(function (l) {
         return '<button data-act="lang" data-lang="' + l + '" aria-pressed="' + (S.lang === l) + '">' +
-               (l === 'en' ? 'EN' : '繁中') + '</button>';
+               (l === 'en' ? 'EN' : l === 'vi' ? 'VI' : '繁中') + '</button>';
       }).join('') + '</div><button class="ghost" data-act="restart">' + t('btn.restart') + '</button></div>';
   }
 
@@ -2104,7 +2434,7 @@ h1, h2, h3, .brand, .big, .btn, .chip, .tile .tt {
     html += '<div class="goalcard"><h2>' + L(sc.name) + '</h2><p><b>' + L(sc.course) + '</b></p><p>' + L(sc.intro) + '</p></div>' +
       '<div class="panel left"><h2>' + t('clubs.groups') + '</h2><div class="cgroups">' + sc.groups.map(function (g) {
         return '<div class="cgroup"><h3><span aria-hidden="true">' + g.e + '</span> ' + L(g.name) + '</h3><ul class="clist">' +
-          g.clubs[S.lang].map(function (c) { return '<li>' + c + '</li>'; }).join('') + '</ul></div>';
+          L(g.clubs).map(function (c) { return '<li>' + c + '</li>'; }).join('') + '</ul></div>';
       }).join('') + '</div>' + (sc.more ? '<p class="small">' + L(sc.more) + '</p>' : '') + '</div>' +
       '<div class="panel left"><h2>🗓️ ' + t('clubs.when') + '</h2><ul class="clist">' + sc.slots.map(function (x) {
         return '<li><span aria-hidden="true">' + x.e + '</span> <b>' + L(x.name) + '</b>: ' + L(x.when) + '</li>'; }).join('') + '</ul>' +
@@ -2113,7 +2443,7 @@ h1, h2, h3, .brand, .big, .btn, .chip, .tile .tt {
       '<div class="panel left"><h2>✅ ' + t('clubs.how') + '</h2><ol class="how">' + sc.how.map(function (x) { return '<li>' + L(x) + '</li>'; }).join('') + '</ol></div>' +
       (sc.campuses[0].forms ? '<div class="panel left"><h2>📝 ' + t('clubs.forms') + '</h2><div class="cgroups">' + sc.campuses.map(function (c) {
         return '<div class="cgroup"><h3>' + L(c.name) + '</h3><p class="small">' + t('clubs.forms.hint') + '</p><ul class="clist">' +
-          c.forms[S.lang].map(function (f) { return '<li>' + f + '</li>'; }).join('') + '</ul>' +
+          L(c.forms).map(function (f) { return '<li>' + f + '</li>'; }).join('') + '</ul>' +
           '<p class="small"><b>☎️ ' + t('clubs.call') + '</b></p><ul class="clist">' +
           c.contacts.map(function (k) { return '<li>' + L(k.who) + ': <b>' + k.phone + '</b></li>'; }).join('') + '</ul></div>';
       }).join('') + '</div></div>' : '') +
@@ -2318,7 +2648,7 @@ h1, h2, h3, .brand, .big, .btn, .chip, .tile .tt {
 
   function renderBehind(p) {
     var inner = p.behind.length
-      ? '<p>' + t('behind.intro') + '</p><ul>' + p.behind.map(function (b) { return '<li>' + b[S.lang] + '</li>'; }).join('') + '</ul>'
+      ? '<p>' + t('behind.intro') + '</p><ul>' + p.behind.map(function (b) { return '<li>' + L(b) + '</li>'; }).join('') + '</ul>'
       : '<p>' + t('behind.nothing') + '</p>';
     return '<h3>' + t('link.behind') + '</h3>' + inner +
            '<button class="ghost" data-act="flipback">' + t('behind.back') + '</button>';
@@ -2341,7 +2671,7 @@ h1, h2, h3, .brand, .big, .btn, .chip, .tile .tt {
       '<div class="face front" id="front" aria-live="polite">' +
         '<div class="head"><span class="avatar" aria-hidden="true">' + p.avatarEmoji + '</span>' + p.creator + '</div>' +
         '<div class="visual tp-' + p.topic + '" aria-hidden="true">' + (PH[p.id] ? "<img alt='' src='" + PH[p.id] + "'>" : p.visual) + '</div>' +
-        '<div class="caption">' + p.caption[S.lang] + '</div>' +
+        '<div class="caption">' + L(p.caption) + '</div>' +
         '<div class="likes">❤️ ' + t('likes', { n: formatLikes(p.likes) }) + '</div>' +
         '<div class="links"><button class="link" data-act="why">' + t('link.why') + '</button>' +
         '<button class="link" data-act="behind">' + t('link.behind') + '</button></div></div>' +

@@ -21,7 +21,7 @@ with tempfile.TemporaryDirectory() as profile, tempfile.TemporaryDirectory() as 
         open(PAGE, 'w', encoding='utf8').write(built.replace('</body>', '<script>' + robot + '</script>\n</body>'))
         extra = ['--proxy-server=127.0.0.1:9', '--proxy-bypass-list=<-loopback>']   # any web request would fail
         print('offline file, alone in an empty folder, network blocked')
-    for lang in ('en', 'zh-TW'):
+    for lang in ('en', 'vi', 'zh-TW'):
         out = subprocess.run([CHROME, '--headless=new', '--disable-gpu', '--user-data-dir=' + profile] + extra + [
                               '--window-size=1366,768', '--virtual-time-budget=5000', '--dump-dom',
                               'file://' + PAGE + '#' + lang], capture_output=True, text=True, timeout=120).stdout

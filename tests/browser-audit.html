@@ -18,6 +18,7 @@
 <script src="../js/clubs.js"></script>
 <script src="../js/buddy.js"></script>
 <script src="../js/quiz.js"></script>
+<script src="../js/vi.js"></script>
 <script src="../js/app.js"></script>
 <script>
 var LANG = location.hash.slice(1) || 'en', res = [], errs = [];
@@ -49,7 +50,7 @@ ok(!q('[data-act=open4]') && !/Tree Hole|心事樹洞/.test(txt()), 'Home: no Tr
 ok(!q('[data-act=home]'), 'no Home button on home');
 ok(q('.brand').textContent === 'Beyonda' && document.title === 'Beyonda', 'Home: top bar and tab title say Beyonda');
 ok(q('h1').textContent === 'Beyonda', 'Home: big title says Beyonda');
-ok(/Beyond the Feed|超越動態/.test(q('.home .sub').textContent) && !/Turning digital interests|把數位興趣/.test(txt()), 'Home: new slogan');
+ok(/Beyond the Feed|Vượt ra ngoài bảng tin|超越動態/.test(q('.home .sub').textContent) && !/Turning digital interests|把數位興趣/.test(txt()), 'Home: new slogan');
 ok(q('.brandblock .theme') && /Breaking the Algorithm, Rewriting Youth/.test(q('.brandblock .theme').textContent), 'Home: competition theme under the app name');
 ok(!/Great ASEP|更安心的校園/.test(txt()) && !/Safer Campus/.test(q('h1').textContent), 'Home: old name and old title are gone');
 
@@ -65,7 +66,7 @@ var bQ = q('[data-act=quiz]');
 ok(!!bQ && !!(q('[data-act=learn]').compareDocumentPosition(bQ) & 4) && !!(bQ.compareDocumentPosition(q('[data-act=play]')) & 4), 'start: Quiz time sits between Learn first and Play');
 var QZ = window.BEYONDA_QUIZ, rightWanted = 0, seenOk = 0, seenAlmost = 0;
 c('[data-act=quiz]'); snap('quiz topic intro');
-ok(!!q('[data-act=q-begin]') && /What is an algorithm|演算法是什麼/.test(q('h1').textContent), 'quiz: starts with the intro of topic A');
+ok(!!q('[data-act=q-begin]') && /What is an algorithm|Thuật toán là gì|演算法是什麼/.test(q('h1').textContent), 'quiz: starts with the intro of topic A');
 ok(document.activeElement === q('h1'), 'quiz: focus moves to the new title');
 c('[data-act=q-exit]'); ok(!!q('[data-act=play]') && !!q('[data-act=quiz]'), 'quiz: Back from the intro returns to Start');
 c('[data-act=quiz]');
@@ -89,7 +90,7 @@ QZ.STEPS.forEach(function (st, idx) {
   ok(!!q('#qfb') && document.activeElement === q('#qfb'), 'quiz ' + qq.id + ': feedback shows and gets focus');
   ok(q('.qopt.good') === q('[data-act=q-pick][data-i="' + qq.correct + '"]'), 'quiz ' + qq.id + ': the right answer is marked');
   ok(Array.prototype.every.call(document.querySelectorAll('.qopt'), function (b) { return b.disabled; }), 'quiz ' + qq.id + ': answers are locked after Check');
-  ok(q('#qfb').textContent.indexOf(qq.why[LANG]) !== -1 && /JRC|Learn card|學習卡/.test(q('.qsrc').textContent), 'quiz ' + qq.id + ': the reason and the source are shown');
+  ok(q('#qfb').textContent.indexOf(qq.why[LANG]) !== -1 && /JRC|Learn card|學習卡|Thẻ Học/.test(q('.qsrc').textContent), 'quiz ' + qq.id + ': the reason and the source are shown');
   if (wantRight) { rightWanted++; ok(q('#qfb').classList.contains('ok') && !q('.qopt.miss'), 'quiz ' + qq.id + ': right answer says Yes'); seenOk++; }
   else { ok(q('#qfb').classList.contains('almost') && !!q('.qopt.miss') && q('#qfb').textContent.indexOf(qq.options[qq.correct][LANG]) !== -1, 'quiz ' + qq.id + ': wrong answer is gentle and shows the best answer'); seenAlmost++; }
   var last = idx === QZ.STEPS.length - 1;
